@@ -1319,6 +1319,33 @@ header#home.hero {
 }
 
 /* --------------------------------------------------------------------------
+   10b. Science section — sky blue
+   -------------------------------------------------------------------------- */
+#science .section-kicker {
+  color: #7cc4ff;
+  border-color: rgba(124, 196, 255, 0.3);
+  background: rgba(124, 196, 255, 0.06);
+}
+
+#science .video-card {
+  border-color: rgba(124, 196, 255, 0.12);
+  background: linear-gradient(165deg, rgba(30, 110, 200, 0.1), rgba(4, 12, 24, 0.4));
+}
+
+#science .video-card:hover {
+  border-color: rgba(124, 196, 255, 0.5);
+  box-shadow: 0 0 44px rgba(80, 160, 255, 0.25), var(--shadow-card);
+}
+
+#science .poster-mark {
+  color: rgba(124, 196, 255, 0.1);
+}
+
+#science .video-card:hover .poster-mark {
+  color: rgba(124, 196, 255, 0.2);
+}
+
+/* --------------------------------------------------------------------------
    11. Dark Web section — black & blood red, horror
    -------------------------------------------------------------------------- */
 #darkweb.darkweb {
@@ -1932,6 +1959,7 @@ footer.footer {
       <div class="nav-links">
         <a href="#home">হোম</a>
         <a href="#videos">ভিডিও</a>
+        <a href="#science">সায়েন্স</a>
         <a href="#islamic">ইসলামিক গল্প</a>
         <a href="#darkweb">ডার্ক ওয়েব</a>
         <a href="#about">আমাদের কথা</a>
@@ -1946,7 +1974,7 @@ footer.footer {
     <div class="hero-grid-overlay" aria-hidden="true"></div>
     <div class="hero-content">
       <div class="hero-emblem reveal" aria-hidden="true"></div>
-      <span class="hero-tag reveal d1">ইসলামিক গল্প ✦ ডার্ক ওয়েব হরর সিরিজ</span>
+      <span class="hero-tag reveal d1">ইসলামিক গল্প ✦ সায়েন্স সিরিজ ✦ ডার্ক ওয়েব হরর সিরিজ</span>
       <h1 class="hero-title reveal d1"><span class="hero-title-word">গল্প</span> <span class="gold-grad">বলি</span></h1>
       <p class="hero-tagline reveal d2">বাংলায় অ্যানিমেটেড গল্পের নতুন ঠিকানা — <span class="accent">নবী-দের আদর্শ</span> থেকে <span class="accent">ডার্ক ওয়েবের অন্ধকার রহস্য</span>, প্রতিটা ভিডিওতে নতুন এক জগৎ।</p>
       <div class="hero-cta reveal d3">
@@ -1975,6 +2003,18 @@ footer.footer {
           <div class="divider"><span class="d-line"></span><span class="d-diamond"></span><span class="d-line"></span></div>
         </div>
         <div id="videos-grid" class="video-grid"></div>
+      </div>
+    </section>
+
+    <section id="science" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">কেন আর কিভাবে</span>
+          <h2 class="section-title">সায়েন্স সিরিজ</h2>
+          <div class="divider"><span class="d-line"></span><span class="d-diamond"></span><span class="d-line"></span></div>
+          <p class="section-desc">প্রতিদিনের চারপাশের বিজ্ঞান — মাত্র এক মিনিটে, সহজ বাংলায়। আকাশ কেন নীল, বরফ কেন ভাসে, তারা কেন মিটমিট করে!</p>
+        </div>
+        <div id="science-grid" class="video-grid"></div>
       </div>
     </section>
 
@@ -2016,7 +2056,7 @@ footer.footer {
         <div class="about-grid">
           <div class="about-text reveal">
             <p><strong>গল্প বলি</strong> একটা বাংলা অ্যানিমেটেড স্টোরি চ্যানেল — যেখানে প্রতিটা গল্প হাতে-বেলাই করে সাজানো হয়, বাংলা ভয়েস, বাংলা অ্যানিমেশন।</p>
-            <p>এখানে দুই ধরনের গল্প: <strong>ইসলামিক গল্প</strong> — নবী-দের জীবন, আশাবে কাহফ, ইসরা-মিরাজের মতো শিক্ষণীয় ঘটনা; আর <strong>ডার্ক ওয়েব হরর সিরিজ</strong> — যে গল্পগুলো শুনলে রাতে ঘুম হারাম।</p>
+            <p>এখানে তিন ধরনের কনটেন্ট: <strong>ইসলামিক গল্প</strong> — নবী-দের জীবন, আশাবে কাহফ, ইসরা-মিরাজের মতো শিক্ষণীয় ঘটনা; <strong>সায়েন্স সিরিজ</strong> — প্রতিদিনের বিজ্ঞান মাত্র এক মিনিটে; আর <strong>ডার্ক ওয়েব হরর সিরিজ</strong> — যে গল্পগুলো শুনলে রাতে ঘুম হারাম।</p>
             <p>প্রতিটা ভিডিও ছোট, সহজ, আর শেষ না-দেখে পাত্তারাম কাজে লাগে না — সেজন্যই শেষ পর্যন্ত থাকতে হবে। 🔥</p>
           </div>
           <div class="about-facts" data-facts></div>
@@ -2085,6 +2125,193 @@ window.GOLPO = {
   facebook: 'https://facebook.com/profile.php?id=61597019218598',
   instagram: 'https://www.instagram.com/gol_poboli/',
   videos: [
+    {
+      id: 'science-akash',
+      title: 'আকাশ কেন নীল?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'সূর্যের সাদা আলো বাতাসে ছড়িয়ে আকাশ হয় নীল — আর সূর্যাস্তে লাল! মাত্র এক মিনিটে রহস্যটা।',
+      fb: 'https://facebook.com/reel/1831248178138450/',
+      ig: null,
+      poster: ['#1c4e80', '#0a1a2e'],
+      featured: false
+    },
+    {
+      id: 'science-brishti',
+      title: 'বৃষ্টি কিভাবে হয়?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'মেঘ থেকে বৃষ্টি নামে কীভাবে? বাষ্প, মেঘ আর পানির ফোঁটার পুরো যাত্রা — এক মিনিটে।',
+      fb: 'https://facebook.com/reel/1509439245582787/',
+      ig: null,
+      poster: ['#274b63', '#0d1c28'],
+      featured: false
+    },
+    {
+      id: 'science-rongdhonu',
+      title: 'রংধনু কিভাবে হয়?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'বৃষ্টির পর সাত রঙের ধনুকটা আঁকে কে? সূর্যের আলো আর কোটি কোটি পানির ফোঁটার জাদু।',
+      fb: 'https://facebook.com/reel/1166739695906261/',
+      ig: null,
+      poster: ['#3a2a5e', '#140e28'],
+      featured: true
+    },
+    {
+      id: 'science-kuasha',
+      title: 'শীতকালে কুয়াশা হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'শীতের সকালে সাদা ধোঁয়ার চাদর — কুয়াশা আসলে মাটির কাছাকাছি তৈরি হওয়া মেঘ!',
+      fb: 'https://facebook.com/reel/1182597164350919/',
+      ig: null,
+      poster: ['#5a6a72', '#232d31'],
+      featured: false
+    },
+    {
+      id: 'science-chand',
+      title: 'চাঁদ কেন নিজে আলো দেয় না?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'চাঁদ এত আলো ছড়ায়, কিন্তু নিজের আলোই নেই! আসল রহস্য সূর্যের আলোর প্রতিফলনে।',
+      fb: 'https://facebook.com/reel/1811051940121047/',
+      ig: null,
+      poster: ['#1a2340', '#080d1d'],
+      featured: false
+    },
+    {
+      id: 'science-shuryasto',
+      title: 'সূর্যাস্তের সময় আকাশ লাল হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'দিনে নীল আকাশ সূর্য ডুবলেই লাল হয় কেন? আকাশ সিরিজের দ্বিতীয় রহস্য।',
+      fb: 'https://facebook.com/reel/2132029804152205/',
+      ig: null,
+      poster: ['#7a3416', '#2a1206'],
+      featured: false
+    },
+    {
+      id: 'science-beej',
+      title: 'বীজ থেকে গাছ হয় কিভাবে?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'এত ছোট্ট বীজের ভেতর থেকে এত বড় গাছ! বীজের ভেতরেই লুকিয়ে থাকে শিশু গাছ।',
+      fb: 'https://facebook.com/reel/2581899312294769/',
+      ig: null,
+      poster: ['#2e5d23', '#12240d'],
+      featured: false
+    },
+    {
+      id: 'science-tara',
+      title: 'তারা মিটমিট করে কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'তারা জ্বলছে-নিভছে — কিন্তু তারা আসলে মিটমিট করে না! খেলাটা খেলে আমাদের বাতাস।',
+      fb: 'https://facebook.com/reel/2205419167069971/',
+      ig: null,
+      poster: ['#141c3f', '#070a1c'],
+      featured: false
+    },
+    {
+      id: 'science-borof',
+      title: 'বরফ পানিতে ভাসে কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'পাথর ডুবে যায়, বরফ ভাসে — বরফের ভেতরের ফাঁকা জায়গাই এর রহস্য।',
+      fb: 'https://facebook.com/reel/2076672656321706/',
+      ig: null,
+      poster: ['#2a6a8a', '#0e2a3a'],
+      featured: false
+    },
+    {
+      id: 'science-shomudro',
+      title: 'সমুদ্রের পানি লবণাক্ত কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'নদীর পানি মিষ্টি, সমুদ্রের পানি লবণাক্ত কেন? লবণ জমেছে কোটি কোটি বছর ধরে।',
+      fb: 'https://facebook.com/reel/30011730065078160/',
+      ig: null,
+      poster: ['#0e4d64', '#06222e'],
+      featured: false
+    },
+    {
+      id: 'science-pata',
+      title: 'গাছের পাতা সবুজ কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'এত রঙ থাকতে পাতা সবুজই কেন? রহস্য পাতার সবুজ কারিগর ক্লোরোফিলে।',
+      fb: 'https://facebook.com/reel/29423277114031214/',
+      ig: null,
+      poster: ['#2a6e2e', '#10280f'],
+      featured: false
+    },
+    {
+      id: 'science-dinrat',
+      title: 'দিন আর রাত হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'সূর্য কি সত্যিই ওঠে-ডোবে? আসলে ঘোরে পৃথিবী — তাতেই দিন আর রাত।',
+      fb: 'https://facebook.com/reel/1488791846789631/',
+      ig: null,
+      poster: ['#31517a', '#191008'],
+      featured: false
+    },
+    {
+      id: 'science-bhumikompo',
+      title: 'ভূমিকম্প হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'হঠাৎ মাটি কেঁপে ওঠে কেন? মাটির নিচের পাথরের পাতের হঠাৎ সরে যাওয়ার গল্প।',
+      fb: 'https://facebook.com/reel/1492467582848690/',
+      ig: null,
+      poster: ['#5e3a1a', '#241305'],
+      featured: false
+    },
+    {
+      id: 'science-agneygiri',
+      title: 'আগ্নেয়গিরি থেকে লাভা বের হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'পাহাড়ের মুখ দিয়ে আগুনের নদী! মাটির নিচের গলিত পাথর আর প্রচণ্ড চাপের খেলা।',
+      fb: 'https://facebook.com/reel/1073510169084029/',
+      ig: null,
+      poster: ['#7a1e0e', '#2a0a04'],
+      featured: false
+    },
+    {
+      id: 'science-gondho',
+      title: 'বৃষ্টির পর মাটির গন্ধ কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'বৃষ্টির পর সোঁদা গন্ধটা আসে কোথা থেকে? মাটির জীবাণুদের বানানো জিওসমিন।',
+      fb: 'https://facebook.com/reel/1788823932218736/',
+      ig: null,
+      poster: ['#4d5a2a', '#1d2410'],
+      featured: false
+    },
+    {
+      id: 'science-mosha',
+      title: 'মশা আপনাকেই বেশি কামড়ায় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'ঘরে এত মানুষ থাকতে মশা আপনাকেই কামড়ায় কেন? রহস্য আপনার নিঃশ্বাস আর গন্ধে।',
+      fb: 'https://facebook.com/reel/1465388646662313/',
+      ig: null,
+      poster: ['#3d2a4d', '#170f22'],
+      featured: false
+    },
+    {
+      id: 'science-bidyut',
+      title: 'বিদ্যুৎ চমকায় ও বজ্রপাত হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'আকাশ চিরে বিদ্যুৎ, তারপর বজ্রের গর্জন — মেঘের ভেতরের চার্জের খেলা।',
+      fb: 'https://facebook.com/reel/1596061902541880/',
+      ig: null,
+      poster: ['#2a2a6e', '#0e0e2a'],
+      featured: false
+    },
     {
       id: 'ashab-kahf',
       title: 'আশাবে কাহফ — পর্ব ১',
@@ -2186,8 +2413,8 @@ window.GOLPO = {
     }
   ],
   facts: [
-    { num: '৯', label: 'প্রকাশিত ভিডিও' },
-    { num: '২', label: 'গল্পের ধরন' },
+    { num: '২৬', label: 'প্রকাশিত ভিডিও' },
+    { num: '৩', label: 'গল্পের ধরন' },
     { num: '১০০%', label: 'বাংলায় অ্যানিমেশন' }
   ]
 };
@@ -2289,7 +2516,7 @@ window.GOLPO = {
       var statPairs = [];
       var statsData = [
         { target: videos.length, suffix: '', label: 'ভিডিও' },
-        { target: 2, suffix: '', label: 'সিরিজ' },
+        { target: 3, suffix: '', label: 'সিরিজ' },
         { target: 100, suffix: '%', label: 'বাংলায় অ্যানিমেশন' }
       ];
       statsData.forEach(function (s) {
@@ -2508,6 +2735,8 @@ window.GOLPO = {
 
     fillGrid('islamic-grid', videos.filter(function (v) { return v.category === 'islamic'; }));
 
+    fillGrid('science-grid', videos.filter(function (v) { return v.category === 'science'; }));
+
     var darkwebVideos = videos.filter(function (v) { return v.category === 'darkweb'; });
     var darkwebGrid = document.getElementById('darkweb-grid');
     if (darkwebGrid) {
@@ -2592,7 +2821,7 @@ window.GOLPO = {
           });
         });
       }, { rootMargin: '-45% 0px -50% 0px' });
-      ['home', 'videos', 'islamic', 'darkweb', 'about'].forEach(function (id) {
+      ['home', 'videos', 'science', 'islamic', 'darkweb', 'about'].forEach(function (id) {
         var sec = document.getElementById(id);
         if (sec) sectionObserver.observe(sec);
       });
