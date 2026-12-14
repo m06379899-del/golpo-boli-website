@@ -1107,7 +1107,8 @@ header#home.hero {
 }
 
 .btn-fb,
-.btn-ig {
+.btn-ig,
+.btn-yt {
   flex: 1 1 auto;
   min-width: 110px;
   text-align: center;
@@ -1148,6 +1149,20 @@ header#home.hero {
     linear-gradient(45deg, #f09433, #e6683c, #dc2743, #bc1888) padding-box,
     linear-gradient(45deg, #f09433, #e6683c, #dc2743, #bc1888) border-box;
   box-shadow: 0 8px 24px rgba(220, 39, 67, 0.35);
+}
+
+.btn-yt {
+  color: #ff8a80;
+  border: 1px solid rgba(255, 0, 0, 0.45);
+  background: rgba(255, 0, 0, 0.08);
+}
+
+.btn-yt:hover {
+  transform: translateY(-2px);
+  background: #e62117;
+  border-color: #e62117;
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(230, 33, 23, 0.35);
 }
 
 .card-note {
@@ -2126,6 +2141,126 @@ window.GOLPO = {
   instagram: 'https://www.instagram.com/gol_poboli/',
   videos: [
     {
+      id: 'science-cha-ep39',
+      title: 'গরম চায়ে ফুঁ দিলে ঠান্ডা হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'গরম চায়ে ফুঁ দিলেই ঠান্ডা হয় কেন? বাষ্পের সঙ্গে তাপও উড়ে যায় — রহস্যটা এক মিনিটে।',
+      fb: 'https://facebook.com/reel/1706599307714141/',
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=4q4W0t0K6yE',
+      poster: ['#7a4a1e', '#2a1a08'],
+      featured: true
+    },
+    {
+      id: 'science-chumbok-ep38',
+      title: 'চুম্বক লোহাকে টানে কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'চুম্বক কাঠ-প্লাস্টিক টানে না, লোহাকেই টানে কেন? ভেতরের ছোট ছোট চুম্বক-কণার সারি বাঁধার গল্প।',
+      fb: null,
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=dDy8QaYBGzI',
+      poster: ['#5e2a2a', '#221010'],
+      featured: false
+    },
+    {
+      id: 'science-chhaya-ep37',
+      title: 'ছায়া কখনো লম্বা কখনো খাটো হয় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'সকালে ছায়া লম্বা, দুপুরে খাটো — সূর্যের কোণ বদলালেই বদলে যায় ছায়ার মাপ।',
+      fb: 'https://facebook.com/reel/1925628908624933/',
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=saE_sxNvzhc',
+      poster: ['#3a3a4d', '#14141e'],
+      featured: false
+    },
+    {
+      id: 'science-machh-ep36',
+      title: 'মাছ পানির নিচে শ্বাস নেয় কিভাবে?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'পানির নিচে ফুসফুস চলে না, তবু মাছ বাঁচে কীভাবে? ফুলকা দিয়ে পানি থেকে অক্সিজেন নেওয়ার কৌশল।',
+      fb: null,
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=sy4b5jgs0iM',
+      poster: ['#0e4d5e', '#06222a'],
+      featured: false
+    },
+    {
+      id: 'science-budbud-ep35',
+      title: 'সাবানের বুদবুদে রঙ দেখা যায় কেন?',
+      category: 'science',
+      tag: 'সায়েন্স সিরিজ',
+      desc: 'সাবানের বুদবুদে এত রঙ কোথা থেকে আসে? পাতলা পর্দায় আলোর খেলাই এর রহস্য।',
+      fb: 'https://facebook.com/reel/2308612776349872/',
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=v3pF2IyKWAE',
+      poster: ['#4d2a5e', '#1c1026'],
+      featured: false
+    },
+    {
+      id: 'last-ummah-19',
+      title: 'সব পথ বন্ধ হয়ে গেছে...',
+      category: 'islamic',
+      tag: 'Last Ummah',
+      desc: 'সব পথ বন্ধ মনে হলেও আল্লাহর রহমতের পথ খোলা থাকে — মন ছুঁয়ে যাওয়া একটি রিমাইন্ডার।',
+      fb: null,
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=IFlP983IEUA',
+      poster: ['#1e3a2a', '#0a1810'],
+      featured: false
+    },
+    {
+      id: 'last-ummah-16',
+      title: 'তারা কাঁদছে, আর আমরা স্ক্রল করছি',
+      category: 'islamic',
+      tag: 'Last Ummah',
+      desc: 'তারা কাঁদছে, আর আমরা স্ক্রল করছি — উম্মাহর জন্য জেগে ওঠার ডাক।',
+      fb: null,
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=16md0F4B-UI',
+      poster: ['#2a2a1e', '#12120a'],
+      featured: false
+    },
+    {
+      id: 'last-ummah-12',
+      title: 'সোহরাওয়ার্দী উদ্যান যেন এক টুকরা ফিলিস্তিন',
+      category: 'islamic',
+      tag: 'Last Ummah',
+      desc: 'সোহরাওয়ার্দী উদ্যানে ফিলিস্তিনের জন্য ভালোবাসার এক টুকরা ছবি।',
+      fb: null,
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=oS_-DzkJmxI',
+      poster: ['#14351f', '#081a0e'],
+      featured: false
+    },
+    {
+      id: 'last-ummah-11',
+      title: 'এ কেমন অনুভূতি?',
+      category: 'islamic',
+      tag: 'Last Ummah',
+      desc: 'হৃদয় ছুঁয়ে যাওয়া এক অনুভূতির কথা — ছোট্ট একটি ইসলামিক রিমাইন্ডার।',
+      fb: null,
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=Luv-7OQJtz0',
+      poster: ['#3a1e2a', '#180a12'],
+      featured: false
+    },
+    {
+      id: 'last-ummah-8',
+      title: 'দুঃখ-কষ্টে সবর, সুখে শোকর',
+      category: 'islamic',
+      tag: 'Last Ummah',
+      desc: 'দুঃখে ধৈর্য আর সুখে কৃতজ্ঞতা — মুমিনের জীবনের দুই ডানা।',
+      fb: null,
+      ig: null,
+      yt: 'https://www.youtube.com/watch?v=tatocQpbiVQ',
+      poster: ['#0e2a3a', '#06141e'],
+      featured: true
+    },
+    {
       id: 'science-akash',
       title: 'আকাশ কেন নীল?',
       category: 'science',
@@ -2413,7 +2548,7 @@ window.GOLPO = {
     }
   ],
   facts: [
-    { num: '২৬', label: 'প্রকাশিত ভিডিও' },
+    { num: '৩৬', label: 'প্রকাশিত ভিডিও' },
     { num: '৩', label: 'গল্পের ধরন' },
     { num: '১০০%', label: 'বাংলায় অ্যানিমেশন' }
   ]
@@ -2643,6 +2778,7 @@ window.GOLPO = {
       var links = el('div', 'card-links');
       var fb = safeUrl(video.fb);
       var ig = safeUrl(video.ig);
+      var yt = safeUrl(video.yt);
 
       if (fb) {
         var fbLink = el('a', 'btn-fb', 'Facebook');
@@ -2658,7 +2794,14 @@ window.GOLPO = {
         igLink.rel = 'noopener';
         links.appendChild(igLink);
       }
-      if (!fb && !ig) {
+      if (yt) {
+        var ytLink = el('a', 'btn-yt', 'YouTube');
+        ytLink.href = yt;
+        ytLink.target = '_blank';
+        ytLink.rel = 'noopener';
+        links.appendChild(ytLink);
+      }
+      if (!fb && !ig && !yt) {
         links.appendChild(el('span', 'card-note', 'আর্কাইভে'));
       }
       body.appendChild(links);
@@ -2668,12 +2811,14 @@ window.GOLPO = {
         if (e.target.closest('a')) e.stopPropagation();
       });
 
-      if (fb) {
+      if (fb || yt) {
         card.classList.add('playable');
         card.tabIndex = 0;
         card.setAttribute('role', 'button');
         card.setAttribute('aria-label', 'দেখুন: ' + (video.title || 'ভিডিও'));
-        var open = function () { openLightbox(fb, video.title || ''); };
+        var open = fb
+          ? function () { openLightbox(fb, video.title || ''); }
+          : function () { window.open(yt, '_blank', 'noopener'); };
         card.addEventListener('click', open);
         card.addEventListener('keydown', function (e) {
           if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
