@@ -3157,14 +3157,16 @@
     else if(err&&err.isNetwork) out=label+'-e connect holo na — internet, ad-blocker ba VPN block korte pare. Ogula off kore abar try koro, na hole onno provider-er key use koro.';
     else if(err&&(err.status===401||err.status===403)) out=label+' key ta kaj kortese na — key vul ba permission nai. Notun kore key copy kore bosao.';
     else if(err&&err.status===429) out=label+'-er free limit sesh hoye gese — ektu pore abar try koro, ba onno provider-er key use koro.';
+    else if(err&&err.emptyReply) out=label+' khali reply dise — sob model try kora hoise. Ektu pore abar Test chap dao, key thik thakle kaj korbe.';
     else if(err&&(err.status===404||/model|not found|unavailable|no longer/i.test(raw))) out=label+'-er model pawa jay nai — sob fallback model try kora hoise. Ektu pore abar try koro.';
     else out=label+': '+raw.slice(0,140);
-    var e=new Error(out); e.status=err&&err.status; e.isNetwork=!!(err&&err.isNetwork); e.raw=raw;
+    var e=new Error(out); e.status=err&&err.status; e.isNetwork=!!(err&&err.isNetwork); e.emptyReply=!!(err&&err.emptyReply); e.raw=raw;
     return e;
   }
   /* model vul/nai/limit hole porer model try kora jay; key vul hole try kore labh nai */
   function isModelRetryable(err){
     if(!err) return false;
+    if(err.emptyReply) return true; /* khali reply = porer model try koro (reasoning model hote pare) */
     if(err.isNetwork&&!err.timedOut) return true; /* porer model diyeo try — transient hote pare (timeout-e na, deri hobe) */
     if(err.status===404||err.status===429||err.status===500||err.status===502||err.status===503) return true;
     if(err.status===400&&/model/i.test(err.message||'')) return true;
@@ -3190,37 +3192,68 @@
       if(prev&&prev.role===role) prev.parts[0].text+='\n'+m.text;
       else contents.push({role:role,parts:[{text:m.text}]});
     });
-    if(!contents.length||contents[0].role!=='user') contents.unshift({role:'user',parts:[{text:'Hi!'}]});
+    if(!contents.length||contents[0].role!=='user') contents.unshift({role:'user',parts:[{text:ai.userPrompt||'Hi!'}]});
     return aiFetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
       method:'POST',
       headers:{'Content-Type':'application/json','x-goog-api-key':key},
       body:JSON.stringify({
         systemInstruction:{parts:[{text:ai.system}]},
         contents:contents,
-        generationConfig:{temperature:ai.temp,maxOutputTokens:ai.maxTokens}
+        generationConfig:{temperature:(ai.temp==null?0.7:ai.temp),maxOutputTokens:Math.max(1024,ai.maxTokens||0)}
       })
     }).then(function(data){
       var cand=data&&data.candidates&&data.candidates[0];
       var parts=cand&&cand.content&&cand.content.parts;
-      var text=parts?parts.map(function(p){ return p.text||''; }).join(''):'';
-      if(!text.trim()) throw new Error('Gemini khali reply dise');
+      var text=parts?parts.filter(function(p){ return !p.thought; })
+        .map(function(p){ return p.text||''; }).join(''):'';
+      if(!text.trim()){
+        var e=new Error('Gemini khali reply dise'); e.emptyReply=true; throw e;
+      }
       return text.trim();
     });
+  }
+  /* content string, parts-array, reasoning ba text — jekhane reply ache sekhan theke nao.
+     Reasoning model gula (openrouter/free router majhe majhe ogulai dey) choto
+     max_tokens-e vabte vabtei token sesh kore content khali pathay, reply thake
+     reasoning field-e — tai max_tokens kompokkhe 1024 ar reasoning-o parse hoy. */
+  function openAIReplyText(data){
+    var choice=data&&data.choices&&data.choices[0];
+    if(!choice) return '';
+    var msg=choice.message||{};
+    var c=msg.content;
+    if(Array.isArray(c)) c=c.map(function(p){
+      return typeof p==='string'?p:((p&&(p.text||p.content))||'');
+    }).join('');
+    var text=c||msg.reasoning||msg.reasoning_content||choice.text||'';
+    return String(text).replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
   }
   function callOpenAIStyle(ai,key,model,url,extraHeaders){
     var messages=[{role:'system',content:ai.system}].concat(aiHistoryForPrompt(ai).map(function(m){
       return {role:m.role,content:m.text};
     }));
+    /* user turn na thakle Groq/OpenRouter khali reply dey — test-e history thake na */
+    var hasUser=messages.some(function(m){ return m.role==='user'&&String(m.content||'').trim(); });
+    if(!hasUser) messages.push({role:'user',content:ai.userPrompt||'Hi! Kemon acho?'});
     var headers={'Content-Type':'application/json','Authorization':'Bearer '+key};
     if(extraHeaders) for(var k in extraHeaders) headers[k]=extraHeaders[k];
     return aiFetch(url,{
       method:'POST',headers:headers,
-      body:JSON.stringify({model:model,messages:messages,temperature:ai.temp,max_tokens:ai.maxTokens})
+      body:JSON.stringify({model:model,messages:messages,stream:false,
+        temperature:(ai.temp==null?0.7:ai.temp),
+        max_tokens:Math.max(1024,ai.maxTokens||0)})
     }).then(function(data){
-      var choice=data&&data.choices&&data.choices[0];
-      var text=choice&&choice.message?choice.message.content:'';
-      if(!text||!String(text).trim()) throw new Error('Khali reply ashse');
-      return String(text).trim();
+      /* OpenRouter majhe majhe 200 diye vitore error pathay */
+      if(data&&data.error){
+        var em=(data.error.message||data.error)||'provider error';
+        var ee=new Error(String(em).slice(0,220));
+        ee.status=Number(data.error.code)||undefined;
+        throw ee;
+      }
+      var text=openAIReplyText(data);
+      if(!text){
+        var e=new Error('Khali reply ashse'); e.emptyReply=true; throw e;
+      }
+      return text;
     });
   }
   function callProvider(ai,provider,model){
@@ -3272,7 +3305,10 @@
     return next();
   }
   function testProviderKey(provider,key){
-    var probe={id:'ai-test',name:'Test',system:'Reply with exactly: OK',temp:0,maxTokens:16};
+    /* lomba test prompt + boro max_tokens: choto prompt/token-e reasoning model
+       khali reply dito, key thik thakleo Test fail dekhato */
+    var probe={id:'ai-test',name:'Test',system:'You are a helpful assistant.',
+      userPrompt:'Say hello in Bangla in one sentence.',temp:0.7,maxTokens:1024};
     var tmp={}; for(var k in loadAIKeys()) tmp[k]=loadAIKeys()[k];
     tmp[provider]=cleanAIKey(key); aiKeysCache=tmp;
     /* test-o same fallback chain use kore — jeta diye chat cholbe setai test hobe */
