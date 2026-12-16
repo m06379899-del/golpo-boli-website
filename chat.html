@@ -379,6 +379,43 @@
   #textInput:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,123,255,.2)}
   #textInput::placeholder{color:var(--faint)}
 
+  #attachBtn,#micBtn{background:var(--panel);color:#b9c6ff;border:1px solid var(--stroke-soft)}
+  #attachBtn:hover,#micBtn:hover{background:var(--panel-2);color:#fff}
+  #micBtn.recording{background:linear-gradient(135deg,#ff4d6d,#ff7a45);color:#fff;animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,.55)}50%{box-shadow:0 0 0 9px rgba(255,77,109,0)}}
+  @media (max-width:560px){.round{width:42px;height:42px}.composer .inner{gap:5px}}
+  #recordBar,#uploadBar{display:none;align-items:center;gap:11px;padding:11px 16px;flex:none;
+    border-top:1px solid var(--stroke-soft);background:rgba(24,8,20,.72);backdrop-filter:blur(20px);font-size:14px;font-weight:700}
+  #recordBar.show,#uploadBar.show{display:flex}
+  #uploadBar{background:rgba(8,14,34,.72)}
+  .rec-dot{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none;animation:pulse 1s infinite}
+  #recTimer{font-variant-numeric:tabular-nums;min-width:44px}
+  .rec-wave{flex:1;display:flex;gap:3px;align-items:center;height:26px;overflow:hidden}
+  .rec-wave i{width:3.5px;border-radius:3px;background:var(--pink);animation:wave 1s ease-in-out infinite}
+  @keyframes wave{0%,100%{height:7px}50%{height:24px}}
+  @media (prefers-reduced-motion:reduce){.rec-wave i,#micBtn.recording,.rec-dot{animation:none}}
+  .bar-btn{border:0;border-radius:999px;padding:9px 17px;font-weight:800;font-size:13.5px;min-height:40px;flex:none}
+  .bar-btn.cancel{background:var(--panel-2);color:var(--text)}
+  .bar-btn.send{background:var(--grad);color:#fff}
+  #uploadBar .up-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .up-track{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;min-width:60px}
+  .up-track i{display:block;height:100%;width:40%;border-radius:99px;background:var(--grad);animation:upslide 1.1s ease-in-out infinite alternate}
+  @keyframes upslide{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
+  .bubble.file-bubble,.bubble.voice-bubble{padding:8px}
+  .msg-img{display:block;max-width:min(320px,64vw);width:100%;border-radius:16px;cursor:pointer}
+  .file-card{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit;min-width:190px;max-width:300px;padding:4px 6px}
+  .file-ico{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.18);font-size:21px}
+  .other .file-ico{background:rgba(120,130,255,.22)}
+  .file-meta{min-width:0;flex:1}
+  .file-name{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .file-sub{font-size:11.5px;opacity:.75;margin-top:2px}
+  .voice-card{display:flex;align-items:center;gap:10px;min-width:205px;padding:2px 4px}
+  .voice-play{width:42px;height:42px;border-radius:50%;border:0;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff}
+  .other .voice-play{background:var(--grad)}
+  .voice-bars{display:flex;gap:2.5px;align-items:center;flex:1;height:30px}
+  .voice-bars i{width:3.5px;border-radius:3px;background:currentColor;opacity:.35}
+  .voice-bars i.on{opacity:1}
+  .voice-dur{font-size:12px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums;flex:none}
   #toast{
     position:fixed;left:50%;transform:translateX(-50%) translateY(16px);
     bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -405,7 +442,7 @@
     <h1>Sohol Chat</h1>
     <p class="tagline">Friend request accept holei chat — sudhu tumi ar se,<br>server thekei lock kora, ar keu dekhte parbe na. 🔒</p>
     <div class="feature-chips" aria-hidden="true">
-      <span>🔒 Server-secure</span><span>👥 Friend request</span><span>⚡ Live message</span><span>✓✓ Seen</span>
+      <span>🔒 Server-secure</span><span>👥 Friend request</span><span>📎 File share</span><span>🎤 Voice</span><span>🟢 Last online</span>
     </div>
 
     <form id="authForm" novalidate>
@@ -507,13 +544,30 @@
         </div>
 
         <div id="emojiPanel" aria-label="Emoji picker"><div class="grid" id="emojiGrid"></div></div>
+        <div id="uploadBar" role="status">
+          <span>📤</span><span class="up-name" id="uploadName">Upload hocche…</span>
+          <span class="up-track"><i></i></span>
+        </div>
+        <div id="recordBar" role="status">
+          <span class="rec-dot"></span><span id="recTimer">0:00</span>
+          <span class="rec-wave" aria-hidden="true"></span>
+          <button type="button" class="bar-btn cancel" id="recCancel">Cancel</button>
+          <button type="button" class="bar-btn send" id="recSend">Send ➤</button>
+        </div>
 
         <form class="composer" id="composer">
           <div class="inner">
             <button type="button" id="emojiBtn" class="round" aria-label="Emoji" aria-expanded="false">
               <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M8.2 14.2c.9 1.3 2.2 2 3.8 2s2.9-.7 3.8-2"/><line x1="9" y1="9.4" x2="9.01" y2="9.4" stroke-width="2.8"/><line x1="15" y1="9.4" x2="15.01" y2="9.4" stroke-width="2.8"/></svg>
             </button>
+            <button type="button" id="attachBtn" class="round" aria-label="File pathao" title="File / photo pathao">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+            </button>
+            <input type="file" id="fileInput" hidden aria-label="File choose koro">
             <textarea id="textInput" rows="1" placeholder="Aa" maxlength="1000" aria-label="Message"></textarea>
+            <button type="button" id="micBtn" class="round" aria-label="Voice message record koro" title="Voice message">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
             <button type="button" id="likeBtn" class="round" aria-label="Send thumbs up">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
             </button>
@@ -555,6 +609,9 @@
   var channel = null, subscribed = false;
   var loadToken = 0, toastPartnerId = null;
   var reactions = {};          /* msg ts -> true (heart), local + broadcast */
+  var realtimeLive = false, resubTimer = null, lastSeenOk = true;
+  var mediaRec = null, recChunks = [], recStart = 0, recTimerInt = null, recStream = null, recSendWanted = false;
+  var playingAudio = null;
 
   /* ================= dom ================= */
   function $(id){ return document.getElementById(id); }
@@ -571,7 +628,9 @@
       olderLoader=$('olderLoader'), newPill=$('newPill'),
       composer=$('composer'), textInput=$('textInput'),
       emojiBtn=$('emojiBtn'), emojiPanel=$('emojiPanel'), emojiGrid=$('emojiGrid'),
-      likeBtn=$('likeBtn'), sendBtn=$('sendBtn'), toastEl=$('toast'), themeBtn=$('themeBtn');
+      likeBtn=$('likeBtn'), sendBtn=$('sendBtn'), toastEl=$('toast'), themeBtn=$('themeBtn'),
+      attachBtn=$('attachBtn'), fileInput=$('fileInput'), micBtn=$('micBtn'),
+      recordBar=$('recordBar'), recTimer=$('recTimer'), uploadBar=$('uploadBar'), uploadName=$('uploadName');
 
   /* ================= helpers ================= */
   var AVATAR_GRADS = [
@@ -600,7 +659,8 @@
   }
   toastEl.addEventListener('click',function(){
     toastEl.classList.remove('show');
-    if(toastPartnerId && users[toastPartnerId]) openChat(users[toastPartnerId]);
+    if(toastPartnerId==='__requests__') setTab('requests');
+    else if(toastPartnerId && users[toastPartnerId]) openChat(users[toastPartnerId]);
   });
   function setConn(text,cls){ connPill.textContent=text; connPill.className=cls||''; }
 
@@ -626,6 +686,44 @@
     if(t.length>10) return false;
     try{ return /^(\p{Extended_Pictographic}|\uFE0F|\u200D|\s)+$/u.test(t); }
     catch(e){ return false; }
+  }
+  function fmtSize(n){
+    n=Number(n)||0;
+    if(n<1024) return n+' B';
+    if(n<1048576) return (n/1024).toFixed(n<10240?1:0)+' KB';
+    return (n/1048576).toFixed(1)+' MB';
+  }
+  function fmtDur(sec){
+    sec=Math.max(0,Math.round(Number(sec)||0));
+    return Math.floor(sec/60)+':'+('0'+(sec%60)).slice(-2);
+  }
+  function safeUrl(u){ return /^(https?:|blob:)/i.test(String(u||'')) ? String(u) : ''; }
+  function isImageName(name){ return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(String(name||'')); }
+  function lastSeenLabel(u){
+    if(!u) return 'Private chat 🔒';
+    if(onlineIds[u.id]) return '🟢 Active now';
+    var ts=Number(u.last_seen)||0;
+    if(!ts) return 'Private chat 🔒';
+    var diff=Date.now()-ts;
+    if(diff<90000) return '🟢 Active just now';
+    if(diff<3600000) return 'Last seen '+Math.floor(diff/60000)+'m ago';
+    if(diff<86400000) return 'Last seen '+Math.floor(diff/3600000)+'h ago';
+    if(diff<172800000) return 'Last seen yesterday '+clockTime(ts);
+    return 'Last seen '+new Date(ts).toLocaleDateString([],{day:'numeric',month:'short'});
+  }
+  function previewFor(m){
+    if(!m) return '';
+    if(m.kind==='voice') return '🎤 Voice message';
+    if(m.kind==='file') return isImageName(m.file_name)?'📷 Photo':'📎 '+(m.file_name||'File');
+    return m.text||'';
+  }
+  function fetchDm(build){
+    return build('id,room,sender,receiver,text,ts,kind,file_url,file_name').then(function(res){
+      if(res.error && /kind|file_url|file_name|column/i.test(res.error.message||'')){
+        return build('id,room,sender,receiver,text,ts');
+      }
+      return res;
+    });
   }
   function nearBottom(){ return scrollBox.scrollHeight-scrollBox.scrollTop-scrollBox.clientHeight<160; }
   function scrollBottom(){
@@ -806,7 +904,8 @@
   $('logoutBtn').addEventListener('click',function(){
     var done=function(){
       if(channel && sb){ try{ sb.removeChannel(channel); }catch(e){} }
-      channel=null; subscribed=false;
+      touchLastSeen();
+      channel=null; subscribed=false; realtimeLive=false; clearTimeout(resubTimer);
       me=null; partner=null; room=null; users={}; lastMsg={}; unread={}; onlineIds={}; msgs=[];
       requests=[]; friends={}; tab='chats';
       document.body.classList.remove('chat-open');
@@ -814,6 +913,7 @@
       clearPin(); authError.classList.remove('show');
       nameInput.focus();
     };
+    touchLastSeen();
     if(sb){ sb.auth.signOut().then(done,done); }else{ done(); }
     toast('Logout hoye gese. Abar esho broh 👋');
   });
@@ -836,6 +936,7 @@
     chatList.innerHTML=skeletonHTML();
     loadData();
     subscribe();
+    touchLastSeen();
   }
 
   function rebuildFriends(){
@@ -868,13 +969,35 @@
       });
   }
   function loadProfiles(){
-    return sb.from('profiles').select('id,name').limit(1000).then(function(res){
+    return sb.from('profiles').select('id,name,last_seen').limit(1000).then(function(res){
+      if(res.error && /last_seen|column/i.test(res.error.message||'')){
+        lastSeenOk=false;
+        return sb.from('profiles').select('id,name').limit(1000);
+      }
+      return res;
+    }).then(function(res){
       if(res.error) throw res.error;
       if(!me) return;
       users={};
-      (res.data||[]).forEach(function(u){ users[u.id]={id:u.id,name:u.name}; });
+      (res.data||[]).forEach(function(u){ users[u.id]={id:u.id,name:u.name,last_seen:Number(u.last_seen)||0}; });
     });
   }
+  function touchLastSeen(){
+    if(!sb||!me||!lastSeenOk) return;
+    var now=Date.now();
+    if(users[me.id]) users[me.id].last_seen=now;
+    sb.from('profiles').update({last_seen:now}).eq('id',me.id).then(function(res){
+      if(res.error && /last_seen|column/i.test(res.error.message||'')) lastSeenOk=false;
+    },function(){});
+  }
+  setInterval(function(){ touchLastSeen(); },30000);
+  setInterval(function(){ if(me){ renderList(); updatePartnerStatus(); } },60000);
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden') touchLastSeen();
+    else if(me){ touchLastSeen(); if(!realtimeLive) refreshSocial(); }
+  });
+  window.addEventListener('pagehide',touchLastSeen);
+  window.addEventListener('beforeunload',touchLastSeen);
   var socialTimer=null;
   function refreshSocial(){
     clearTimeout(socialTimer);
@@ -900,9 +1023,11 @@
       })
       .then(function(){
         if(!me) return null;
-        return sb.from('dm2').select('id,room,sender,receiver,text,ts')
-          .or('sender.eq.'+me.id+',receiver.eq.'+me.id)
-          .order('ts',{ascending:false}).limit(600);
+        return fetchDm(function(cols){
+          return sb.from('dm2').select(cols)
+            .or('sender.eq.'+me.id+',receiver.eq.'+me.id)
+            .order('ts',{ascending:false}).limit(600);
+        });
       })
       .then(function(res){
         if(!res) return;
@@ -910,7 +1035,7 @@
         lastMsg={}; unread={};
         (res.data||[]).forEach(function(m){
           var pid = m.sender===me.id ? m.receiver : m.sender;
-          if(!lastMsg[pid]) lastMsg[pid]={text:m.text,ts:Number(m.ts),sender:m.sender};
+          if(!lastMsg[pid]) lastMsg[pid]={text:previewFor(m),ts:Number(m.ts),sender:m.sender};
           if(m.receiver===me.id && Number(m.ts)>(readTs[pid]||0)){
             unread[pid]=(unread[pid]||0)+1;
           }
@@ -924,6 +1049,18 @@
   }
 
   /* ================= realtime ================= */
+  function upsertRequest(row){
+    if(!row || row.id==null) return;
+    for(var i=0;i<requests.length;i++){
+      if(String(requests[i].id)===String(row.id)){ requests[i]=row; rebuildFriends(); renderList(); return; }
+    }
+    requests.push(row); rebuildFriends(); renderList();
+  }
+  function dropRequest(id){
+    if(id==null) return;
+    requests=requests.filter(function(r){ return String(r.id)!==String(id); });
+    rebuildFriends(); renderList();
+  }
   function subscribe(){
     if(!sb || subscribed || !me) return;
     subscribed=true;
@@ -937,42 +1074,73 @@
         function(p){
           var u=p.new;
           if(u && u.id!==me.id && !users[u.id]){
-            users[u.id]={id:u.id,name:u.name};
+            users[u.id]={id:u.id,name:u.name,last_seen:Number(u.last_seen)||0};
             renderList();
             toast('🎉 '+u.name+' join korse! Discover e paba.');
           }
         })
       .on('postgres_changes',
+        {event:'UPDATE',schema:'public',table:'profiles'},
+        function(p){
+          var u=p.new;
+          if(!u || u.id===me.id) return;
+          if(users[u.id]){
+            users[u.id].name=u.name||users[u.id].name;
+            if(u.last_seen!=null) users[u.id].last_seen=Number(u.last_seen)||0;
+          }else{
+            users[u.id]={id:u.id,name:u.name,last_seen:Number(u.last_seen)||0};
+          }
+          if(partner && partner.id===u.id) updatePartnerStatus();
+          renderList();
+        })
+      .on('postgres_changes',
         {event:'INSERT',schema:'public',table:'friend_requests',filter:'to_id=eq.'+me.id},
         function(p){
+          /* INSTANT: badge + list update right now, reload lagbe na */
+          upsertRequest(p.new);
           var fromId=p.new&&p.new.from_id;
           var who=(fromId&&users[fromId])?users[fromId].name:'Keu ekjon';
-          toast('📩 '+who+' friend request pathaise!');
+          if(!users[fromId]) refreshSocial();
+          toast('📩 '+who+' friend request pathaise! Tap kore Requests dekho.','__requests__');
           pop(760);
-          refreshSocial();
         })
+      .on('postgres_changes',
+        {event:'INSERT',schema:'public',table:'friend_requests',filter:'from_id=eq.'+me.id},
+        function(p){ upsertRequest(p.new); })
       .on('postgres_changes',
         {event:'UPDATE',schema:'public',table:'friend_requests',filter:'from_id=eq.'+me.id},
         function(p){
-          if(p.new && p.new.status==='accepted'){
+          var wasAccepted=p.old && p.old.status==='accepted';
+          upsertRequest(p.new);
+          if(p.new && p.new.status==='accepted' && !wasAccepted){
             var who=users[p.new.to_id]?users[p.new.to_id].name:'Bondhu';
             toast('🎉 '+who+' request accept korse! Ekhon chat korte parba.');
             pop(920);
           }
-          refreshSocial();
         })
       .on('postgres_changes',
         {event:'UPDATE',schema:'public',table:'friend_requests',filter:'to_id=eq.'+me.id},
-        function(){ refreshSocial(); })
+        function(p){ upsertRequest(p.new); })
       .on('postgres_changes',
         {event:'DELETE',schema:'public',table:'friend_requests'},
-        function(){ refreshSocial(); })
+        function(p){
+          if(p.old && p.old.id!=null) dropRequest(p.old.id);
+          else refreshSocial();
+        })
       .on('presence',{event:'sync'},function(){
         var state=channel.presenceState();
         onlineIds={};
         Object.keys(state).forEach(function(k){ onlineIds[k]=true; });
         renderList();
         updatePartnerStatus();
+      })
+      .on('presence',{event:'leave'},function(p){
+        var left=p.leftPresences||[];
+        left.forEach(function(pr){
+          var uid=pr.uid||p.key;
+          if(uid && users[uid]) users[uid].last_seen=Date.now();
+        });
+        renderList(); updatePartnerStatus();
       })
       .on('broadcast',{event:'typing'},function(p){
         var d=p.payload||{};
@@ -1002,16 +1170,28 @@
       })
       .subscribe(function(status){
         if(status==='SUBSCRIBED'){
+          realtimeLive=true;
           setConn('● Live','live');
           try{ channel.track({name:me.name,uid:me.id}); }catch(e){}
-        }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
+          touchLastSeen();
+          refreshSocial(); /* catch anything missed while disconnected */
+        }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+          realtimeLive=false;
           setConn('● Reconnecting…','error');
-        }else if(status==='CLOSED'){
-          setConn('● Offline','error');
+          clearTimeout(resubTimer);
+          resubTimer=setTimeout(function(){
+            if(!me) return;
+            if(channel && sb){ try{ sb.removeChannel(channel); }catch(e){} }
+            channel=null; subscribed=false;
+            subscribe();
+          },3000);
         }
       });
   }
-  setInterval(function(){ if(me && subscribed) loadRequests().catch(function(){}); },45000);
+  /* poll fallback ONLY while realtime is down — requests still appear fast */
+  setInterval(function(){
+    if(me && !realtimeLive){ loadProfiles().then(loadRequests).catch(function(){}); }
+  },15000);
   function broadcast(event,payload){
     if(!channel) return;
     try{ channel.send({type:'broadcast',event:event,payload:payload}); }catch(e){}
@@ -1020,7 +1200,7 @@
   function onIncoming(m){
     if(!m || m.receiver!==me.id) return;
     var pid=m.sender;
-    lastMsg[pid]={text:m.text,ts:Number(m.ts),sender:m.sender};
+    lastMsg[pid]={text:previewFor(m),ts:Number(m.ts),sender:m.sender};
     if(typingFrom===pid){ typingFrom=null; hideTypingBubble(); }
     var viewing = partner && partner.id===pid && m.room===room &&
       (document.body.classList.contains('chat-open') || window.innerWidth>=920);
@@ -1035,7 +1215,7 @@
     }else{
       unread[pid]=(unread[pid]||0)+1;
       var senderName=users[pid]?users[pid].name:'Keu ekjon';
-      toast('💬 '+senderName+': '+String(m.text).slice(0,60),pid);
+      toast('💬 '+senderName+': '+String(previewFor(m)).slice(0,60),pid);
       if(!users[pid]) loadData();
     }
     renderList();
@@ -1123,7 +1303,7 @@
       var preview, previewCls='row-preview';
       if(typingFrom===u.id){ preview='typing…'; previewCls+=' typing'; }
       else if(lm) preview=(lm.sender===me.id?'You: ':'')+lm.text;
-      else preview=onlineIds[u.id]?'Active now — hi bolo 👋':'Chat shuru korte tap koro';
+      else preview=lastSeenLabel(u);
       return '<button type="button" class="chat-row'+(count?' unread':'')+(partner&&partner.id===u.id?' selected':'')+'" data-open="'+esc(u.id)+'">'
         +avatarHTML(u,56)
         +'<span class="row-main">'
@@ -1150,7 +1330,7 @@
     if(incoming.length){
       html+='<div class="section-title">📩 Tomar kache ashse ('+incoming.length+')</div>';
       html+=incoming.map(function(r){
-        return personRow(byId[r.from_id],'Bondhu hote chay 🤝',
+        return personRow(byId[r.from_id],'Bondhu hote chay 🤝 • '+lastSeenLabel(byId[r.from_id]),
           '<button type="button" class="act-btn primary" data-action="accept" data-req="'+esc(r.id)+'">Accept ✓</button>'
           +'<button type="button" class="act-btn danger" data-action="decline" data-req="'+esc(r.id)+'">Decline</button>');
       }).join('');
@@ -1158,7 +1338,7 @@
     if(outgoing.length){
       html+='<div class="section-title">📤 Tumi pathaiso ('+outgoing.length+')</div>';
       html+=outgoing.map(function(r){
-        return personRow(byId[r.to_id],'Accept er opekkhay…',
+        return personRow(byId[r.to_id],'Accept er opekkhay… • '+lastSeenLabel(byId[r.to_id]),
           '<span class="pending-tag">Pending ⏳</span>'
           +'<button type="button" class="act-btn danger" data-action="cancel" data-req="'+esc(r.id)+'">Cancel</button>');
       }).join('');
@@ -1186,7 +1366,7 @@
     }
     chatList.innerHTML='<div class="section-title">Manush ('+people.length+')</div>'+people.map(function(u){
       var r=requestWith(u.id);
-      var sub=onlineIds[u.id]?'🟢 Active now':'Sohol Chat e ache';
+      var sub=lastSeenLabel(u)==='Private chat 🔒'?'Sohol Chat e ache':lastSeenLabel(u);
       var actions;
       if(r && r.status==='pending' && r.to_id===me.id){
         sub='Tomake request pathaise 📩';
@@ -1278,12 +1458,10 @@
     if(typingFrom===partner.id){
       partnerStatus.textContent='typing…';
       partnerStatus.className='typing';
-    }else if(onlineIds[partner.id]){
-      partnerStatus.textContent='🟢 Active now';
-      partnerStatus.className='online';
     }else{
-      partnerStatus.textContent='Private chat 🔒';
-      partnerStatus.className='';
+      var label=lastSeenLabel(users[partner.id]||partner);
+      partnerStatus.textContent=label;
+      partnerStatus.className=onlineIds[partner.id]?'online':'';
     }
   }
 
@@ -1329,9 +1507,10 @@
     resetRenderState();
     if(!sb) return;
     /* private room only: room = sorted pair of the two user ids */
-    sb.from('dm2').select('id,room,sender,receiver,text,ts')
-      .eq('room',myRoom)
-      .order('ts',{ascending:false}).limit(PAGE)
+    fetchDm(function(cols){
+      return sb.from('dm2').select(cols).eq('room',myRoom)
+        .order('ts',{ascending:false}).limit(PAGE);
+    })
       .then(function(res){
         if(token!==loadToken || !partner || partner.id!==myPartner.id) return;
         if(res.error) throw res.error;
@@ -1372,9 +1551,10 @@
     loadingOlder=true;
     olderLoader.classList.add('show');
     var token=loadToken, myRoom=room;
-    sb.from('dm2').select('id,room,sender,receiver,text,ts')
-      .eq('room',myRoom).lt('ts',oldestTs)
-      .order('ts',{ascending:false}).limit(PAGE)
+    fetchDm(function(cols){
+      return sb.from('dm2').select(cols).eq('room',myRoom).lt('ts',oldestTs)
+        .order('ts',{ascending:false}).limit(PAGE);
+    })
       .then(function(res){
         if(token!==loadToken) return;
         if(res.error) throw res.error;
@@ -1443,8 +1623,15 @@
     var col=document.createElement('div');
     col.className='col';
     var bubble=document.createElement('div');
-    bubble.className='bubble'+(isEmojiOnly(m.text)?' emoji-only':'')+(isPending?' pending':'')+(m._failed?' failed':'');
-    bubble.textContent=m.text;
+    var kind=m.kind||'text';
+    bubble.className='bubble'+(kind==='text'&&isEmojiOnly(m.text)?' emoji-only':'')
+      +(kind==='file'?' file-bubble':'')+(kind==='voice'?' voice-bubble':'')
+      +(isPending?' pending':'')+(m._failed?' failed':'');
+    if(kind==='file' || kind==='voice'){
+      fillMediaBubble(bubble,m,kind);
+    }else{
+      bubble.textContent=m.text;
+    }
     bubble.title='Double-tap = ❤️';
     bubble.addEventListener('dblclick',function(){ toggleReaction(ts); });
     if(m._failed) bubble.addEventListener('click',function(){ retryMessage(m,bubble); });
@@ -1474,6 +1661,76 @@
     return bubble;
   }
 
+  var BAR_H=[10,18,26,14,22,30,16,24,12,20,28,15,23,11,19,26,14,21,17,25];
+  function fillMediaBubble(bubble,m,kind){
+    var url=safeUrl(m._localUrl||m.file_url);
+    bubble.innerHTML='';
+    if(kind==='file' && isImageName(m.file_name) && url){
+      var a=document.createElement('a');
+      a.href=safeUrl(m.file_url)||url; a.target='_blank'; a.rel='noopener';
+      var img=document.createElement('img');
+      img.className='msg-img'; img.src=url; img.alt=m.file_name||'Photo'; img.loading='lazy';
+      img.addEventListener('load',function(){ if(nearBottom()) scrollBottom(); });
+      a.appendChild(img); bubble.appendChild(a);
+      return;
+    }
+    if(kind==='file'){
+      var link=document.createElement('a');
+      link.className='file-card';
+      if(url){ link.href=url; link.target='_blank'; link.rel='noopener'; link.setAttribute('download',m.file_name||'file'); }
+      var sizeTxt=m._size?fmtSize(m._size):'Tap kore download koro';
+      link.innerHTML='<span class="file-ico">📎</span><span class="file-meta">'
+        +'<span class="file-name">'+esc(m.file_name||'File')+'</span>'
+        +'<span class="file-sub" style="display:block">'+esc(sizeTxt)+' • Download ⬇</span></span>';
+      bubble.appendChild(link);
+      return;
+    }
+    /* voice */
+    var card=document.createElement('div'); card.className='voice-card';
+    var play=document.createElement('button');
+    play.type='button'; play.className='voice-play'; play.setAttribute('aria-label','Voice message play koro');
+    play.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    var bars=document.createElement('span'); bars.className='voice-bars';
+    BAR_H.forEach(function(h){ var i=document.createElement('i'); i.style.height=h+'px'; bars.appendChild(i); });
+    var dur=document.createElement('span'); dur.className='voice-dur';
+    var nameDur=/voice-(\d+)s/i.exec(m.file_name||'');
+    dur.textContent=fmtDur(m._dur||(nameDur?nameDur[1]:0));
+    var audio=document.createElement('audio');
+    audio.preload='metadata'; if(url) audio.src=url;
+    audio.addEventListener('loadedmetadata',function(){
+      if(isFinite(audio.duration)&&audio.duration>0) dur.textContent=fmtDur(audio.duration);
+    });
+    function setIcon(playing){
+      play.innerHTML=playing
+        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+    }
+    audio.addEventListener('timeupdate',function(){
+      var frac=(audio.duration&&isFinite(audio.duration))?audio.currentTime/audio.duration:0;
+      var lit=Math.round(frac*BAR_H.length);
+      [].slice.call(bars.children).forEach(function(b,i){ b.classList.toggle('on',i<lit); });
+      if(audio.currentTime>0) dur.textContent=fmtDur(audio.currentTime);
+    });
+    audio.addEventListener('ended',function(){
+      setIcon(false);
+      [].slice.call(bars.children).forEach(function(b){ b.classList.remove('on'); });
+      if(isFinite(audio.duration)) dur.textContent=fmtDur(audio.duration);
+      if(playingAudio===audio) playingAudio=null;
+    });
+    play.addEventListener('click',function(e){
+      e.stopPropagation();
+      if(!url){ toast('Voice ta load hoy ni broh 😢'); return; }
+      if(audio.paused){
+        if(playingAudio && playingAudio!==audio) playingAudio.pause();
+        playingAudio=audio;
+        audio.play().then(function(){ setIcon(true); },function(){ toast('Play holo na broh 😢'); });
+      }else{
+        audio.pause(); setIcon(false);
+      }
+    });
+    card.appendChild(play); card.appendChild(bars); card.appendChild(dur); card.appendChild(audio);
+    bubble.appendChild(card);
+  }
   function attachReaction(row){
     if(row.querySelector('.reaction')) return;
     var r=document.createElement('span');
@@ -1531,20 +1788,151 @@
     deliver(msg);
   }
   function deliver(msg){
-    var payload={room:msg.room,sender:msg.sender,receiver:msg.receiver,text:msg.text,ts:msg.ts};
-    sb.from('dm2').insert(payload).select('id').single()
-      .then(function(res){
-        if(res.error) throw res.error;
-        msg._pending=false; msg._failed=false;
-        if(res.data && res.data.id!=null){ msg.id=res.data.id; seenIds[msg.id]=true; }
-        refreshBubble(msg);
-      })
-      .catch(function(){
-        msg._pending=false; msg._failed=true;
-        refreshBubble(msg);
-        toast('Message jai ni broh 😢 Bubble e tap kore abar pathao');
+    var kind=msg.kind||'text';
+    var uploadStep=Promise.resolve();
+    if((kind==='file'||kind==='voice') && msg._file && !msg.file_url){
+      uploadName.textContent=(kind==='voice'?'🎤 Voice upload hocche…':'📤 '+(msg.file_name||'File')+' upload hocche…');
+      uploadBar.classList.add('show');
+      var safeName=String(msg.file_name||'file').replace(/[^\w.\-]+/g,'_').slice(-80);
+      var path=me.id+'/'+msg.ts+'-'+safeName;
+      uploadStep=sb.storage.from('chat-files')
+        .upload(path,msg._file,{contentType:msg._file.type||'application/octet-stream',upsert:false})
+        .then(function(res){
+          if(res.error) throw res.error;
+          var pub=sb.storage.from('chat-files').getPublicUrl(path);
+          msg.file_url=pub&&pub.data?pub.data.publicUrl:'';
+          if(!msg.file_url) throw new Error('no public url');
+        });
+    }
+    uploadStep.then(function(){
+      var payload={room:msg.room,sender:msg.sender,receiver:msg.receiver,text:msg.text,ts:msg.ts};
+      if(kind!=='text'){
+        payload.kind=kind; payload.file_url=msg.file_url; payload.file_name=msg.file_name;
+      }
+      return sb.from('dm2').insert(payload).select('id').single().then(function(res){
+        if(res.error && kind!=='text' && /kind|file_url|file_name|column/i.test(res.error.message||'')){
+          /* schema not ready yet: still deliver as a link message */
+          var fallback={room:msg.room,sender:msg.sender,receiver:msg.receiver,
+            text:previewFor(msg)+'\n'+msg.file_url,ts:msg.ts};
+          return sb.from('dm2').insert(fallback).select('id').single();
+        }
+        return res;
       });
+    }).then(function(res){
+      uploadBar.classList.remove('show');
+      if(res.error) throw res.error;
+      msg._pending=false; msg._failed=false;
+      if(res.data && res.data.id!=null){ msg.id=res.data.id; seenIds[msg.id]=true; }
+      refreshBubble(msg);
+      if(kind==='file') toast('📎 File pathano hoise!');
+      if(kind==='voice') toast('🎤 Voice pathano hoise!');
+    }).catch(function(){
+      uploadBar.classList.remove('show');
+      msg._pending=false; msg._failed=true;
+      refreshBubble(msg);
+      toast(kind==='text'?'Message jai ni broh 😢 Bubble e tap kore abar pathao'
+        :'Upload holo na broh 😢 Bubble e tap kore abar try koro');
+    });
   }
+  function sendMedia(file,kind,durSec){
+    if(!partner) return;
+    if(!sb){ toast('Connection nai broh, ektu pore abar try koro'); return; }
+    if(file.size>25*1024*1024){ toast('File ta onek boro broh 😢 Max 25MB pathano jabe.'); return; }
+    var msg={room:room,sender:me.id,receiver:partner.id,ts:Date.now(),_pending:true,
+      kind:kind,file_name:file.name,_file:file,_size:file.size,_dur:durSec||0,
+      _localUrl:URL.createObjectURL(file),
+      text:kind==='voice'?'🎤 Voice message':(isImageName(file.name)?'📷 Photo':'📎 '+file.name)};
+    msgs.push(msg);
+    renderMessage(msg,true,false);
+    lastMsg[partner.id]={text:previewFor(msg),ts:msg.ts,sender:me.id};
+    renderList();
+    pop(660);
+    deliver(msg);
+  }
+  attachBtn.addEventListener('click',function(){
+    if(!partner){ toast('Age ekjon bondhu select koro broh'); return; }
+    fileInput.click();
+  });
+  fileInput.addEventListener('change',function(){
+    var f=fileInput.files&&fileInput.files[0];
+    fileInput.value='';
+    if(f) sendMedia(f,'file',0);
+  });
+
+  /* ================= voice recording ================= */
+  (function(){
+    var wave=recordBar.querySelector('.rec-wave');
+    for(var i=0;i<26;i++){
+      var bar=document.createElement('i');
+      bar.style.animationDelay=(i*0.07)+'s';
+      wave.appendChild(bar);
+    }
+  })();
+  function stopRecUI(){
+    clearInterval(recTimerInt); recTimerInt=null;
+    recordBar.classList.remove('show');
+    micBtn.classList.remove('recording');
+    if(recStream){ recStream.getTracks().forEach(function(t){ t.stop(); }); recStream=null; }
+    mediaRec=null;
+  }
+  function startRecording(){
+    if(!partner){ toast('Age ekjon bondhu select koro broh'); return; }
+    if(mediaRec) return;
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
+      toast('Ei browser e voice record hobe na broh 😢 Chrome use koro.');
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      recStream=stream; recChunks=[]; recSendWanted=false;
+      var mime='';
+      ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg'].forEach(function(m){
+        if(!mime && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime=m;
+      });
+      mediaRec=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);
+      mediaRec.ondataavailable=function(e){ if(e.data&&e.data.size) recChunks.push(e.data); };
+      mediaRec.onstop=function(){
+        var durSec=Math.max(1,Math.round((Date.now()-recStart)/1000));
+        var type=(mediaRec&&mediaRec.mimeType)||mime||'audio/webm';
+        var ext=type.indexOf('mp4')>-1?'m4a':(type.indexOf('ogg')>-1?'ogg':'webm');
+        var blob=new Blob(recChunks,{type:type});
+        var wanted=recSendWanted;
+        stopRecUI();
+        if(wanted && blob.size>0){
+          var file;
+          try{ file=new File([blob],'voice-'+durSec+'s.'+ext,{type:type}); }
+          catch(e){ file=blob; file.name='voice-'+durSec+'s.'+ext; }
+          sendMedia(file,'voice',durSec);
+        }else if(wanted){
+          toast('Voice record hoy ni broh, abar try koro 🎤');
+        }
+      };
+      mediaRec.start(250);
+      recStart=Date.now();
+      recTimer.textContent='0:00';
+      recordBar.classList.add('show');
+      micBtn.classList.add('recording');
+      emojiPanel.classList.remove('open');
+      recTimerInt=setInterval(function(){
+        var sec=Math.floor((Date.now()-recStart)/1000);
+        recTimer.textContent=fmtDur(sec);
+        if(sec>=300 && mediaRec && mediaRec.state==='recording'){ recSendWanted=true; mediaRec.stop(); }
+      },250);
+      pop(880);
+    }).catch(function(){
+      toast('Mic permission dao broh 🎤 Na dile voice record hobe na.');
+    });
+  }
+  micBtn.addEventListener('click',function(){
+    if(mediaRec && mediaRec.state==='recording'){ recSendWanted=true; mediaRec.stop(); }
+    else startRecording();
+  });
+  $('recSend').addEventListener('click',function(){
+    if(mediaRec && mediaRec.state==='recording'){ recSendWanted=true; mediaRec.stop(); }
+  });
+  $('recCancel').addEventListener('click',function(){
+    if(mediaRec && mediaRec.state==='recording'){ recSendWanted=false; mediaRec.stop(); toast('Voice cancel kore diso'); }
+  });
+
   function refreshBubble(msg){
     var row=messagesEl.querySelector('.row[data-ts="'+msg.ts+'"]');
     if(!row) return;
@@ -1577,6 +1965,7 @@
     var has=!!textInput.value.trim();
     sendBtn.hidden=!has;
     likeBtn.hidden=has;
+    micBtn.hidden=has;
   }
   textInput.addEventListener('input',function(){
     autoGrow();
