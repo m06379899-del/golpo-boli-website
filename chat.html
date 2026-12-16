@@ -56,9 +56,9 @@
   ::-webkit-scrollbar-track{background:transparent}
 
   /* ================= AUTH ================= */
-  #authView{height:100%;display:grid;place-items:center;padding:20px;overflow-y:auto;position:relative}
+  #authView{height:100%;display:flex;padding:20px;overflow-y:auto;position:relative}
   .auth-card{
-    width:100%;max-width:420px;text-align:center;position:relative;
+    width:100%;max-width:420px;text-align:center;position:relative;margin:auto;
     background:linear-gradient(165deg,rgba(255,255,255,.11),rgba(255,255,255,.045));
     border:1px solid var(--stroke);border-radius:32px;padding:40px 32px 30px;
     box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.16);
@@ -126,6 +126,19 @@
   #authBtn:disabled{opacity:.55;transform:none;cursor:default}
   .auth-note{margin:17px 0 0;color:var(--faint);font-size:12.5px;line-height:1.7}
   .auth-note b{color:var(--muted)}
+  #googleBtn{
+    width:100%;border:1px solid rgba(255,255,255,.85);background:#fff;color:#1f1f2e;border-radius:17px;
+    padding:15px 16px;font-size:16px;font-weight:800;min-height:56px;letter-spacing:.1px;
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 #fff;
+    transition:transform .14s,box-shadow .14s,opacity .14s;
+  }
+  #googleBtn:hover{transform:translateY(-1.5px);box-shadow:0 16px 36px rgba(0,0,0,.44),inset 0 1px 0 #fff}
+  #googleBtn:active{transform:scale(.982)}
+  #googleBtn:disabled{opacity:.6;transform:none;cursor:default}
+  #googleBtn svg{flex:none}
+  .auth-divider{display:flex;align-items:center;gap:13px;margin:20px 2px;color:var(--faint);font-size:12.5px;font-weight:700}
+  .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--stroke)}
 
   /* ================= APP SHELL ================= */
   #appView{height:100%;display:flex;position:relative}
@@ -442,8 +455,14 @@
     <h1>Sohol Chat</h1>
     <p class="tagline">Friend request accept holei chat — sudhu tumi ar se,<br>server thekei lock kora, ar keu dekhte parbe na. 🔒</p>
     <div class="feature-chips" aria-hidden="true">
-      <span>🔒 Server-secure</span><span>👥 Friend request</span><span>📎 File share</span><span>🎤 Voice</span><span>🟢 Last online</span>
+      <span>📧 Gmail login</span><span>🔒 Server-secure</span><span>👥 Friend request</span><span>📎 File share</span><span>🎤 Voice</span><span>🟢 Last online</span>
     </div>
+
+    <button id="googleBtn" type="button">
+      <svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      <span id="googleBtnLabel">Gmail diye login koro</span>
+    </button>
+    <div class="auth-divider" aria-hidden="true">othoba naam + PIN diye</div>
 
     <form id="authForm" novalidate>
       <div class="field">
@@ -464,7 +483,7 @@
       <div class="auth-error" id="authError" role="alert"></div>
       <button id="authBtn" type="submit">Chat e dhuko ➤</button>
     </form>
-    <p class="auth-note"><b>Notun hole</b> account auto baniye jabe.<br><b>Age theke thakle</b> same naam + PIN dilei login hobe.<br>PIN ta mone rekho broh, vule gele dhukte parba na!</p>
+    <p class="auth-note"><b>Gmail diye dhukle</b> PIN lagbe na, Google account diyei login hobe.<br><b>Notun hole</b> account auto baniye jabe.<br><b>Age theke thakle</b> same naam + PIN dilei login hobe.<br>PIN ta mone rekho broh, vule gele dhukte parba na!</p>
   </div>
 </div>
 
@@ -612,11 +631,13 @@
   var realtimeLive = false, resubTimer = null, lastSeenOk = true;
   var mediaRec = null, recChunks = [], recStart = 0, recTimerInt = null, recStream = null, recSendWanted = false;
   var playingAudio = null;
+  var entering = false;        /* guard: session restore / OAuth return runs once */
 
   /* ================= dom ================= */
   function $(id){ return document.getElementById(id); }
   var authView=$('authView'), appView=$('appView'), authForm=$('authForm'), authCard=$('authCard'),
       nameInput=$('nameInput'), authError=$('authError'), authBtn=$('authBtn'),
+      googleBtn=$('googleBtn'), googleBtnLabel=$('googleBtnLabel'),
       pinBoxes=[].slice.call(document.querySelectorAll('.pin-box')),
       chatList=$('chatList'), searchInput=$('searchInput'),
       activeRow=$('activeRow'), activeScroll=$('activeScroll'),
@@ -829,6 +850,86 @@
           });
       });
   }
+
+  /* ================= Gmail / Google login =================
+     Supabase Auth OAuth: Google verifies the Gmail account, then
+     redirects back here with a session. First time, a profile is
+     created from the Google name (suffix added if the name is taken).
+     Naam + PIN login stays as the other way in. */
+  function isGoogleUser(user){
+    if(!user) return false;
+    if(user.app_metadata && user.app_metadata.provider==='google') return true;
+    return (user.identities||[]).some(function(i){ return i && i.provider==='google'; });
+  }
+  function googleDisplayName(user){
+    var meta=user.user_metadata||{};
+    var raw=meta.full_name||meta.name||(user.email?String(user.email).split('@')[0]:'')||'Bondhu';
+    var clean=String(raw).trim().replace(/\s+/g,' ').slice(0,30).trim();
+    return clean.length>=2?clean:'Bondhu';
+  }
+  function createUniqueProfile(user,base,attempt){
+    var candidate;
+    if(attempt===0) candidate=base;
+    else if(attempt<=20){
+      var suffix=' '+(attempt+1);
+      candidate=base.slice(0,30-suffix.length).trim()+suffix;
+    }else{
+      var rand=' '+Math.floor(1000+Math.random()*9000);
+      candidate=base.slice(0,30-rand.length).trim()+rand;
+    }
+    var pattern=candidate.replace(/[\\%_]/g,function(c){ return '\\'+c; });
+    return sb.from('profiles').select('id,name').ilike('name',pattern).limit(1)
+      .then(function(res){
+        if(res.error) throw res.error;
+        if(res.data && res.data.length && res.data[0].id!==user.id){
+          return createUniqueProfile(user,base,attempt+1);
+        }
+        return sb.from('profiles').insert({id:user.id,name:candidate})
+          .select('id,name').single()
+          .then(function(r){
+            if(r.error){
+              if(r.error.code==='23505'||/duplicate|unique/i.test(r.error.message||'')){
+                return createUniqueProfile(user,base,attempt+1);
+              }
+              throw r.error;
+            }
+            return {profile:r.data,isNew:true};
+          });
+      });
+  }
+  function ensureGoogleProfile(user){
+    return sb.from('profiles').select('id,name').eq('id',user.id).maybeSingle()
+      .then(function(res){
+        if(res.error) throw res.error;
+        if(res.data) return {profile:res.data,isNew:false};
+        return createUniqueProfile(user,googleDisplayName(user),0);
+      });
+  }
+  function googleFail(err){
+    var msg=(err&&err.message)||'';
+    googleBtn.disabled=false;
+    googleBtnLabel.textContent='Gmail diye login koro';
+    if(/provider is not enabled|unsupported provider|validation_failed/i.test(msg)){
+      authFail('Gmail login ekhono setup hocche broh 😢 Ektu pore abar try koro, tokhon naam + PIN diye dhuko.');
+    }else if(/popup|redirect/i.test(msg)){
+      authFail('Gmail login er page khulte parlo na broh 😢 Browser e abar try koro.');
+    }else{
+      authFail('Gmail diye login holo na broh 😢 Internet check kore abar try koro, naile naam + PIN diye dhuko.');
+    }
+  }
+  googleBtn.addEventListener('click',function(){
+    authError.classList.remove('show');
+    if(!sb){ authFail('Internet connection nai broh, check kore abar try koro.'); return; }
+    googleBtn.disabled=true;
+    googleBtnLabel.textContent='Google e niye jacche… ⏳';
+    sb.auth.signInWithOAuth({
+      provider:'google',
+      options:{redirectTo:location.origin+location.pathname}
+    }).then(function(res){
+      if(res && res.error) googleFail(res.error);
+      /* success: browser is already on its way to Google */
+    }).catch(googleFail);
+  });
 
   authForm.addEventListener('submit',function(e){
     e.preventDefault();
@@ -2019,20 +2120,80 @@
 
   /* ================= boot ================= */
   try{ localStorage.removeItem('sohol-chat-session'); }catch(e){}
+
+  /* OAuth error comes back in the URL (#error=... or ?error=...) */
+  function oauthErrorFromUrl(){
+    try{
+      var hash=new URLSearchParams((location.hash||'').replace(/^#/,''));
+      var query=new URLSearchParams(location.search||'');
+      var err=hash.get('error')||query.get('error');
+      if(!err) return null;
+      return hash.get('error_description')||query.get('error_description')||err;
+    }catch(e){ return null; }
+  }
+  function cleanAuthUrl(){
+    try{
+      if(location.hash||/[?&](error|code)=/.test(location.search||'')){
+        history.replaceState(null,'',location.pathname);
+      }
+    }catch(e){}
+  }
+  function enterFromSession(user){
+    if(!user||me||entering) return;
+    entering=true;
+    var google=isGoogleUser(user);
+    var ready=google
+      ? ensureGoogleProfile(user)
+      : sb.from('profiles').select('id,name').eq('id',user.id).maybeSingle()
+          .then(function(r){
+            if(r.error) throw r.error;
+            return r.data?{profile:r.data,isNew:false}:null;
+          });
+    ready.then(function(result){
+      cleanAuthUrl();
+      if(!result){
+        entering=false;
+        sb.auth.signOut();
+        nameInput.focus();
+        return;
+      }
+      me={id:result.profile.id,name:result.profile.name};
+      entering=false;
+      enterApp();
+      if(google){
+        pop(880);
+        toast(result.isNew
+          ? 'Welcome broh! 🎉 Gmail diye account banano hoye gese. Discover theke friend request pathao!'
+          : 'Welcome back, '+me.name+'! 👋 Gmail diye login hoise.');
+      }
+    }).catch(function(err){
+      entering=false;
+      cleanAuthUrl();
+      if(google){
+        sb.auth.signOut();
+        googleFail(err);
+      }else{
+        nameInput.focus();
+      }
+    });
+  }
+
   if(sb){
+    var oauthError=oauthErrorFromUrl();
+    if(oauthError){
+      cleanAuthUrl();
+      googleFail(new Error(oauthError));
+    }
+    /* fallback if the OAuth session lands after getSession resolved */
+    sb.auth.onAuthStateChange(function(event,session){
+      if(event==='SIGNED_IN'&&session&&session.user&&isGoogleUser(session.user)){
+        enterFromSession(session.user);
+      }
+    });
     sb.auth.getSession().then(function(res){
       var session=res.data&&res.data.session;
-      if(!session||!session.user){ nameInput.focus(); return null; }
-      return sb.from('profiles').select('id,name').eq('id',session.user.id).maybeSingle()
-        .then(function(r){
-          if(r.data){
-            me={id:r.data.id,name:r.data.name};
-            enterApp();
-          }else{
-            sb.auth.signOut();
-            nameInput.focus();
-          }
-        });
+      if(!session||!session.user){ if(!oauthError) nameInput.focus(); return; }
+      enterFromSession(session.user);
     }).catch(function(){ nameInput.focus(); });
   }else{
     nameInput.focus();
