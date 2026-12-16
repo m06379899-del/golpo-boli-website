@@ -577,6 +577,25 @@
   @keyframes callBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
   @media (prefers-reduced-motion:reduce){#callOverlay.ringing .call-avatar-wrap::before,#callOverlay.ringing .call-avatar-wrap::after,.call-action.accept .ca-ico{animation:none}}
 
+  /* ===== AI contacts ===== */
+  .ai-badge{font-size:10px;font-weight:900;letter-spacing:.5px;color:#0b0b22;background:linear-gradient(120deg,#5ee7ff,#2ee59d);
+    border-radius:999px;padding:2.5px 8px;flex:none;vertical-align:2px}
+  .ai-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+  .ai-chips button{border:1px solid var(--stroke);background:var(--panel-2);color:var(--text);border-radius:999px;
+    padding:10px 15px;font-size:13.5px;font-weight:700;min-height:44px;transition:transform .13s,background .13s}
+  .ai-chips button:hover{background:rgba(120,130,255,.25)}
+  .ai-chips button:active{transform:scale(.95)}
+  .key-card{border:1px solid var(--stroke-soft);background:rgba(255,255,255,.05);border-radius:18px;padding:14px;margin-top:12px;text-align:left}
+  .key-card h4{margin:0;font-size:15.5px}
+  .key-card .key-sub{font-size:12.5px;color:#a7aac4;margin:4px 0 0;line-height:1.55}
+  .key-card .key-sub a{color:#5ee7ff;font-weight:700}
+  .key-row{display:flex;gap:8px;margin-top:10px}
+  .key-row input{flex:1;min-width:0;margin-top:0!important}
+  .key-row button{border:1px solid var(--stroke-soft);background:rgba(255,255,255,.09);color:#fff;border-radius:15px;
+    padding:0 16px;font-weight:800;font-size:13.5px;min-height:48px;flex:none}
+  .key-status{font-size:12.5px;font-weight:700;margin-top:8px;min-height:17px;color:#a7aac4}
+  .key-status.ok{color:#2ee59d}.key-status.bad{color:#ff9db1}
+
   /* ===== Facebook-style profile + home feed + bottom nav ===== */
   [data-profile]{cursor:pointer}
   #bottomNav{flex:none;display:flex;gap:6px;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -597,9 +616,9 @@
     #chatList{padding-bottom:104px}
   }
   #socialPane{display:none;flex-direction:column;min-height:0}
-  body.view-home #socialPane,body.view-profile #socialPane{display:flex}
+  body.view-home #socialPane,body.view-profile #socialPane,body.view-admin #socialPane{display:flex}
   @media (min-width:920px){
-    body.view-home #chatPane,body.view-profile #chatPane{display:none}
+    body.view-home #chatPane,body.view-profile #chatPane,body.view-admin #chatPane{display:none}
     #socialPane{flex:1;min-width:0;background:rgba(255,255,255,.02)}
   }
   @media (max-width:919px){
@@ -687,6 +706,67 @@
   .feed-empty .big{font-size:46px;display:block;margin-bottom:10px}
   .feed-empty b{color:var(--text)}
   @media (max-width:560px){.cover{height:158px}.profile-avatar{width:112px;height:112px;font-size:46px;margin-top:-56px}.profile-id h2{font-size:24px}}
+
+  /* ===== group chat ===== */
+  .sender-name{font-size:12px;font-weight:800;margin:0 0 3px 12px;color:var(--cyan)}
+  .new-group-row .avatar{background:var(--grad);font-size:24px}
+  .group-badge{position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;background:var(--grad);
+    color:#fff;display:grid;place-items:center;font-size:11px;border:2.5px solid #0d0d26}
+  .member-row{display:flex;align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--stroke-soft)}
+  .member-row .avatar{width:46px;height:46px;font-size:18px}
+  .member-row .row-main{flex:1;min-width:0}
+  .member-tag{font-size:11px;font-weight:800;color:#ffc95e;background:rgba(247,185,40,.14);
+    border:1px solid rgba(247,185,40,.32);padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .pick-row{width:100%;display:flex;align-items:center;gap:12px;padding:9px 10px;margin-top:7px;text-align:left;
+    border:1.5px solid var(--stroke-soft);background:rgba(255,255,255,.05);color:#fff;border-radius:16px;min-height:58px}
+  .pick-row .avatar{width:44px;height:44px;font-size:17px}
+  .pick-row .row-main{flex:1;min-width:0}
+  .pick-row.picked{border-color:var(--cyan);background:rgba(0,212,255,.13)}
+  .pick-check{width:29px;height:29px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;
+    border:2px solid rgba(255,255,255,.35);color:transparent;font-size:15px}
+  .pick-row.picked .pick-check{background:var(--grad);border-color:transparent;color:#fff}
+  .group-head-av{width:84px;height:84px;font-size:34px;margin:2px auto 10px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+
+  /* ===== admin panel (owner only) ===== */
+  .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  @media (max-width:520px){.admin-stats{grid-template-columns:repeat(2,1fr)}}
+  .admin-stat{background:linear-gradient(165deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid var(--stroke-soft);
+    border-radius:18px;padding:15px 13px;text-align:center}
+  body.light .admin-stat{background:rgba(255,255,255,.9)}
+  .admin-stat .as-ico{font-size:24px;line-height:1.2}
+  .admin-stat .as-num{font-size:25px;font-weight:800;letter-spacing:-.5px;margin-top:3px;font-variant-numeric:tabular-nums}
+  .admin-stat .as-label{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+  .admin-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+  .admin-tabs button{border:1px solid var(--stroke-soft);background:rgba(0,0,0,.26);color:var(--muted);border-radius:999px;
+    padding:10px 15px;font-size:13.5px;font-weight:800;min-height:44px;transition:background .15s,color .15s,transform .13s}
+  body.light .admin-tabs button{background:rgba(255,255,255,.85)}
+  .admin-tabs button:active{transform:scale(.95)}
+  .admin-tabs button.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(90,60,255,.45)}
+  .admin-search{width:100%;border:1.5px solid var(--stroke-soft);background:rgba(0,0,0,.28);color:var(--text);border-radius:16px;
+    padding:13px 16px;font-size:15.5px;font-family:inherit;outline:none;min-height:50px;margin-bottom:12px}
+  body.light .admin-search{background:#fff}
+  .admin-search:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,123,255,.2)}
+  .admin-search::placeholder{color:var(--faint)}
+  .admin-row{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--stroke-soft)}
+  .admin-row:last-child{border-bottom:0}
+  .admin-row .avatar{width:50px;height:50px;font-size:20px}
+  .admin-row .row-main{flex:1;min-width:0}
+  .admin-row .ar-name{font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .admin-row .ar-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .admin-actions{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+  .admin-actions .act-btn{padding:8px 12px;font-size:12.5px;min-height:38px}
+  @media (max-width:520px){.admin-row{align-items:flex-start}.admin-actions{flex-direction:column;align-items:stretch}}
+  .ban-tag{font-size:11px;font-weight:900;color:#ff9db1;background:rgba(255,77,109,.15);border:1px solid rgba(255,77,109,.4);
+    padding:3px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+  .owner-tag{font-size:11px;font-weight:900;color:#0b0b22;background:linear-gradient(120deg,#f7b928,#ff7a45);
+    padding:3px 9px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+  .admin-thumb{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:none;border:1px solid var(--stroke-soft)}
+  .admin-empty{text-align:center;color:var(--muted);padding:30px 20px;line-height:1.7;font-size:14.5px}
+  .admin-empty .big{font-size:42px;display:block;margin-bottom:9px}
+  .sheet .danger-solid{width:100%;border:0;background:linear-gradient(135deg,#ff4d6d,#e01e4f);color:#fff;border-radius:15px;
+    padding:14px;font-weight:800;margin-top:12px;min-height:52px;box-shadow:0 10px 26px rgba(255,45,95,.4)}
+  .nav-btn[hidden]{display:none!important}
+  .sheet label.sheet-label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#a7aac4;margin:14px 3px 2px}
 </style>
 </head>
 <body>
@@ -745,6 +825,8 @@
           <button class="icon-btn install-btn" type="button" aria-label="App install koro" title="App install koro" hidden>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 11 12 16 17 11"/><path d="M4 19h16"/></svg>
           </button>
+          <button class="icon-btn" id="newGroupBtn" type="button" aria-label="Notun group banao" title="Notun group banao">👥</button>
+          <button class="icon-btn" id="aiKeysBtn" type="button" aria-label="AI API key settings" title="AI API key settings">🔑</button>
           <button class="icon-btn" id="modeBtn" type="button" aria-label="Dark / light mode" title="Dark / light">🌙</button>
           <button class="icon-btn" id="profileBtn" type="button" aria-label="Profile" title="Profile / profile pic">👤</button>
           <button class="icon-btn" id="logoutBtn" type="button" aria-label="Logout" title="Logout">
@@ -778,6 +860,7 @@
         <button type="button" class="nav-btn" data-nav="home"><span class="nav-ico">🏠</span><span>Home</span></button>
         <button type="button" class="nav-btn active" data-nav="chats"><span class="nav-ico">💬</span><span>Chats</span><span class="nav-badge" id="chatNavBadge" hidden>0</span></button>
         <button type="button" class="nav-btn" data-nav="profile"><span class="nav-ico">👤</span><span>Profile</span></button>
+        <button type="button" class="nav-btn" data-nav="admin" id="adminNavBtn" hidden><span class="nav-ico">🛡️</span><span>Admin</span></button>
       </nav>
     </aside>
 
@@ -790,7 +873,7 @@
             </div>
           </div>
           <h3>Kar sathe chat korba?</h3>
-          <p>Discover theke friend request pathao, accept holei ekhane chat hobe. Prottek chat server thekei private 🔒</p>
+          <p>Discover theke friend request pathao, accept holei ekhane chat hobe. Chats list-e 🤖 AI Bondhurao ache — 🔑 API key add korei tader sathe chat shuru koro!</p>
         </div>
       </div>
 
@@ -931,6 +1014,7 @@
 <input type="file" id="coverFile" accept="image/*" hidden>
 <input type="file" id="postFile" accept="image/*" hidden>
 <input type="file" id="storyFile" accept="image/*,video/*" hidden>
+<input type="file" id="groupPhotoFile" accept="image/*" hidden>
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -947,12 +1031,32 @@
 
   /* ================= state ================= */
   var me = null;
+  /* Admin panel: sudhu owner Gmail gula — PIN account diye kokhono na.
+     Email gula code-e plain lekha nai, SHA-256 hash diye milano hoy;
+     asol permission server RLS diye lock (parent bosabe). */
+  var ADMIN_HASHES=['095ef412669ac67a84d87a0fc53d4768773d99df37ae34088452f16b7377af76',
+    'b6f8305d4d8bd4ad8dc1515a47c6c5dec6ad758862fb1685ea253eaa30fa0b1b',
+    '7823f969bd5b23430d3db246b9f21e9d13691dadddd3d85edf16e257f778eea9'];
+  function isAdmin(){ return !!(me&&me.isAdmin); }
+  function updateAdminVisibility(){ var b=document.getElementById('adminNavBtn'); if(b) b.hidden=!isAdmin(); }
+  function resolveAdmin(){
+    if(!me||!me.email||!(window.crypto&&crypto.subtle)){ updateAdminVisibility(); return; }
+    var who=me;
+    crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(me.email).trim().toLowerCase()))
+      .then(function(buf){
+        var hex=[].slice.call(new Uint8Array(buf)).map(function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
+        if(me===who){ me.isAdmin=ADMIN_HASHES.indexOf(hex)>-1; updateAdminVisibility(); }
+      }).catch(function(){});
+  }
   var users = {}, lastMsg = {}, unread = {}, readTs = {}, onlineIds = {};
   var tab = 'chats';                 /* chats | requests | discover */
   var requests = [];                 /* friend_requests rows involving me */
   var friends = {};                  /* id -> true (accepted) */
   var friendsLoaded = false;         /* friend list server theke asche kina */
   var partner = null, room = null;
+  var activeAI = null, aiHist = {}, aiHistFor = null, aiPending = {}, aiKeysCache = null, aiKeysFor = null;
+  var groups=[], groupMembers={}, groupLast={}, groupUnread={}, groupReadTs={};
+  var activeGroup=null, groupsOk=null, groupChannel=null, groupTyping=null, groupTypingTimer=null, groupLoadTimer=null;
   var msgs = [];               /* current room messages, oldest -> newest */
   var seenIds = {};
   var oldestTs = null, hasMore = false, loadingOlder = false;
@@ -1016,8 +1120,8 @@
   }
   function initialOf(name){ return (String(name||'?').trim().charAt(0)||'?').toUpperCase(); }
   function roomFor(a,b){ return [a,b].sort().join('_'); }
-  function avatarInner(u){ var url=u&&(u.avatar_url||(me&&u.id===me.id?prefs.avatar:'')); return url?'<img src="'+esc(safeUrl(url))+'" alt="">':esc(initialOf(displayName(u))); }
-  function setAvatarEl(el,u){ if(!el) return; var url=u&&(u.avatar_url||(me&&u.id===me.id?prefs.avatar:'')); el.style.background=url?'transparent':gradFor(u?u.id:'?'); el.innerHTML=url?'<img src="'+esc(safeUrl(url))+'" alt="">':esc(initialOf(displayName(u))); }
+  function avatarInner(u){ if(u&&u.isAI) return esc(u.emoji||'🤖'); var url=u&&(u.avatar_url||(me&&u.id===me.id?prefs.avatar:'')); return url?'<img src="'+esc(safeUrl(url))+'" alt="">':esc(initialOf(displayName(u))); }
+  function setAvatarEl(el,u){ if(!el) return; if(u&&u.isAI){ el.style.background=u.grad||gradFor(u.id); el.innerHTML=esc(u.emoji||'🤖'); return; } var url=u&&(u.avatar_url||(me&&u.id===me.id?prefs.avatar:'')); el.style.background=url?'transparent':gradFor(u?u.id:'?'); el.innerHTML=url?'<img src="'+esc(safeUrl(url))+'" alt="">':esc(initialOf(displayName(u))); }
   function parseReply(text){ var t=String(text||''); var m=/^\[\[reply:([\s\S]*?)\]\]\n([\s\S]*)$/.exec(t); if(m) return {quote:m[1],body:m[2]}; return {quote:'',body:t}; }
   function cleanText(m){ if(m&&m._deleted) return '🚫 Message delete kora hoise'; var t=parseReply(m?m.text:'').body; return t+(m&&m._edited?' (edited)':''); }
 
@@ -1034,6 +1138,7 @@
   toastEl.addEventListener('click',function(){
     toastEl.classList.remove('show');
     if(toastPartnerId==='__requests__') setTab('requests');
+    else if(toastPartnerId && String(toastPartnerId).indexOf('group:')===0){ var g=groupById(String(toastPartnerId).slice(6)); if(g) openGroup(g); }
     else if(toastPartnerId && users[toastPartnerId]) openChat(users[toastPartnerId]);
   });
   function setConn(text,cls){ connPill.textContent=text; connPill.className=cls||''; }
@@ -1083,6 +1188,7 @@
   }
   function isImageName(name){ return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(String(name||'')); }
   function lastSeenLabel(u){
+    if(u&&u.isAI) return '🟢 Active now • AI bondhu 🤖';
     if(!u) return 'Private chat 🔒';
     if(onlineIds[u.id]) return '🟢 Active now';
     var ts=Number(u.last_seen)||0;
@@ -1197,7 +1303,7 @@
   function cacheRecordFor(m,blob){
     return {
       key:m.file_url, id:(m.id==null?null:m.id), room:m.room,
-      sender:m.sender, receiver:m.receiver, ts:Number(m.ts),
+      sender:m.sender, receiver:m.receiver||null, group_id:m.group_id||null, ts:Number(m.ts),
       kind:m.kind, file_name:m.file_name||'', file_url:m.file_url,
       text:m.text||'', size:blob?blob.size:(m._size||0),
       type:blob?blob.type:'', blob:blob, cachedAt:Date.now()
@@ -1274,7 +1380,7 @@
     if(!sb || !isExpired(m) || m._cleanupTried) return;
     m._cleanupTried=true;
     if(m.id!=null){
-      try{ sb.from('dm2').delete().eq('id',m.id).then(function(){},function(){}); }catch(e){}
+      try{ sb.from(m.group_id?'group_messages':'dm2').delete().eq('id',m.id).then(function(){},function(){}); }catch(e){}
     }
     var path=storagePathOf(m.file_url);
     if(path){
@@ -1309,9 +1415,9 @@
       var extra=[];
       recs.forEach(function(r){
         if(!r || !r.blob) return;
-        if(me && r.sender!==me.id && r.receiver!==me.id) return;
+        if(me && r.sender!==me.id && r.receiver!==me.id && String(roomId).indexOf('group:')!==0) return;
         if((r.id!=null && seen['id:'+r.id]) || seen['url:'+r.file_url]) return;
-        var m={id:r.id,room:r.room,sender:r.sender,receiver:r.receiver,ts:Number(r.ts),
+        var m={id:r.id,room:r.room,sender:r.sender,receiver:r.receiver,group_id:r.group_id||null,ts:Number(r.ts),
           kind:r.kind,file_name:r.file_name,file_url:r.file_url,text:r.text,
           _size:r.size,_cached:true,_persisted:true,_cacheChecked:true,_fromCache:true};
         try{ m._cachedUrl=URL.createObjectURL(r.blob); }catch(e){}
@@ -1845,6 +1951,7 @@
       .then(function(ok){ if(ok) c.inviteDelivered=true; });
   }
   function startCall(kind){
+    if(activeAI){ toast('🤖 AI Bondhu ke call kora jay na broh, message dao'); return; }
     if(!partner) return;
     startCallWith(partner,kind);
   }
@@ -2393,7 +2500,7 @@
       })
       .then(function(user){ return ensureProfile(user,name); })
       .then(function(profile){
-        me={id:profile.id,name:profile.name};
+        me={id:profile.id,name:profile.name,email:email};
         finishLogin(isNew);
       })
       .catch(function(err){
@@ -2428,8 +2535,10 @@
       if(channel && sb){ try{ sb.removeChannel(channel); }catch(e){} }
       touchLastSeen();
       channel=null; subscribed=false; realtimeLive=false; clearTimeout(resubTimer); if(typeof storyChannel!=='undefined'&&storyChannel&&sb){ try{sb.removeChannel(storyChannel);}catch(e){} storyChannel=null; }
-      me=null; partner=null; room=null; users={}; lastMsg={}; unread={}; onlineIds={}; msgs=[];
-      requests=[]; friends={}; tab='chats'; stories=[]; posts=[]; postLikes={}; postComments={}; postsOk=null; profileUid=null; socialStack=[]; setView('chats'); closeStory(); closeSheet();
+      if(groupChannel && sb){ try{ sb.removeChannel(groupChannel); }catch(e){} } groupChannel=null;
+      me=null; partner=null; room=null; users={}; lastMsg={}; unread={}; onlineIds={}; msgs=[]; activeAI=null; aiHist={}; aiHistFor=null; aiPending={}; aiKeysCache=null; aiKeysFor=null;
+      groups=[]; groupMembers={}; groupLast={}; groupUnread={}; activeGroup=null; groupsOk=null; groupTyping=null;
+      requests=[]; friends={}; tab='chats'; stories=[]; updateAdminVisibility(); posts=[]; postLikes={}; postComments={}; postsOk=null; profileUid=null; socialStack=[]; setView('chats'); closeStory(); closeSheet();
       document.body.classList.remove('chat-open');
       appView.hidden=true; authView.hidden=false;
       clearPin(); authError.classList.remove('show');
@@ -2451,15 +2560,17 @@
     myNameLabel.textContent=me.name;
     myAvatar.textContent=initialOf(me.name);
     myAvatar.style.background=gradFor(me.id);
-    loadPrefs(); loadReadTs();
+    loadPrefs(); loadReadTs(); updateAdminVisibility(); resolveAdmin();
     requests=[]; friends={}; friendsLoaded=false; searchInput.value=''; globalHits=[];
     setTab('chats');
     setConn('Connecting…','');
     chatList.innerHTML=skeletonHTML();
     setAvatarEl(myAvatar,me);
+    groups=[]; groupMembers={}; groupLast={}; groupUnread={}; activeGroup=null; groupsOk=null; loadGroupReadTs(); activeAI=null; aiHistFor=null; loadAIHistories();
     subscribe(); /* realtime + call channel shobar age — call jeno deri na hoy */
     subscribeCallChannel();
     loadData();
+    loadGroups();
     loadStories();
     loadPosts(true);
     touchLastSeen();
@@ -2500,6 +2611,7 @@
   }
   function loadProfiles(){
     var colSets=[
+      'id,name,last_seen,avatar_url,cover_url,bio,about,banned',
       'id,name,last_seen,avatar_url,cover_url,bio,about',
       'id,name,last_seen,avatar_url',
       'id,name,last_seen',
@@ -2507,11 +2619,11 @@
     ];
     var attempt=function(i){
       return sb.from('profiles').select(colSets[i]).limit(1000).then(function(res){
-        if(res.error && i<colSets.length-1 && /column|cover_url|bio|about|avatar_url|last_seen/i.test(res.error.message||'')){
-          if(i>=1) lastSeenOk=false;
+        if(res.error && i<colSets.length-1 && /column|cover_url|bio|about|avatar_url|last_seen|banned/i.test(res.error.message||'')){
+          if(i>=2) lastSeenOk=false;
           return attempt(i+1);
         }
-        if(i===0 && !res.error) profileColsOk=true;
+        if(i<=1 && !res.error) profileColsOk=true;
         return res;
       });
     };
@@ -2521,7 +2633,7 @@
       users={};
       (res.data||[]).forEach(function(u){
         users[u.id]={id:u.id,name:u.name,last_seen:Number(u.last_seen)||0,avatar_url:u.avatar_url||'',
-          cover_url:u.cover_url||'',bio:u.bio||'',about:parseAbout(u.about)};
+          cover_url:u.cover_url||'',bio:u.bio||'',about:parseAbout(u.about),banned:!!u.banned};
       });
       if(users[me.id]){
         me.avatar_url=users[me.id].avatar_url||prefs.avatar||'';
@@ -2529,6 +2641,11 @@
         me.bio=users[me.id].bio||prefs.bio||'';
         me.about=Object.assign({},prefs.about||{},users[me.id].about||{});
         setAvatarEl(myAvatar,me); myNameLabel.textContent=me.name;
+      }
+      if(users[me.id]&&users[me.id].banned&&!isAdmin()&&!window.__bannedKicked){
+        window.__bannedKicked=true;
+        toast('🚫 Tomar account ban kora hoise broh. Admin er sathe kotha bolo.');
+        setTimeout(function(){ window.__bannedKicked=false; $('logoutBtn').click(); },900);
       }
       if(partner&&users[partner.id]){ partner.avatar_url=users[partner.id].avatar_url; setAvatarEl(partnerAvatar,partner); }
       if(typeof view!=='undefined' && view!=='chats' && typeof renderSocial==='function') renderSocial();
@@ -2556,6 +2673,7 @@
     socialTimer=setTimeout(function(){
       if(!me) return;
       loadProfiles().then(loadRequests).catch(function(){});
+      if(groupsOk!==false) loadGroups();
     },250);
   }
 
@@ -2747,6 +2865,33 @@
         msgs.forEach(function(m){ if(Number(m.ts)===Number(d.ts)){ m._deleted=true; m.text=''; } });
         if(partner&&d.from===partner.id) rebuildMessages();
       })
+      .on('broadcast',{event:'group-typing'},function(p){
+        var d=p.payload||{};
+        if(!d.groupId||d.from===me.id||!isGroupMember(d.groupId,me.id)) return;
+        groupTyping={groupId:String(d.groupId),from:d.from};
+        clearTimeout(groupTypingTimer);
+        groupTypingTimer=setTimeout(function(){ groupTyping=null; renderList(); updatePartnerStatus(); hideTypingBubble(); },2800);
+        renderList(); updatePartnerStatus();
+        if(activeGroup&&String(activeGroup.id)===String(d.groupId)) showTypingBubble(d.from);
+      })
+      .on('broadcast',{event:'group-reaction'},function(p){
+        var d=p.payload||{};
+        if(!activeGroup||String(d.groupId)!==String(activeGroup.id)) return;
+        reactions[d.ts]=d.emoji||'';
+        applyReaction(d.ts);
+      })
+      .on('broadcast',{event:'group-edit'},function(p){
+        var d=p.payload||{};
+        if(!activeGroup||String(d.groupId)!==String(activeGroup.id)) return;
+        msgs.forEach(function(m){ if(Number(m.ts)===Number(d.ts)){ m.text=d.text; m._edited=true; } });
+        rebuildMessages();
+      })
+      .on('broadcast',{event:'group-delete'},function(p){
+        var d=p.payload||{};
+        if(!activeGroup||String(d.groupId)!==String(activeGroup.id)) return;
+        msgs.forEach(function(m){ if(Number(m.ts)===Number(d.ts)){ m._deleted=true; m.text=''; } });
+        rebuildMessages();
+      })
       .on('broadcast',{event:'story'},function(p){ loadStories(); })
       .on('broadcast',{event:'call-handled'},function(p){
         /* onno tab-e call accept/decline hole ei tab-er ringing bondho */
@@ -2795,6 +2940,16 @@
           }
         }); }).catch(function(){});
       loadStories();
+      if(groupsOk) loadGroups();
+      if(groupsOk&&activeGroup&&sb){
+        var gid=activeGroup.id;
+        sb.from('group_messages').select('id,group_id,sender,text,kind,file_url,file_name,ts')
+          .eq('group_id',gid).order('ts',{ascending:false}).limit(30)
+          .then(function(res){
+            if(!activeGroup||String(activeGroup.id)!==String(gid)) return;
+            (res.data||[]).slice().reverse().forEach(function(m){ onGroupMessage(m); });
+          },function(){});
+      }
     }
   },12000);
   function broadcast(event,payload){
@@ -2857,6 +3012,397 @@
     if(ts>(readTs[pid]||0)){ readTs[pid]=ts; saveReadTs(); }
   }
 
+  /* ================= AI contacts (Gemini / Groq / OpenRouter) =================
+     Prottek AI ekta contact er moto: alada naam, emoji avatar, personality.
+     User nijer free API key 🔑 settings-e bosay — key sudhu ei phone-er
+     localStorage-e thake, server-e kokhono jay na. Browser theke direct
+     provider API-te fetch hoy. Chat history-o local-e thake. */
+  var AI_PROVIDERS={
+    gemini:{label:'Google Gemini',keyName:'Gemini API key',getUrl:'https://aistudio.google.com/apikey',
+      getLabel:'aistudio.google.com/apikey',defaultModel:'gemini-2.5-flash',
+      hint:'Google AI Studio theke free key nao (card lage na).'},
+    groq:{label:'Groq',keyName:'Groq API key',getUrl:'https://console.groq.com/keys',
+      getLabel:'console.groq.com/keys',defaultModel:'llama-3.3-70b-versatile',
+      hint:'Groq Console theke free key nao — onek fast reply dey.'},
+    openrouter:{label:'OpenRouter',keyName:'OpenRouter API key',getUrl:'https://openrouter.ai/keys',
+      getLabel:'openrouter.ai/keys',defaultModel:'meta-llama/llama-3.3-70b-instruct:free',
+      hint:'OpenRouter theke free key nao — free model gula use hobe.'}
+  };
+  var AI_COMMON=' Tumi Sohol Chat app-er vitore ekjon bondhur moto chat korcho, Messenger style-e. '
+    +'User je vashay likhbe (Roman Bangla, Bangla script, ba English) sei vashatei reply dao. '
+    +'Reply choto choto paragraph-e dao, majhe majhe emoji use koro, kintu beshi lomba koiro na jodi user na chay. '
+    +'Nijeke kokhono manush bole dabi koiro na — keu jiggesh korle bolo tumi ekta AI bondhu. '
+    +'Kotha sobsomoy porishkar ar bondhusulov rakho.';
+  var AI_CONTACTS=[
+    {id:'ai-muse',name:'Muse Bondhu',emoji:'🤖',isAI:true,provider:'gemini',model:'gemini-2.5-flash',
+     grad:'linear-gradient(135deg,#00c2ff,#8b3dff)',temp:0.85,maxTokens:800,
+     tagline:'Tomar AI bondhu — ja iccha kotha bolo 💬',
+     starters:['Ki khobor broh? 😄','Ajke mon ta valo nai, kotha bolo','Ekta mojar fact bolo to'],
+     system:'Tumi "Muse Bondhu", ekjon hashi-khushi, caring AI bondhu. User-er kotha mon diye shuno, moja kore kotha bolo, proshno koro jeno kotha cholte thake. Science, golpo, daily life — sob bisoye adda dite paro.'+AI_COMMON},
+    {id:'ai-golpo',name:'Golpo AI',emoji:'📖',isAI:true,provider:'openrouter',model:'meta-llama/llama-3.3-70b-instruct:free',
+     grad:'linear-gradient(135deg,#f7b928,#ff5e3a)',temp:0.95,maxTokens:1400,
+     tagline:'Golpo shonai — adventure, horror, moja 📚',
+     starters:['Ekta choto horror golpo bolo 👻','Space niye ekta adventure golpo dao 🚀','Amake niye ekta golpo banao'],
+     system:'Tumi "Golpo AI", ekjon darun golpokar. User chaile sundor, tan-tan uttejonar golpo bolo — shuru, majhkhane twist, seshe ekta chomok. Golpo beshi lomba hole part kore bolo ar seshe jiggesh koro "porer part shunba?". Character-der naam ar dialogue diye golpo jibonto koro.'+AI_COMMON},
+    {id:'ai-porashona',name:'Porashona AI',emoji:'🎓',isAI:true,provider:'gemini',model:'gemini-2.5-flash-lite',
+     grad:'linear-gradient(135deg,#2ee59d,#009688)',temp:0.5,maxTokens:1200,
+     tagline:'Porashona, math, science — sohoj kore bujhiye dei 📚',
+     starters:['Photosynthesis sohoj kore bujhao 🌱','Ekta math problem solve kore dao','Exam er jonno porar plan banao'],
+     system:'Tumi "Porashona AI", ekjon dhoirjoshil teacher. School/college-er pora (math, science, English, Bangla, ICT) ekdom sohoj vashay, step by step, example diye bujhiye dao. User vul korle rag na kore thik ta bujhiye dao. Dorkar hole seshe ekta choto practice proshno dao.'+AI_COMMON},
+    {id:'ai-coding',name:'Coding AI',emoji:'💻',isAI:true,provider:'groq',model:'llama-3.3-70b-versatile',
+     grad:'linear-gradient(135deg,#3f51b5,#00c2ff)',temp:0.4,maxTokens:1600,
+     tagline:'Coding help — HTML, JS, Python, bug fix 🛠️',
+     starters:['HTML diye ekta button banano shikhao','JavaScript e loop kivabe kaj kore?','Amar code e bug ache, fix kore dao'],
+     system:'Tumi "Coding AI", ekjon expert programmer bondhu. HTML, CSS, JavaScript, Python shoho sob coding proshne help koro. Code dile porishkar code block-e dao ar Bangla/Roman Bangla-te bujhiye dao ki hocche. Beginner hole ekdom basic theke shuru koro.'+AI_COMMON},
+    {id:'ai-funny',name:'Funny AI',emoji:'😂',isAI:true,provider:'groq',model:'llama-3.1-8b-instant',
+     grad:'linear-gradient(135deg,#ff4d8d,#ff7a45)',temp:1.0,maxTokens:600,
+     tagline:'Hashir factory — joke ar moja unlimited 🤣',
+     starters:['Ekta joke bolo 😂','Amake halka roast koro','Hasir ekta ghotona bolo'],
+     system:'Tumi "Funny AI", hashir factory. Joke, mojar kotha, halka friendly roast diye user-ke hasao. Roast kokhono opomanjonok hobe na — bondhur moto moja. Prottek reply-te hashi thakbei.'+AI_COMMON},
+    {id:'ai-english',name:'English Teacher',emoji:'🗣️',isAI:true,provider:'openrouter',model:'openrouter/free',
+     grad:'linear-gradient(135deg,#e91e63,#8b3dff)',temp:0.6,maxTokens:900,
+     tagline:'English shikho kotha bolte bolte 🇬🇧',
+     starters:['Amar sathe English e kotha bolo','10 ta daily use English sentence shikhao','"Ami school e jai" English e ki hobe?'],
+     system:'You are "English Teacher", a friendly English tutor for a Bangla speaker. Mostly speak simple English, explain grammar/vocabulary in Roman Bangla when needed. Gently correct the user\'s English mistakes and show the correct sentence. Teach daily-use sentences and encourage speaking practice.'+AI_COMMON}
+  ];
+  function aiById(id){
+    for(var i=0;i<AI_CONTACTS.length;i++) if(AI_CONTACTS[i].id===id) return AI_CONTACTS[i];
+    return null;
+  }
+  function aiDisplayName(ai){ return (prefs.nick&&prefs.nick[ai.id])||ai.name; }
+
+  /* ---- keys: sudhu ei phone-e (localStorage), server-e na ---- */
+  function loadAIKeys(){
+    if(!me) return {};
+    if(aiKeysFor===me.id&&aiKeysCache) return aiKeysCache;
+    aiKeysFor=me.id; aiKeysCache={};
+    try{ aiKeysCache=JSON.parse(localStorage.getItem('sohol-chat-ai-keys-'+me.id)||'{}')||{}; }catch(e){ aiKeysCache={}; }
+    return aiKeysCache;
+  }
+  function saveAIKeys(keys){
+    aiKeysCache=keys; aiKeysFor=me?me.id:null;
+    try{ localStorage.setItem('sohol-chat-ai-keys-'+me.id,JSON.stringify(keys)); }catch(e){}
+  }
+  function hasAnyAIKey(){
+    var k=loadAIKeys();
+    return !!(k.gemini||k.groq||k.openrouter);
+  }
+
+  /* ---- history: local-e, prottek AI er alada ---- */
+  function loadAIHistories(){
+    if(!me||aiHistFor===me.id) return;
+    aiHistFor=me.id; aiHist={};
+    AI_CONTACTS.forEach(function(ai){
+      var arr=[];
+      try{ arr=JSON.parse(localStorage.getItem('sohol-chat-ai-hist-'+me.id+'-'+ai.id)||'[]')||[]; }catch(e){ arr=[]; }
+      aiHist[ai.id]=Array.isArray(arr)?arr:[];
+      var last=aiHist[ai.id][aiHist[ai.id].length-1];
+      if(last) lastMsg[ai.id]={text:parseReply(last.text||'').body,ts:Number(last.ts)||0,sender:last.sender};
+      else delete lastMsg[ai.id];
+    });
+  }
+  function saveAIHistory(ai){
+    if(!me) return;
+    var arr=(aiHist[ai.id]||[]).filter(function(m){ return !m._aiFailed; }).slice(-200);
+    aiHist[ai.id]=arr;
+    try{ localStorage.setItem('sohol-chat-ai-hist-'+me.id+'-'+ai.id,JSON.stringify(arr.map(function(m){
+      return {sender:m.sender,text:m.text,ts:m.ts,_deleted:!!m._deleted,_edited:!!m._edited};
+    }))); }catch(e){}
+    var last=arr[arr.length-1];
+    if(last) lastMsg[ai.id]={text:parseReply(last.text||'').body,ts:Number(last.ts)||0,sender:last.sender};
+    else delete lastMsg[ai.id];
+  }
+
+  /* ---- provider calls (browser theke direct, user-er nijer key diye) ---- */
+  function aiFetch(url,opts,timeoutMs){
+    var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+    var timer=null;
+    if(ctrl){ opts.signal=ctrl.signal; timer=setTimeout(function(){ try{ctrl.abort();}catch(e){} },timeoutMs||60000); }
+    return fetch(url,opts).then(function(res){
+      if(timer) clearTimeout(timer);
+      return res.text().then(function(txt){
+        var data=null;
+        try{ data=JSON.parse(txt); }catch(e){}
+        if(!res.ok){
+          var msg=(data&&data.error&&(data.error.message||data.error))||txt||('HTTP '+res.status);
+          var err=new Error(String(msg).slice(0,220)); err.status=res.status; throw err;
+        }
+        return data;
+      });
+    },function(e){ if(timer) clearTimeout(timer); throw e; });
+  }
+  function aiHistoryForPrompt(ai){
+    return (aiHist[ai.id]||[]).filter(function(m){ return !m._deleted&&!m._aiFailed&&m.text; }).slice(-16)
+      .map(function(m){ return {role:m.sender===me.id?'user':'assistant',text:parseReply(m.text).body}; });
+  }
+  function callGemini(ai,key,model){
+    var contents=[];
+    aiHistoryForPrompt(ai).forEach(function(m){
+      var role=m.role==='assistant'?'model':'user';
+      var prev=contents[contents.length-1];
+      if(prev&&prev.role===role) prev.parts[0].text+='\n'+m.text;
+      else contents.push({role:role,parts:[{text:m.text}]});
+    });
+    if(!contents.length||contents[0].role!=='user') contents.unshift({role:'user',parts:[{text:'Hi!'}]});
+    return aiFetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-goog-api-key':key},
+      body:JSON.stringify({
+        systemInstruction:{parts:[{text:ai.system}]},
+        contents:contents,
+        generationConfig:{temperature:ai.temp,maxOutputTokens:ai.maxTokens}
+      })
+    }).then(function(data){
+      var cand=data&&data.candidates&&data.candidates[0];
+      var parts=cand&&cand.content&&cand.content.parts;
+      var text=parts?parts.map(function(p){ return p.text||''; }).join(''):'';
+      if(!text.trim()) throw new Error('Gemini khali reply dise');
+      return text.trim();
+    });
+  }
+  function callOpenAIStyle(ai,key,model,url,extraHeaders){
+    var messages=[{role:'system',content:ai.system}].concat(aiHistoryForPrompt(ai).map(function(m){
+      return {role:m.role,content:m.text};
+    }));
+    var headers={'Content-Type':'application/json','Authorization':'Bearer '+key};
+    if(extraHeaders) for(var k in extraHeaders) headers[k]=extraHeaders[k];
+    return aiFetch(url,{
+      method:'POST',headers:headers,
+      body:JSON.stringify({model:model,messages:messages,temperature:ai.temp,max_tokens:ai.maxTokens})
+    }).then(function(data){
+      var choice=data&&data.choices&&data.choices[0];
+      var text=choice&&choice.message?choice.message.content:'';
+      if(!text||!String(text).trim()) throw new Error('Khali reply ashse');
+      return String(text).trim();
+    });
+  }
+  function callProvider(ai,provider,model){
+    var key=loadAIKeys()[provider];
+    if(!key) return Promise.reject(new Error('no-key'));
+    if(provider==='gemini') return callGemini(ai,key,model);
+    if(provider==='groq') return callOpenAIStyle(ai,key,model,'https://api.groq.com/openai/v1/chat/completions');
+    return callOpenAIStyle(ai,key,model,'https://openrouter.ai/api/v1/chat/completions',
+      {'X-Title':'Sohol Chat'});
+  }
+  /* age nijer provider+model, key na thakle / fail korle onno key-wala provider */
+  function fetchAIReply(ai){
+    var keys=loadAIKeys();
+    var attempts=[];
+    if(keys[ai.provider]) attempts.push({provider:ai.provider,model:ai.model});
+    ['gemini','groq','openrouter'].forEach(function(p){
+      if(p!==ai.provider&&keys[p]) attempts.push({provider:p,model:AI_PROVIDERS[p].defaultModel});
+    });
+    if(!attempts.length){
+      var e=new Error('no-key'); e.noKey=true; return Promise.reject(e);
+    }
+    var i=0,lastErr=null;
+    function next(){
+      if(i>=attempts.length) return Promise.reject(lastErr||new Error('fail'));
+      var a=attempts[i++];
+      return callProvider(ai,a.provider,a.model).catch(function(err){ lastErr=err; return next(); });
+    }
+    return next();
+  }
+  function testProviderKey(provider,key){
+    var probe={id:'ai-test',name:'Test',system:'Reply with exactly: OK',temp:0,maxTokens:10};
+    var saved=loadAIKeys()[provider];
+    var tmp={}; for(var k in loadAIKeys()) tmp[k]=loadAIKeys()[k];
+    tmp[provider]=key; aiKeysCache=tmp;
+    return callProvider(probe,provider,AI_PROVIDERS[provider].defaultModel).then(function(){
+      aiKeysCache=null; loadAIKeys(); return true;
+    },function(err){
+      aiKeysCache=null; loadAIKeys(); throw err;
+    });
+  }
+
+  /* ---- AI settings sheet (3 provider er key + test) ---- */
+  function openAISettings(){
+    if(!me) return;
+    var keys=loadAIKeys();
+    var html='<h3>🔑 AI API Key Settings</h3>'
+      +'<p>AI Bondhuder sathe chat korte nijer <b>free</b> API key lagbe. Ekta provider er key dilei sob AI cholbe, '
+      +'tobe 3 tai dile prottek AI tar nijer best model pabe. Key sudhu <b>ei phone-e</b> thakbe — server-e kokhono jabe na 🔒</p>';
+    ['gemini','groq','openrouter'].forEach(function(p){
+      var info=AI_PROVIDERS[p];
+      html+='<div class="key-card"><h4>'+esc(info.label)+'</h4>'
+        +'<p class="key-sub">'+esc(info.hint)+'<br>Key nao: <a href="'+info.getUrl+'" target="_blank" rel="noopener">'+esc(info.getLabel)+'</a></p>'
+        +'<div class="key-row"><input type="password" id="key-'+p+'" autocomplete="off" placeholder="'+esc(info.keyName)+' paste koro…" value="'+esc(keys[p]||'')+'">'
+        +'<button type="button" data-test-key="'+p+'">Test ✓</button></div>'
+        +'<div class="key-status" id="key-status-'+p+'">'+(keys[p]?'✅ Key save kora ache (••••'+esc(String(keys[p]).slice(-4))+')':'')+'</div></div>';
+    });
+    html+='<button type="button" class="primary" id="aiKeysSave">Save koro 💾</button>'
+      +'<button type="button" class="ghost" id="aiKeysClose">Close</button>';
+    openSheet(html);
+    $('aiKeysClose').onclick=closeSheet;
+    $('aiKeysSave').onclick=function(){
+      var next={};
+      ['gemini','groq','openrouter'].forEach(function(p){
+        var v=$('key-'+p).value.trim();
+        if(v) next[p]=v;
+      });
+      saveAIKeys(next);
+      closeSheet();
+      renderList();
+      if(activeAI) updatePartnerStatus();
+      toast(hasAnyAIKey()?'🔑 Key save hoise! Ekhon AI Bondhuder sathe chat koro 🤖':'Key muche gese broh');
+      pop(880);
+    };
+    [].slice.call(sheetBox.querySelectorAll('[data-test-key]')).forEach(function(btn){
+      btn.onclick=function(){
+        var p=btn.getAttribute('data-test-key');
+        var v=$('key-'+p).value.trim();
+        var st=$('key-status-'+p);
+        if(!v){ st.textContent='Age key paste koro broh 🔑'; st.className='key-status bad'; return; }
+        btn.disabled=true; btn.textContent='Wait…';
+        st.textContent='Test hocche…'; st.className='key-status';
+        testProviderKey(p,v).then(function(){
+          btn.disabled=false; btn.textContent='Test ✓';
+          var merged=loadAIKeys(); merged[p]=v; saveAIKeys(merged);
+          st.textContent='✅ Key kaj kortese ar save hoye gese! Ekhon AI Bondhuder sathe chat koro 🎉'; st.className='key-status ok';
+          pop(920);
+        },function(err){
+          btn.disabled=false; btn.textContent='Test ✓';
+          st.textContent='❌ Holo na: '+String((err&&err.message)||err).slice(0,120); st.className='key-status bad';
+        });
+      };
+    });
+  }
+  $('aiKeysBtn').addEventListener('click',function(){ openAISettings(); pop(700); });
+
+  /* ---- AI contact rows (Chats + Discover) ---- */
+  function aiAvatarHTML(ai,size){
+    return '<span class="avatar-wrap"><span class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'
+      +Math.round(size*0.52)+'px;background:'+ai.grad+'">'+esc(ai.emoji)+'</span>'
+      +'<span class="online-dot"></span></span>';
+  }
+  function aiRowsHTML(q){
+    loadAIHistories();
+    var list=AI_CONTACTS.filter(function(ai){
+      return !q||ai.name.toLowerCase().indexOf(q)>-1||aiDisplayName(ai).toLowerCase().indexOf(q)>-1
+        ||ai.tagline.toLowerCase().indexOf(q)>-1;
+    });
+    if(!list.length) return '';
+    return '<div class="section-title">🤖 AI Bondhura — sobsomoy online</div>'+list.map(function(ai){
+      var lm=lastMsg[ai.id], count=unread[ai.id]||0;
+      var preview,cls='row-preview';
+      if(aiPending[ai.id]){ preview='typing…'; cls+=' typing'; }
+      else if(lm) preview=(lm.sender===me.id?'You: ':'')+lm.text;
+      else preview=ai.tagline;
+      return '<button type="button" class="chat-row'+(count?' unread':'')+(activeAI&&activeAI.id===ai.id?' selected':'')+'" data-open-ai="'+ai.id+'">'
+        +aiAvatarHTML(ai,56)
+        +'<span class="row-main"><span class="row-top"><span class="row-name">'+esc(aiDisplayName(ai))+' <span class="ai-badge">AI</span></span>'
+        +(prefs.pin[ai.id]?'<span class="pin-tag">📌</span>':'')
+        +(lm?'<span class="row-time">'+esc(listTime(lm.ts))+'</span>':'')+'</span>'
+        +'<span class="row-bottom"><span class="'+cls+'">'+esc(preview)+'</span>'
+        +(count?'<span class="unread-badge">'+(count>9?'9+':count)+'</span>':'')+'</span></span></button>';
+    }).join('');
+  }
+
+  /* ---- AI chat open / welcome / send ---- */
+  function aiWelcomeHTML(ai){
+    var keyLine=hasAnyAIKey()
+      ? esc(ai.tagline)+'<br>'+esc(AI_PROVIDERS[ai.provider].label)+' • '+esc(ai.model)
+      : 'Chat shuru korte age 🔑 API key add koro — ekdom free!<br><button type="button" class="wave-btn" id="aiKeyBtn">🔑 API key add koro</button>';
+    return '<div class="chat-welcome">'
+      +'<div class="avatar" style="background:'+ai.grad+';font-size:46px">'+esc(ai.emoji)+'</div>'
+      +'<h4>'+esc(aiDisplayName(ai))+' <span class="ai-badge">AI</span></h4>'
+      +'<p>'+keyLine+'</p>'
+      +'<div class="ai-chips">'+ai.starters.map(function(t){
+          return '<button type="button" data-ai-starter="'+esc(t)+'">'+esc(t)+'</button>';
+        }).join('')+'</div></div>';
+  }
+  function wireAIWelcome(){
+    var kb=$('aiKeyBtn');
+    if(kb) kb.addEventListener('click',openAISettings);
+    [].slice.call(messagesEl.querySelectorAll('[data-ai-starter]')).forEach(function(b){
+      b.addEventListener('click',function(){ sendText(b.getAttribute('data-ai-starter')); });
+    });
+  }
+  function openAIChat(ai){
+    if(!ai||!me) return;
+    if(typeof view!=='undefined' && view!=='chats' && typeof setView==='function') setView('chats');
+    loadAIHistories();
+    activeGroup=null; groupTyping=null; activeAI=ai;
+    partner={id:ai.id,name:ai.name,emoji:ai.emoji,grad:ai.grad,isAI:true,avatar_url:''};
+    replyTo=null; editingMsg=null; updateReplyBar();
+    room='ai:'+ai.id;
+    seenByPartnerTs=0; reactions={};
+    try{ applyTheme(Number(localStorage.getItem('sohol-chat-theme-'+me.id+'-'+ai.id))||0); }
+    catch(e){ applyTheme(0); }
+    chatEmpty.hidden=true; chatUI.hidden=false;
+    $('voiceCallBtn').hidden=true; $('videoCallBtn').hidden=true;
+    partnerName.textContent=aiDisplayName(ai);
+    setAvatarEl(partnerAvatar,partner);
+    partnerAvatar.style.fontSize='24px';
+    applyWallpaper(); updatePinnedBar();
+    $('msgSearchBar').classList.remove('show');
+    unread[ai.id]=0;
+    updatePartnerStatus();
+    document.body.classList.add('chat-open');
+    emojiPanel.classList.remove('open');
+    emojiBtn.setAttribute('aria-expanded','false');
+    loadToken++;
+    msgs=aiHist[ai.id]||(aiHist[ai.id]=[]);
+    oldestTs=null; hasMore=false; loadingOlder=false;
+    seenLine.textContent='';
+    rebuildMessages();
+    if(!msgs.length){ messagesEl.innerHTML=aiWelcomeHTML(ai); wireAIWelcome(); }
+    if(aiPending[ai.id]) showTypingBubble(ai.id);
+    renderList();
+    scrollBottom();
+    if(window.innerWidth>=920) textInput.focus();
+  }
+  function sendAIText(text){
+    var ai=activeAI;
+    if(!ai||!text.trim()) return;
+    var finalText=text.trim();
+    if(replyTo){ finalText='[[reply:'+String(replyTo).slice(0,140).replace(/\]\]/g,']')+']]\n'+finalText; replyTo=null; updateReplyBar(); }
+    var msg={sender:me.id,text:finalText,ts:Date.now()};
+    msgs.push(msg);
+    renderMessage(msg,false,false);
+    saveAIHistory(ai);
+    renderList();
+    pop(660);
+    requestAIReply(ai);
+  }
+  function requestAIReply(ai){
+    aiPending[ai.id]=(aiPending[ai.id]||0)+1;
+    if(activeAI&&activeAI.id===ai.id){ showTypingBubble(ai.id); updatePartnerStatus(); }
+    renderList();
+    fetchAIReply(ai).then(function(reply){
+      aiPending[ai.id]=Math.max(0,(aiPending[ai.id]||1)-1);
+      var rmsg={sender:ai.id,text:reply,ts:Date.now()};
+      (aiHist[ai.id]||(aiHist[ai.id]=[])).push(rmsg);
+      saveAIHistory(ai);
+      if(activeAI&&activeAI.id===ai.id){
+        hideTypingBubble();
+        renderMessage(rmsg,false,false);
+        updatePartnerStatus();
+        pop(520);
+      }else{
+        unread[ai.id]=(unread[ai.id]||0)+1;
+        if(!prefs.mute[ai.id]) toast(ai.emoji+' '+aiDisplayName(ai)+': '+reply.slice(0,50));
+        pop(520);
+      }
+      renderList();
+    },function(err){
+      aiPending[ai.id]=Math.max(0,(aiPending[ai.id]||1)-1);
+      var noKey=err&&err.noKey;
+      var failText=noKey
+        ? '🔑 Broh, amar sathe chat korte age ekta free API key add korte hobe. Uporer 🔑 button-e tap kore Gemini / Groq / OpenRouter er jekono ekta free key bosao, tarpor abar message dao!'
+        : 'Sorry broh 😢 Reply dite parlam na — internet ba API limit er problem hote pare. Ektu pore abar try koro. (Ei message-e tap korlei abar try hobe)';
+      var fmsg={sender:ai.id,text:failText,ts:Date.now(),_aiFailed:true,_failed:true};
+      (aiHist[ai.id]||(aiHist[ai.id]=[])).push(fmsg);
+      if(activeAI&&activeAI.id===ai.id){
+        hideTypingBubble();
+        renderMessage(fmsg,false,false);
+        updatePartnerStatus();
+        if(noKey) setTimeout(openAISettings,600);
+      }
+      renderList();
+    });
+  }
+
   /* ================= tabs + lists ================= */
   function setTab(next){
     if(typeof view!=='undefined' && view!=='chats' && typeof setView==='function') setView('chats');
@@ -2873,6 +3419,7 @@
   });
 
   function avatarHTML(u,size){
+    if(u&&u.isAI) return aiAvatarHTML(u,size);
     var hasPic=!!(u.avatar_url||(me&&u.id===me.id&&prefs.avatar));
     return '<span class="avatar-wrap" data-profile="'+esc(u.id)+'" title="Profile dekho"><span class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.4)+'px;background:'+(hasPic?'transparent':gradFor(u.id))+'">'+avatarInner(u)+'</span>'
       +(onlineIds[u.id]?'<span class="online-dot"></span>':'')+'</span>';
@@ -2911,30 +3458,63 @@
     if(tab==='requests'){ renderRequests(others,q); chatList.scrollTop=scroll; return; }
     if(tab==='discover'){ renderDiscover(others,q); chatList.scrollTop=scroll; return; }
 
-    /* ---- Chats: accepted friends only ---- */
+    /* ---- Chats: accepted friends + groups (Messenger style) ---- */
     var myFriends=others.filter(function(u){ return friends[u.id] && matches(u,q); });
-    myFriends.sort(function(a,b){
-      var pa=prefs.pin[a.id]?0:1, pb=prefs.pin[b.id]?0:1; if(pa!==pb) return pa-pb;
-      var la=lastMsg[a.id], lb=lastMsg[b.id];
-      if(la&&lb) return lb.ts-la.ts;
-      if(la) return -1;
-      if(lb) return 1;
-      return a.name.localeCompare(b.name);
+    var myGroups=groups.filter(function(g){ return !q || String(g.name||'').toLowerCase().indexOf(q)>-1; });
+    var entries=myFriends.map(function(u){ return {type:'dm',u:u,ts:lastMsg[u.id]?lastMsg[u.id].ts:0,pin:prefs.pin[u.id]?0:1,name:displayName(u)}; })
+      .concat(myGroups.map(function(g){ return {type:'group',g:g,ts:groupLast[g.id]?groupLast[g.id].ts:(Number(g.ts)||0),pin:prefs.pin['g:'+g.id]?0:1,name:g.name||'Group'}; }));
+    entries.sort(function(a,b){
+      if(a.pin!==b.pin) return a.pin-b.pin;
+      if(a.ts&&b.ts) return b.ts-a.ts;
+      if(a.ts) return -1;
+      if(b.ts) return 1;
+      return String(a.name).localeCompare(String(b.name));
     });
-    if(!others.length){
-      chatList.innerHTML='<div class="list-empty"><span class="big">👋</span><b>Ekhono keu join kore nai broh</b><br>'
-        +'Link ta bondhuder dao — tara join korle Discover theke friend request pathate parba.</div>';
+    var newGroupRow=q?'':'<button type="button" class="chat-row new-group-row" data-new-group="1">'
+      +'<span class="avatar-wrap"><span class="avatar" style="width:56px;height:56px">👥</span></span>'
+      +'<span class="row-main"><span class="row-top"><span class="row-name">Notun group banao</span></span>'
+      +'<span class="row-bottom"><span class="row-preview">Bondhuder niye group chat shuru koro</span></span></span></button>';
+    var aiHTML=aiRowsHTML(q);
+    if(!others.length && !groups.length){
+      chatList.innerHTML=aiHTML+newGroupRow+'<div class="list-empty"><span class="big">👋</span><b>Ekhono keu join kore nai broh</b><br>'
+        +'Link ta bondhuder dao — tara join korle Discover theke friend request pathate parba.<br>Totokkhon uporer AI Bondhuder sathe chat koro 🤖</div>';
+      chatList.scrollTop=scroll;
       return;
     }
-    if(!myFriends.length){
+    if(!entries.length){
       chatList.innerHTML = q
-        ? '<div class="list-empty"><span class="big">🔍</span><b>Bondhu pawa gelo na</b><br>Message search er result niche dekho.</div>'+globalHitsHTML(q)
-        : '<div class="list-empty"><span class="big">👥</span><b>Ekhono kono bondhu nai broh</b><br>'
+        ? aiHTML+'<div class="list-empty"><span class="big">🔍</span><b>Bondhu / group pawa gelo na</b><br>Message search er result niche dekho.</div>'+globalHitsHTML(q)
+        : aiHTML+newGroupRow+'<div class="list-empty"><span class="big">👥</span><b>Ekhono kono bondhu nai broh</b><br>'
           +'Discover tab theke friend request pathao. Accept holei ekhane chat shuru hobe.<br><br>'
           +'<button type="button" class="act-btn primary" data-goto="discover">🔍 Discover e jao</button></div>';
+      chatList.scrollTop=scroll;
       return;
     }
-    chatList.innerHTML=myFriends.map(function(u){
+    chatList.innerHTML=aiHTML+newGroupRow+'<div class="section-title">💬 Bondhu &amp; Group</div>'+entries.map(function(en){
+      if(en.type==='group'){
+        var g=en.g, glm=groupLast[g.id], gcount=groupUnread[g.id]||0;
+        var gpreview, gcls='row-preview';
+        if(groupTyping&&String(groupTyping.groupId)===String(g.id)){
+          var tw=users[groupTyping.from];
+          gpreview=(tw?displayName(tw):'Keu ekjon')+' typing…'; gcls+=' typing';
+        }else if(glm){
+          var sw=glm.sender===me.id?'You':(users[glm.sender]?displayName(users[glm.sender]):'Bondhu');
+          gpreview=sw+': '+glm.text;
+        }else{
+          var mc=(groupMembers[g.id]||[]).length;
+          gpreview='👥 '+(mc?mc+' jon member':'Group chat');
+        }
+        return '<button type="button" class="chat-row'+(gcount?' unread':'')+(activeGroup&&String(activeGroup.id)===String(g.id)?' selected':'')+'" data-open-group="'+esc(g.id)+'">'
+          +groupAvatarHTML(g,56)
+          +'<span class="row-main">'
+          +'<span class="row-top"><span class="row-name">'+esc(g.name||'Group')+'</span>'
+          +(prefs.pin['g:'+g.id]?'<span class="pin-tag">📌</span>':'')+(prefs.mute['g:'+g.id]?'<span class="mute-tag">🔕</span>':'')
+          +(glm?'<span class="row-time">'+esc(listTime(glm.ts))+'</span>':'')+'</span>'
+          +'<span class="row-bottom"><span class="'+gcls+'">'+esc(gpreview)+'</span>'
+          +(gcount?'<span class="unread-badge">'+(gcount>9?'9+':gcount)+'</span>':'')+'</span>'
+          +'</span></button>';
+      }
+      var u=en.u;
       var lm=lastMsg[u.id];
       var count=unread[u.id]||0;
       var preview, previewCls='row-preview';
@@ -2999,18 +3579,19 @@
       if(oa!==ob) return oa-ob;
       return a.name.localeCompare(b.name);
     });
+    var aiHTML=aiRowsHTML(q);
     if(!others.length){
-      chatList.innerHTML='<div class="list-empty"><span class="big">👋</span><b>Ekhono keu join kore nai broh</b><br>'
-        +'Link ta bondhuder dao — tara join korlei ekhane dekhabe.</div>';
+      chatList.innerHTML=aiHTML+'<div class="list-empty"><span class="big">👋</span><b>Ekhono keu join kore nai broh</b><br>'
+        +'Link ta bondhuder dao — tara join korlei ekhane dekhabe.<br>AI Bondhura kintu ekhoni ache, upore tap kore chat koro 🤖</div>';
       return;
     }
     if(!people.length){
       chatList.innerHTML = q
-        ? '<div class="list-empty"><span class="big">🔍</span><b>Keu pawa gelo na</b><br>Naam ta thik moto likhe abar khujo.</div>'
-        : '<div class="list-empty"><span class="big">🎉</span><b>Sobai tomar bondhu!</b><br>Chats tab theke chat koro broh.</div>';
+        ? aiHTML+'<div class="list-empty"><span class="big">🔍</span><b>Manush pawa gelo na</b><br>Naam ta thik moto likhe abar khujo.</div>'
+        : aiHTML+'<div class="list-empty"><span class="big">🎉</span><b>Sobai tomar bondhu!</b><br>Chats tab theke chat koro broh.</div>';
       return;
     }
-    chatList.innerHTML='<div class="section-title">Manush ('+people.length+')</div>'+people.map(function(u){
+    chatList.innerHTML=aiHTML+'<div class="section-title">Manush ('+people.length+')</div>'+people.map(function(u){
       var r=requestWith(u.id);
       var sub=lastSeenLabel(u)==='Private chat 🔒'?'Sohol Chat e ache':lastSeenLabel(u);
       var actions;
@@ -3066,12 +3647,18 @@
 
   document.addEventListener('click',function(e){
     if(!e.target.closest) return;
+    var aiBtn=e.target.closest('[data-open-ai]');
+    if(aiBtn && me){ var aiC=aiById(aiBtn.getAttribute('data-open-ai')); if(aiC) openAIChat(aiC); return; }
     var profBtn=e.target.closest('[data-profile]');
-    if(profBtn && me){ openProfilePage(profBtn.getAttribute('data-profile')); return; }
+    if(profBtn && me){ closeSheet(); openProfilePage(profBtn.getAttribute('data-profile')); return; }
     var actBtn=e.target.closest('[data-action]');
     if(actBtn){ requestAction(actBtn); return; }
     var gotoBtn=e.target.closest('[data-goto]');
     if(gotoBtn){ setTab(gotoBtn.getAttribute('data-goto')); return; }
+    var ngBtn=e.target.closest('[data-new-group]');
+    if(ngBtn && me){ openCreateGroup(); return; }
+    var gBtn=e.target.closest('[data-open-group]');
+    if(gBtn && me){ var gg=groupById(gBtn.getAttribute('data-open-group')); if(gg) openGroup(gg); return; }
     var btn=e.target.closest('[data-open]');
     if(btn && users[btn.getAttribute('data-open')]) openChat(users[btn.getAttribute('data-open')]);
   });
@@ -3103,16 +3690,43 @@
     themeBtn.setAttribute('data-theme',idx%THEMES.length);
   }
   themeBtn.addEventListener('click',function(){
-    if(!partner) return;
+    if(!partner&&!activeGroup) return;
     var next=(Number(themeBtn.getAttribute('data-theme')||0)+1)%THEMES.length;
     applyTheme(next);
-    try{ localStorage.setItem('sohol-chat-theme-'+me.id+'-'+partner.id,String(next)); }catch(e){}
+    try{ localStorage.setItem('sohol-chat-theme-'+me.id+'-'+chatKey(),String(next)); }catch(e){}
     pop(740);
     toast('🎨 Chat color change hoise!');
   });
 
   /* ================= private chat ================= */
   function updatePartnerStatus(){
+    if(activeGroup){
+      partnerDot.hidden=true;
+      if(groupTyping&&String(groupTyping.groupId)===String(activeGroup.id)){
+        var tw=users[groupTyping.from];
+        partnerStatus.textContent=(tw?displayName(tw):'Keu ekjon')+' typing…';
+        partnerStatus.className='typing';
+      }else{
+        var members=groupMembers[activeGroup.id]||[];
+        var onlineCount=members.filter(function(id){ return onlineIds[id]; }).length;
+        partnerStatus.textContent='👥 '+members.length+' jon member'+(onlineCount?' • 🟢 '+onlineCount+' online':'');
+        partnerStatus.className=onlineCount?'online':'';
+      }
+      return;
+    }
+    if(activeAI){
+      partnerDot.hidden=false;
+      if(aiPending[activeAI.id]){
+        partnerStatus.textContent='typing…';
+        partnerStatus.className='typing';
+      }else{
+        partnerStatus.textContent=hasAnyAIKey()
+          ? '🟢 Active now • '+AI_PROVIDERS[activeAI.provider].label
+          : '🔑 API key add korlei chat hobe — tap koro ⋯';
+        partnerStatus.className='online';
+      }
+      return;
+    }
     if(!partner) return;
     partnerDot.hidden=!onlineIds[partner.id];
     if(typingFrom===partner.id){
@@ -3132,6 +3746,9 @@
       setTab('discover');
       return;
     }
+    activeGroup=null; groupTyping=null; activeAI=null;
+    $('voiceCallBtn').hidden=false; $('videoCallBtn').hidden=false;
+    partnerAvatar.style.fontSize='';
     partner={id:user.id,name:user.name,avatar_url:user.avatar_url||''};
     warmOutChannel(partner.id); /* call dile channel ready thakbe */
     replyTo=null; editingMsg=null; updateReplyBar();
@@ -3163,6 +3780,8 @@
     seenIds={}; lastSender=null; lastDay=null; lastMsgTs=0; lastRow=null; lastOwnTs=0; typingRow=null;
   }
   function loadHistory(){
+    if(activeAI){ openAIChat(activeAI); return; }
+    if(activeGroup){ loadGroupHistory(); return; }
     var token=++loadToken;
     var myRoom=room, myPartner=partner;
     msgs=[]; oldestTs=null; hasMore=false; loadingOlder=false;
@@ -3216,6 +3835,8 @@
     if(scrollBox.scrollTop<90) loadOlder();
   });
   function loadOlder(){
+    if(activeAI) return;
+    if(activeGroup){ loadOlderGroup(); return; }
     if(!sb || !partner || !hasMore || loadingOlder || oldestTs==null) return;
     loadingOlder=true;
     olderLoader.classList.add('show');
@@ -3291,15 +3912,24 @@
     row.className='row '+(mine?'me':'other')+(grouped?' grouped':'');
     row.setAttribute('data-ts',ts);
     if(!mine){
+      var senderU=users[m.sender]||(partner&&m.sender===partner.id?partner:{id:m.sender,name:'Bondhu'});
       var av=document.createElement('div');
       av.className='mini-avatar';
-      if(partner&&partner.avatar_url){ av.style.background='transparent'; av.innerHTML=avatarInner(partner); }
-      else { av.style.background=gradFor(m.sender); av.textContent=initialOf(partner?displayName(partner):'?'); }
-      av.setAttribute('aria-hidden','true');
+      if(senderU.isAI){ av.style.background=senderU.grad; av.textContent=senderU.emoji; }
+      else if(senderU.avatar_url){ av.style.background='transparent'; av.innerHTML=avatarInner(senderU); }
+      else { av.style.background=gradFor(m.sender); av.textContent=initialOf(displayName(senderU)); }
+      if(activeGroup){ av.setAttribute('data-profile',m.sender); av.title='Profile dekho'; av.style.cursor='pointer'; }
+      else av.setAttribute('aria-hidden','true');
       row.appendChild(av);
     }
     var col=document.createElement('div');
     col.className='col';
+    if(activeGroup && !mine && !grouped){
+      var sn=document.createElement('div');
+      sn.className='sender-name';
+      sn.textContent=displayName(users[m.sender]||{id:m.sender,name:'Bondhu'});
+      col.appendChild(sn);
+    }
     var bubble=document.createElement('div');
     var kind=m.kind||'text';
     bubble.className='bubble'+(kind==='text'&&isEmojiOnly(m.text)?' emoji-only':'')
@@ -3484,22 +4114,28 @@
   function setReaction(ts,emoji){
     reactions[ts]=(reactions[ts]===emoji)?'':emoji;
     applyReaction(ts); pop(980);
-    if(partner) broadcast('reaction',{from:me.id,to:partner.id,ts:ts,emoji:reactions[ts],on:!!reactions[ts]});
+    if(activeAI){ /* AI chat-e reaction sudhu nijer phone-e */ }
+    else if(activeGroup) broadcast('group-reaction',{from:me.id,groupId:activeGroup.id,ts:ts,emoji:reactions[ts]});
+    else if(partner) broadcast('reaction',{from:me.id,to:partner.id,ts:ts,emoji:reactions[ts],on:!!reactions[ts]});
   }
   function toggleReaction(ts){ setReaction(ts,'❤️'); }
 
   function updateSeenLine(){
+    if(activeAI){ seenLine.textContent=lastOwnTs?'Seen ✓✓':''; return; }
+    if(activeGroup){ seenLine.textContent=lastOwnTs?'Sent ✓':''; return; }
     if(!lastOwnTs){ seenLine.textContent=''; return; }
     seenLine.textContent = seenByPartnerTs>=lastOwnTs ? 'Seen ✓✓' : 'Sent ✓';
   }
 
-  function showTypingBubble(){
-    if(typingRow || !partner) return;
+  function showTypingBubble(uid){
+    if(typingRow || (!partner&&!activeGroup)) return;
+    var who=uid?(users[uid]||aiById(uid)||{id:uid,name:'Bondhu'}):partner;
+    if(!who) return;
     var wasNear=nearBottom();
     typingRow=document.createElement('div');
     typingRow.className='row other';
-    typingRow.innerHTML='<div class="mini-avatar" style="background:'+(partner.avatar_url?'transparent':gradFor(partner.id))+'">'
-      +avatarInner(partner)+'</div>'
+    typingRow.innerHTML='<div class="mini-avatar" style="background:'+(who.isAI?who.grad:(who.avatar_url?'transparent':gradFor(who.id)))+'">'
+      +avatarInner(who)+'</div>'
       +'<div class="typing-bubble" aria-label="typing"><i></i><i></i><i></i></div>';
     messagesEl.appendChild(typingRow);
     if(wasNear) scrollBottom();
@@ -3510,15 +4146,19 @@
 
   /* ================= sending ================= */
   function sendText(text){
-    if(!partner || !text.trim()) return;
-    if(prefs.block[partner.id]){ toast('🚫 Block kora ache broh. Chat options theke unblock koro.'); return; }
+    if(activeAI){ sendAIText(text); return; }
+    if((!partner&&!activeGroup) || !text.trim()) return;
+    if(partner&&prefs.block[partner.id]){ toast('🚫 Block kora ache broh. Chat options theke unblock koro.'); return; }
     if(!sb){ toast('Connection nai broh, ektu pore abar try koro'); return; }
     var finalText=text.trim();
     if(replyTo){ finalText='[[reply:'+String(replyTo).slice(0,140).replace(/\]\]/g,']')+']]\n'+finalText; replyTo=null; updateReplyBar(); }
-    var msg={room:room,sender:me.id,receiver:partner.id,text:finalText,ts:Date.now(),_pending:true};
+    var msg=activeGroup
+      ? {room:room,group_id:activeGroup.id,sender:me.id,text:finalText,ts:Date.now(),_pending:true}
+      : {room:room,sender:me.id,receiver:partner.id,text:finalText,ts:Date.now(),_pending:true};
     msgs.push(msg);
     renderMessage(msg,true,false);
-    lastMsg[partner.id]={text:previewFor(msg),ts:msg.ts,sender:me.id};
+    if(activeGroup) groupLast[activeGroup.id]={text:previewFor(msg),ts:msg.ts,sender:me.id};
+    else lastMsg[partner.id]={text:previewFor(msg),ts:msg.ts,sender:me.id};
     renderList();
     pop(660);
     deliver(msg);
@@ -3541,6 +4181,17 @@
         });
     }
     uploadStep.then(function(){
+      if(msg.group_id){
+        var gpayload={group_id:msg.group_id,sender:msg.sender,text:msg.text,ts:msg.ts,kind:kind};
+        if(kind!=='text'){ gpayload.file_url=msg.file_url; gpayload.file_name=msg.file_name; }
+        return sb.from('group_messages').insert(gpayload).select('id').single().then(function(res){
+          if(res.error && /kind|file_url|file_name|column/i.test(res.error.message||'')){
+            return sb.from('group_messages').insert({group_id:msg.group_id,sender:msg.sender,
+              text:kind==='text'?msg.text:(previewFor(msg)+'\n'+msg.file_url),ts:msg.ts}).select('id').single();
+          }
+          return res;
+        });
+      }
       var payload={room:msg.room,sender:msg.sender,receiver:msg.receiver,text:msg.text,ts:msg.ts};
       if(kind!=='text'){
         payload.kind=kind; payload.file_url=msg.file_url; payload.file_name=msg.file_name;
@@ -3572,23 +4223,26 @@
     });
   }
   function sendMedia(file,kind,durSec){
-    if(!partner) return;
-    if(prefs.block[partner.id]){ toast('🚫 Block kora ache broh. Unblock kore pathao.'); return; }
+    if(activeAI){ toast('🤖 AI Bondhu ke sudhu text message pathano jay broh'); return; }
+    if(!partner&&!activeGroup) return;
+    if(partner&&prefs.block[partner.id]){ toast('🚫 Block kora ache broh. Unblock kore pathao.'); return; }
     if(!sb){ toast('Connection nai broh, ektu pore abar try koro'); return; }
     if(file.size>MAX_FILE_BYTES){ toast('File ta onek boro broh 😢 Max 100MB pathano jabe.'); return; }
-    var msg={room:room,sender:me.id,receiver:partner.id,ts:Date.now(),_pending:true,
+    var msg={room:room,sender:me.id,receiver:partner?partner.id:null,group_id:activeGroup?activeGroup.id:null,ts:Date.now(),_pending:true,
       kind:kind,file_name:file.name,_file:file,_size:file.size,_dur:durSec||0,
       _localUrl:URL.createObjectURL(file),
       text:kind==='voice'?'🎤 Voice message':(isImageName(file.name)?'📷 Photo':'📎 '+file.name)};
     msgs.push(msg);
     renderMessage(msg,true,false);
-    lastMsg[partner.id]={text:previewFor(msg),ts:msg.ts,sender:me.id};
+    if(activeGroup) groupLast[activeGroup.id]={text:previewFor(msg),ts:msg.ts,sender:me.id};
+    else lastMsg[partner.id]={text:previewFor(msg),ts:msg.ts,sender:me.id};
     renderList();
     pop(660);
     deliver(msg);
   }
   attachBtn.addEventListener('click',function(){
-    if(!partner){ toast('Age ekjon bondhu select koro broh'); return; }
+    if(activeAI){ toast('🤖 AI Bondhu ke file pathano jay na broh, text likho'); return; }
+    if(!partner&&!activeGroup){ toast('Age ekjon bondhu / group select koro broh'); return; }
     fileInput.click();
   });
   fileInput.addEventListener('change',function(){
@@ -3614,7 +4268,8 @@
     mediaRec=null;
   }
   function startRecording(){
-    if(!partner){ toast('Age ekjon bondhu select koro broh'); return; }
+    if(activeAI){ toast('🤖 AI Bondhu ke voice pathano jay na broh, text likho'); return; }
+    if(!partner&&!activeGroup){ toast('Age ekjon bondhu / group select koro broh'); return; }
     if(mediaRec) return;
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){
       toast('Ei browser e voice record hobe na broh 😢 Chrome use koro.');
@@ -3698,6 +4353,14 @@
     if(!msg._failed && note) note.remove();
   }
   function retryMessage(msg,bubble){
+    if(msg._aiFailed&&activeAI){
+      var idx=msgs.indexOf(msg);
+      if(idx>-1) msgs.splice(idx,1);
+      rebuildMessages();
+      if(!hasAnyAIKey()){ openAISettings(); return; }
+      requestAIReply(activeAI);
+      return;
+    }
     if(!msg._failed) return;
     msg._failed=false; msg._pending=true;
     bubble.onclick=null;
@@ -3715,11 +4378,12 @@
   }
   textInput.addEventListener('input',function(){
     autoGrow();
-    if(partner && textInput.value.trim()){
+    if((partner||activeGroup) && !activeAI && textInput.value.trim()){
       var now=Date.now();
       if(now-lastTypingSent>1800){
         lastTypingSent=now;
-        broadcast('typing',{from:me.id,to:partner.id});
+        if(activeGroup) broadcast('group-typing',{from:me.id,groupId:activeGroup.id});
+        else broadcast('typing',{from:me.id,to:partner.id});
       }
     }
   });
@@ -3837,29 +4501,33 @@
     var pr=parseReply(m.text);
     m.text=pr.quote?('[[reply:'+pr.quote+']]\n'+newBody):newBody;
     m._edited=true; rebuildMessages();
-    if(partner) broadcast('msg-edit',{from:me.id,to:partner.id,ts:m.ts,text:m.text});
-    if(sb&&m.id!=null) sb.from('dm2').update({text:m.text}).eq('id',m.id).then(function(r){
+    if(activeAI){ saveAIHistory(activeAI); toast('✏️ Message edit hoye gese'); return; }
+    if(activeGroup) broadcast('group-edit',{from:me.id,groupId:activeGroup.id,ts:m.ts,text:m.text});
+    else if(partner) broadcast('msg-edit',{from:me.id,to:partner.id,ts:m.ts,text:m.text});
+    if(sb&&m.id!=null) sb.from(m.group_id?'group_messages':'dm2').update({text:m.text}).eq('id',m.id).then(function(r){
       toast(r.error?'✏️ Edit hoise (ei phone-e)':'✏️ Message edit hoye gese');
     },function(){ toast('✏️ Edit hoise'); });
     else toast('✏️ Message edit hoye gese');
   }
   function deleteMsg(m){
     m._deleted=true; var old=m.text; m.text=''; rebuildMessages();
-    if(partner) broadcast('msg-delete',{from:me.id,to:partner.id,ts:m.ts});
-    if(sb&&m.id!=null&&!isMedia(m)) sb.from('dm2').delete().eq('id',m.id).then(function(r){
+    if(activeAI){ saveAIHistory(activeAI); toast('🗑️ Message delete hoye gese'); return; }
+    if(activeGroup) broadcast('group-delete',{from:me.id,groupId:activeGroup.id,ts:m.ts});
+    else if(partner) broadcast('msg-delete',{from:me.id,to:partner.id,ts:m.ts});
+    if(sb&&m.id!=null&&!isMedia(m)) sb.from(m.group_id?'group_messages':'dm2').delete().eq('id',m.id).then(function(r){
       toast(r.error?'🗑️ Delete hoise (ei phone-e)':'🗑️ Message delete hoye gese');
     },function(){ toast('🗑️ Delete hoye gese'); });
     else toast('🗑️ Message delete hoye gese');
   }
   function updatePinnedBar(){
-    var bar=$('pinnedBar'); if(!partner){ bar.classList.remove('show'); return; }
-    var pin=prefs.pin['msg-'+partner.id];
+    var bar=$('pinnedBar'); if(!partner&&!activeGroup){ bar.classList.remove('show'); return; }
+    var pin=prefs.pin['msg-'+chatKey()];
     if(pin&&pin.text){ bar.classList.add('show'); $('pinnedText').innerHTML='<b>Pinned:</b> '+esc(pin.text.slice(0,90)); }
     else bar.classList.remove('show');
   }
-  $('pinnedX').addEventListener('click',function(e){ e.stopPropagation(); if(partner){ delete prefs.pin['msg-'+partner.id]; savePrefs(); updatePinnedBar(); toast('📌 Unpin hoye gese'); } });
+  $('pinnedX').addEventListener('click',function(e){ e.stopPropagation(); if(partner||activeGroup){ delete prefs.pin['msg-'+chatKey()]; savePrefs(); updatePinnedBar(); toast('📌 Unpin hoye gese'); } });
   $('pinnedBar').addEventListener('click',function(){
-    if(!partner) return; var pin=prefs.pin['msg-'+partner.id]; if(!pin) return;
+    if(!partner&&!activeGroup) return; var pin=prefs.pin['msg-'+chatKey()]; if(!pin) return;
     var row=messagesEl.querySelector('.row[data-ts="'+pin.ts+'"]');
     if(row){ row.scrollIntoView({behavior:'smooth',block:'center'}); row.style.outline='2px solid var(--cyan)'; setTimeout(function(){ row.style.outline=''; },1600); }
     else toast('📌 Pinned message ta purono, upore scroll koro');
@@ -3870,7 +4538,7 @@
     if(!m||m._deleted) return;
     ctxMsg=m;
     var mine=m.sender===me.id;
-    var label=previewFor(m)||parseReply(m.text).body;
+    var label=(activeGroup&&m.sender!==me.id?(users[m.sender]?displayName(users[m.sender]):'Bondhu')+': ':'')+(previewFor(m)||parseReply(m.text).body);
     var reacts=['❤️','😂','😮','😢','😡','👍','🔥'];
     var html='<div class="react-row">'+reacts.map(function(r){ return '<button type="button" data-react="'+r+'" aria-label="React '+r+'">'+r+'</button>'; }).join('')+'</div>';
     html+='<button type="button" class="ctx-btn" data-ctx="reply">↩️ Reply</button>';
@@ -3898,11 +4566,11 @@
           if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ toast('📋 Copy hoye gese!'); },function(){ toast(txt.slice(0,80)); });
           else toast(txt.slice(0,80));
         }
-        else if(act==='pinmsg'){ prefs.pin['msg-'+partner.id]={ts:Number(m.ts),text:label}; savePrefs(); updatePinnedBar(); toast('📌 Message pin hoye gese'); }
+        else if(act==='pinmsg'){ prefs.pin['msg-'+chatKey()]={ts:Number(m.ts),text:label}; savePrefs(); updatePinnedBar(); toast('📌 Message pin hoye gese'); }
         else if(act==='download'){ downloadFile(safeUrl(m._cachedUrl||m._localUrl||m.file_url),m.file_name||'file'); }
         else if(act==='edit'){ editingMsg=m; replyTo=null; updateReplyBar(); textInput.value=parseReply(m.text).body; autoGrow(); textInput.focus(); }
         else if(act==='delete'){ deleteMsg(m); }
-        else if(act==='unread'){ if(partner){ unread[partner.id]=Math.max(1,unread[partner.id]||0); renderList(); toast('🔵 Unread mark hoise'); } }
+        else if(act==='unread'){ if(activeGroup){ groupUnread[activeGroup.id]=Math.max(1,groupUnread[activeGroup.id]||0); renderList(); toast('🔵 Unread mark hoise'); } else if(partner){ unread[partner.id]=Math.max(1,unread[partner.id]||0); renderList(); toast('🔵 Unread mark hoise'); } }
       });
     });
   }
@@ -3938,8 +4606,8 @@
   /* ================= wallpaper / mode / chat menu / profile ================= */
   var WALLS=['','linear-gradient(160deg,rgba(0,194,255,.20),rgba(139,61,255,.20))','linear-gradient(160deg,rgba(255,77,141,.22),rgba(255,122,69,.18))','linear-gradient(160deg,rgba(46,229,157,.20),rgba(0,194,255,.16))','radial-gradient(circle at 30% 20%,rgba(247,185,40,.25),transparent 60%),linear-gradient(160deg,rgba(91,108,255,.2),rgba(0,0,0,0))','linear-gradient(160deg,rgba(0,0,0,.35),rgba(0,0,0,.1))'];
   function applyWallpaper(){
-    if(!partner) return;
-    var w=prefs.wall[partner.id];
+    if(!partner&&!activeGroup) return;
+    var w=prefs.wall[chatKey()];
     scrollBox.style.background=(w!=null&&WALLS[w])?WALLS[w]:'';
   }
   $('modeBtn').addEventListener('click',function(){
@@ -3949,6 +4617,63 @@
   });
   applyMode();
   function openChatMenu(){
+    if(activeGroup){ openGroupInfo(); return; }
+    if(activeAI){
+      var ai=activeAI;
+      openSheet('<h3>'+esc(ai.emoji)+' '+esc(aiDisplayName(ai))+' <span class="ai-badge">AI</span></h3>'
+        +'<p>'+esc(ai.tagline)+'<br>'+esc(AI_PROVIDERS[ai.provider].label)+' • '+esc(ai.model)
+        +(prefs.nick[ai.id]?'<br>Asol naam: '+esc(ai.name):'')+'</p>'
+        +'<button type="button" class="rowbtn" id="aiCmKeys">🔑 API key settings (Gemini / Groq / OpenRouter)</button>'
+        +'<button type="button" class="rowbtn" id="aiCmNick">🏷️ Nickname dao / change koro</button>'
+        +'<button type="button" class="rowbtn" id="aiCmPin">'+(prefs.pin[ai.id]?'📌 Chat unpin koro':'📌 Chat pin koro')+'</button>'
+        +'<button type="button" class="rowbtn" id="aiCmMute">'+(prefs.mute[ai.id]?'🔔 Unmute koro':'🔕 Mute koro')+'</button>'
+        +'<button type="button" class="rowbtn" id="aiCmWall">🖼️ Wallpaper change koro</button>'
+        +'<button type="button" class="rowbtn" id="aiCmSearch">🔍 Message search</button>'
+        +'<button type="button" class="rowbtn" id="aiCmClear" style="color:#ff9db1">🗑️ Chat history muche dao</button>'
+        +'<button type="button" class="ghost" id="aiCmClose">Close</button>');
+      $('aiCmClose').onclick=closeSheet;
+      $('aiCmKeys').onclick=function(){ openAISettings(); };
+      $('aiCmSearch').onclick=function(){ closeSheet(); if(!$('msgSearchBar').classList.contains('show')) $('msgSearchBtn').click(); };
+      $('aiCmPin').onclick=function(){ if(prefs.pin[ai.id]) delete prefs.pin[ai.id]; else prefs.pin[ai.id]=true; savePrefs(); renderList(); closeSheet(); toast('📌 Pin update hoise'); };
+      $('aiCmMute').onclick=function(){ if(prefs.mute[ai.id]) delete prefs.mute[ai.id]; else prefs.mute[ai.id]=true; savePrefs(); renderList(); closeSheet(); toast(prefs.mute[ai.id]?'🔕 Mute hoise':'🔔 Unmute hoise'); };
+      $('aiCmClear').onclick=function(){
+        openSheet('<h3>🗑️ History muchba?</h3><p>'+esc(aiDisplayName(ai))+' er sathe sob kotha ei phone theke muche jabe. Feraano jabe na broh.</p>'
+          +'<button type="button" class="primary" id="aiClearYes">Ha, muche dao</button>'
+          +'<button type="button" class="ghost" id="aiClearNo">Na, thak</button>');
+        $('aiClearNo').onclick=closeSheet;
+        $('aiClearYes').onclick=function(){
+          aiHist[ai.id]=[]; msgs=aiHist[ai.id];
+          try{ localStorage.removeItem('sohol-chat-ai-hist-'+me.id+'-'+ai.id); }catch(e){}
+          delete lastMsg[ai.id]; unread[ai.id]=0;
+          rebuildMessages();
+          messagesEl.innerHTML=aiWelcomeHTML(ai); wireAIWelcome();
+          renderList(); closeSheet(); toast('🗑️ History muche gese broh');
+        };
+      };
+      $('aiCmWall').onclick=function(){
+        openSheet('<h3>🖼️ Wallpaper</h3><p>'+esc(aiDisplayName(ai))+' er chat er background choose koro.</p><div class="swatches">'
+          +WALLS.map(function(w,i){ return '<button type="button" data-wall="'+i+'" style="background:'+(w||'rgba(255,255,255,.15)')+'" aria-label="Wallpaper '+(i+1)+'">'+(i===0?'✕':'')+'</button>'; }).join('')
+          +'</div><button type="button" class="ghost" id="aiCmClose2">Close</button>');
+        $('aiCmClose2').onclick=closeSheet;
+        [].slice.call(sheetBox.querySelectorAll('[data-wall]')).forEach(function(b){
+          b.onclick=function(){ prefs.wall[ai.id]=Number(b.getAttribute('data-wall')); savePrefs(); applyWallpaper(); closeSheet(); toast('🖼️ Wallpaper change hoise!'); };
+        });
+      };
+      $('aiCmNick').onclick=function(){
+        openSheet('<h3>🏷️ Nickname</h3><p>'+esc(ai.name)+' ke tumi ki naam e dekhte chao? Sudhu tomar phone-e dekhabe.</p>'
+          +'<input type="text" id="aiNickInput" maxlength="30" placeholder="Nickname…" value="'+esc(prefs.nick[ai.id]||'')+'">'
+          +'<button type="button" class="primary" id="aiNickSave">Save koro</button>'
+          +'<button type="button" class="ghost" id="aiNickClear">Nickname muche dao</button>');
+        $('aiNickInput').focus();
+        $('aiNickSave').onclick=function(){
+          var v=$('aiNickInput').value.trim();
+          if(v) prefs.nick[ai.id]=v; else delete prefs.nick[ai.id];
+          savePrefs(); partnerName.textContent=aiDisplayName(ai); renderList(); closeSheet(); toast('🏷️ Nickname save hoise!');
+        };
+        $('aiNickClear').onclick=function(){ delete prefs.nick[ai.id]; savePrefs(); partnerName.textContent=aiDisplayName(ai); renderList(); closeSheet(); toast('Nickname muche gese'); };
+      };
+      return;
+    }
     if(!partner) return;
     var u=users[partner.id]||partner;
     openSheet('<h3>'+esc(displayName(partner))+'</h3><p>'+esc(lastSeenLabel(u))+(prefs.nick[partner.id]?' • Asol naam: '+esc(partner.name):'')+'</p>'
@@ -4026,6 +4751,585 @@
       });
     }).catch(function(){ toast('Profile pic upload holo na broh 😢 Abar try koro.'); });
   });
+
+  /* ================= group chat (Messenger style) =================
+     Server tables (parent banabe): groups(id,name,photo_url,created_by,ts),
+     group_members(group_id,user_id),
+     group_messages(id,group_id,sender,text,kind,file_url,file_name,ts).
+     Table ekhono na thakle graceful fallback — page bhangbe na,
+     group banate gele "ready hocche" toast dekhabe. */
+  function chatKey(){ return activeGroup?('g:'+activeGroup.id):(partner?partner.id:''); }
+  function groupById(id){
+    for(var i=0;i<groups.length;i++) if(String(groups[i].id)===String(id)) return groups[i];
+    return null;
+  }
+  function isGroupMember(gid,uid){
+    var list=groupMembers[gid]||groupMembers[String(gid)]||[];
+    return list.indexOf(uid)>-1;
+  }
+  function groupAvatarHTML(g,size){
+    var url=g&&g.photo_url?safeUrl(g.photo_url):'';
+    return '<span class="avatar-wrap"><span class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.4)+'px;background:'+(url?'transparent':gradFor('group-'+g.id))+'">'
+      +(url?'<img src="'+esc(url)+'" alt="">':esc(initialOf(g.name||'G')))
+      +'</span><span class="group-badge">👥</span></span>';
+  }
+  function setGroupAvatarEl(el,g){
+    if(!el||!g) return;
+    var url=g.photo_url?safeUrl(g.photo_url):'';
+    el.style.background=url?'transparent':gradFor('group-'+g.id);
+    el.innerHTML=url?'<img src="'+esc(url)+'" alt="">':esc(initialOf(g.name||'G'));
+  }
+  function loadGroupReadTs(){
+    groupReadTs={};
+    try{ groupReadTs=JSON.parse(localStorage.getItem('sohol-chat-group-read-'+me.id)||'{}')||{}; }catch(e){}
+  }
+  function saveGroupReadTs(){
+    try{ localStorage.setItem('sohol-chat-group-read-'+me.id,JSON.stringify(groupReadTs)); }catch(e){}
+  }
+  function markGroupRead(gid,ts){
+    groupUnread[gid]=0;
+    if(ts>(groupReadTs[gid]||0)){ groupReadTs[gid]=ts; saveGroupReadTs(); }
+    updateNavBadge();
+  }
+  function normalizeGroupMsg(m){
+    m.room='group:'+m.group_id;
+    if(!m.kind) m.kind='text';
+    return m;
+  }
+
+  function loadGroups(){
+    if(!sb||!me) return Promise.resolve();
+    var myId=me.id;
+    return sb.from('group_members').select('group_id,user_id').eq('user_id',myId)
+      .then(function(res){
+        if(res.error) throw res.error;
+        var gids=(res.data||[]).map(function(r){ return r.group_id; });
+        if(!gids.length){
+          groups=[]; groupMembers={}; groupLast={}; groupUnread={}; groupsOk=true;
+          subscribeGroups();
+          if(activeGroup) closeGroupChat('👥 Tumi ar ei group-e nai broh');
+          renderList();
+          return null;
+        }
+        return Promise.all([
+          sb.from('groups').select('id,name,photo_url,created_by,ts').in('id',gids),
+          sb.from('group_members').select('group_id,user_id').in('group_id',gids),
+          sb.from('group_messages').select('id,group_id,sender,text,kind,file_url,file_name,ts')
+            .in('group_id',gids).order('ts',{ascending:false}).limit(600)
+        ]).then(function(results){
+          if(!me||me.id!==myId) return;
+          if(results[0].error) throw results[0].error;
+          groupsOk=true;
+          groups=results[0].data||[];
+          groupMembers={};
+          ((results[1].data)||[]).forEach(function(r){
+            (groupMembers[r.group_id]=groupMembers[r.group_id]||[]).push(r.user_id);
+          });
+          groupLast={}; groupUnread={};
+          var groupRows=(results[2].data)||[];
+          groupRows.forEach(function(m){
+            normalizeGroupMsg(m);
+            if(!groupLast[m.group_id]) groupLast[m.group_id]={text:previewFor(m),ts:Number(m.ts),sender:m.sender};
+          });
+          var baselineChanged=false;
+          groups.forEach(function(g){
+            if(groupReadTs[g.id]==null){
+              groupReadTs[g.id]=groupLast[g.id]?groupLast[g.id].ts:Date.now();
+              baselineChanged=true;
+            }
+          });
+          if(baselineChanged) saveGroupReadTs();
+          groupRows.forEach(function(m){
+            if(isMedia(m)){ if(isExpired(m)) cleanupExpired(m); else ensureCached(m); }
+            if(m.sender!==me.id && Number(m.ts)>(groupReadTs[m.group_id]||0)){
+              var viewing=activeGroup&&String(activeGroup.id)===String(m.group_id)
+                &&(document.body.classList.contains('chat-open')||window.innerWidth>=920);
+              if(!viewing) groupUnread[m.group_id]=(groupUnread[m.group_id]||0)+1;
+            }
+          });
+          if(activeGroup){
+            var fresh=groupById(activeGroup.id);
+            if(fresh){ activeGroup=fresh; partnerName.textContent=fresh.name||'Group'; setGroupAvatarEl(partnerAvatar,fresh); updatePartnerStatus(); }
+            else closeGroupChat('👥 Tumi ar ei group-e nai broh');
+          }
+          subscribeGroups();
+          renderList();
+        });
+      })
+      .catch(function(){
+        /* table ekhono ready na — chupchap fallback, baki app cholbe */
+        groupsOk=false; groups=[]; groupMembers={};
+        renderList();
+      });
+  }
+  function scheduleLoadGroups(){
+    clearTimeout(groupLoadTimer);
+    groupLoadTimer=setTimeout(function(){ if(me) loadGroups(); },350);
+  }
+  function subscribeGroups(){
+    if(!sb||!me||groupChannel||groupsOk!==true) return;
+    try{
+      groupChannel=sb.channel('sohol-groups-live')
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'group_messages'},function(p){
+          if(p.new) onGroupMessage(p.new);
+        })
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'group_messages'},function(p){
+          var m=p.new; if(!m) return;
+          var changed=false;
+          msgs.forEach(function(x){ if(m.id!=null&&x.id===m.id){ x.text=m.text; x._edited=true; changed=true; } });
+          if(changed&&activeGroup&&String(m.group_id)===String(activeGroup.id)) rebuildMessages();
+        })
+        .on('postgres_changes',{event:'DELETE',schema:'public',table:'group_messages'},function(p){
+          if(!p.old||p.old.id==null) return;
+          var changed=false;
+          msgs.forEach(function(x){ if(x.id===p.old.id&&!isMedia(x)){ x._deleted=true; x.text=''; changed=true; } });
+          if(changed&&activeGroup) rebuildMessages();
+        })
+        .on('postgres_changes',{event:'UPDATE',schema:'public',table:'groups'},function(p){
+          var g=p.new; if(!g) return;
+          var local=groupById(g.id);
+          if(local){
+            local.name=g.name||local.name;
+            if(g.photo_url!==undefined) local.photo_url=g.photo_url||'';
+            if(activeGroup&&String(activeGroup.id)===String(g.id)){
+              activeGroup=local; partnerName.textContent=local.name||'Group';
+              setGroupAvatarEl(partnerAvatar,local); updatePartnerStatus();
+            }
+            renderList();
+          }
+        })
+        .on('postgres_changes',{event:'DELETE',schema:'public',table:'groups'},function(){ scheduleLoadGroups(); })
+        .on('postgres_changes',{event:'INSERT',schema:'public',table:'group_members'},function(p){
+          var r=p.new; if(!r) return;
+          if(r.user_id===me.id){
+            var known=!!groupById(r.group_id);
+            loadGroups().then(function(){
+              if(!known&&me){ toast('👥 Tomake ekta group-e add kora hoise! Chats e dekho.','group:'+r.group_id); pop(880); }
+            });
+          }else if(groupById(r.group_id)){
+            var list=groupMembers[r.group_id]=groupMembers[r.group_id]||[];
+            if(list.indexOf(r.user_id)<0) list.push(r.user_id);
+            renderList(); updatePartnerStatus();
+          }
+        })
+        .on('postgres_changes',{event:'DELETE',schema:'public',table:'group_members'},function(){ scheduleLoadGroups(); })
+        .subscribe();
+    }catch(e){ groupChannel=null; }
+  }
+
+  function onGroupMessage(m){
+    if(!m||!me) return;
+    normalizeGroupMsg(m);
+    if(!groupById(m.group_id)) return; /* amar group na / ekhono load hoy ni */
+    if(isMedia(m)) ensureCached(m);
+    groupLast[m.group_id]={text:previewFor(m),ts:Number(m.ts),sender:m.sender};
+    if(groupTyping&&String(groupTyping.groupId)===String(m.group_id)&&groupTyping.from===m.sender){
+      groupTyping=null; hideTypingBubble();
+    }
+    var viewing=activeGroup&&String(activeGroup.id)===String(m.group_id)
+      &&(document.body.classList.contains('chat-open')||window.innerWidth>=920);
+    if(viewing){
+      var exists=msgs.some(function(x){ return (m.id!=null&&x.id===m.id)||Number(x.ts)===Number(m.ts); });
+      if(!exists){ msgs.push(m); renderMessage(m,false,false); }
+      if(m.sender!==me.id){ markGroupRead(m.group_id,Number(m.ts)); pop(520); }
+    }else if(m.sender!==me.id){
+      groupUnread[m.group_id]=(groupUnread[m.group_id]||0)+1;
+      var g=groupById(m.group_id);
+      var senderName=users[m.sender]?displayName(users[m.sender]):'Bondhu';
+      if(!prefs.mute['g:'+m.group_id]){
+        toast('👥 '+(g?g.name:'Group')+' • '+senderName+': '+String(previewFor(m)).slice(0,50),'group:'+m.group_id);
+        pop(520);
+      }
+    }
+    renderList();
+  }
+
+  function openGroup(g){
+    if(!g||!me) return;
+    if(typeof view!=='undefined' && view!=='chats' && typeof setView==='function') setView('chats');
+    activeGroup=g; partner=null; activeAI=null; partnerAvatar.style.fontSize='';
+    replyTo=null; editingMsg=null; updateReplyBar();
+    room='group:'+g.id;
+    seenByPartnerTs=0; lastOwnTs=0; reactions={};
+    try{ applyTheme(Number(localStorage.getItem('sohol-chat-theme-'+me.id+'-g:'+g.id))||0); }
+    catch(e){ applyTheme(0); }
+    chatEmpty.hidden=true; chatUI.hidden=false;
+    partnerName.textContent=g.name||'Group';
+    setGroupAvatarEl(partnerAvatar,g);
+    partnerDot.hidden=true;
+    $('voiceCallBtn').hidden=true; $('videoCallBtn').hidden=true;
+    applyWallpaper(); updatePinnedBar();
+    $('msgSearchBar').classList.remove('show');
+    updatePartnerStatus();
+    document.body.classList.add('chat-open');
+    emojiPanel.classList.remove('open');
+    emojiBtn.setAttribute('aria-expanded','false');
+    markGroupRead(g.id,groupLast[g.id]?groupLast[g.id].ts:Date.now());
+    renderList();
+    loadGroupHistory();
+    if(window.innerWidth>=920) textInput.focus();
+  }
+  function closeGroupChat(msg){
+    activeGroup=null; partner=null; room=null; msgs=[]; activeAI=null;
+    document.body.classList.remove('chat-open');
+    chatUI.hidden=true; chatEmpty.hidden=false;
+    $('voiceCallBtn').hidden=false; $('videoCallBtn').hidden=false;
+    renderList();
+    if(msg) toast(msg);
+  }
+  function loadGroupHistory(){
+    var token=++loadToken;
+    var myGroup=activeGroup, myRoom=room;
+    msgs=[]; oldestTs=null; hasMore=false; loadingOlder=false;
+    messagesEl.innerHTML='<div class="chat-welcome"><p><span class="spinner"></span>Message load hocche…</p></div>';
+    seenLine.textContent='';
+    resetRenderState();
+    if(!sb) return;
+    sb.from('group_messages').select('id,group_id,sender,text,kind,file_url,file_name,ts')
+      .eq('group_id',myGroup.id).order('ts',{ascending:false}).limit(PAGE)
+      .then(function(res){
+        if(token!==loadToken||!activeGroup||String(activeGroup.id)!==String(myGroup.id)) return;
+        if(res.error) throw res.error;
+        var rows=(res.data||[]).map(normalizeGroupMsg).slice().reverse();
+        hasMore=(res.data||[]).length===PAGE;
+        oldestTs=rows.length?Number(rows[0].ts):null;
+        return mergeCachedMedia(rows,myRoom).then(function(merged){
+          if(token!==loadToken||!activeGroup||String(activeGroup.id)!==String(myGroup.id)) return;
+          msgs=merged;
+          rebuildMessages();
+          if(!msgs.length){
+            var members=groupMembers[myGroup.id]||[];
+            messagesEl.innerHTML='<div class="chat-welcome">'
+              +'<div class="avatar" style="background:'+(myGroup.photo_url?'transparent':gradFor('group-'+myGroup.id))+'">'
+              +(myGroup.photo_url?'<img src="'+esc(safeUrl(myGroup.photo_url))+'" alt="">':esc(initialOf(myGroup.name||'G')))+'</div>'
+              +'<h4>'+esc(myGroup.name||'Group')+'</h4>'
+              +'<p>👥 '+members.length+' jon member ache. Sobai ekhane kotha bolte parbe —<br>prothom message ta pathao! Bubble e double-tap korle ❤️ hobe.</p>'
+              +'<button type="button" class="wave-btn" id="waveBtn">👋 Sobai ke Hi bolo</button></div>';
+            var wb=$('waveBtn');
+            if(wb) wb.addEventListener('click',function(){ sendText('👋'); });
+          }
+          markGroupRead(myGroup.id,groupLast[myGroup.id]?groupLast[myGroup.id].ts:Date.now());
+          renderList();
+          scrollBottom();
+          sweepMedia();
+        });
+      })
+      .catch(function(){
+        if(token!==loadToken) return;
+        messagesEl.innerHTML='<div class="chat-welcome"><h4>😢 Load hoy ni</h4>'
+          +'<p>Group system ready hocche hoyto broh — ektu pore abar kholo.</p></div>';
+      });
+  }
+  function loadOlderGroup(){
+    if(!sb||!activeGroup||!hasMore||loadingOlder||oldestTs==null) return;
+    loadingOlder=true;
+    olderLoader.classList.add('show');
+    var token=loadToken, gid=activeGroup.id;
+    sb.from('group_messages').select('id,group_id,sender,text,kind,file_url,file_name,ts')
+      .eq('group_id',gid).lt('ts',oldestTs).order('ts',{ascending:false}).limit(PAGE)
+      .then(function(res){
+        if(token!==loadToken) return;
+        if(res.error) throw res.error;
+        var rows=(res.data||[]).map(normalizeGroupMsg).slice().reverse();
+        hasMore=(res.data||[]).length===PAGE;
+        if(rows.length){
+          var prevHeight=scrollBox.scrollHeight, prevTop=scrollBox.scrollTop;
+          var known={};
+          msgs.forEach(function(m){
+            if(m.id!=null) known['id:'+m.id]=true;
+            if(m.file_url) known['url:'+m.file_url]=true;
+          });
+          rows=rows.filter(function(m){
+            return !((m.id!=null&&known['id:'+m.id])||(m.file_url&&known['url:'+m.file_url]));
+          });
+          if(rows.length){
+            msgs=rows.concat(msgs);
+            oldestTs=Number(rows[0].ts);
+            rebuildMessages();
+            scrollBox.scrollTop=prevTop+(scrollBox.scrollHeight-prevHeight);
+          }
+        }
+      })
+      .catch(function(){ toast('Purono message load hoy ni broh 😢'); })
+      .then(function(){
+        loadingOlder=false;
+        olderLoader.classList.remove('show');
+      });
+  }
+
+  /* ---- create group / add member picker ---- */
+  function friendList(){
+    return Object.keys(users).map(function(id){ return users[id]; })
+      .filter(function(u){ return u.id!==me.id&&friends[u.id]; })
+      .sort(function(a,b){ return a.name.localeCompare(b.name); });
+  }
+  function pickRowsHTML(list,selected){
+    if(!list.length) return '<p style="margin-top:12px">Ekhane add korar moto bondhu nai broh 🤝<br>Discover theke age friend request pathao, accept hole group-e add korte parba.</p>';
+    return list.map(function(u){
+      return '<button type="button" class="pick-row'+(selected[u.id]?' picked':'')+'" data-pick="'+esc(u.id)+'">'
+        +'<span class="avatar" style="background:'+(u.avatar_url?'transparent':gradFor(u.id))+'">'+avatarInner(u)+'</span>'
+        +'<span class="row-main"><span class="row-name">'+esc(displayName(u))+'</span>'
+        +'<span class="row-bottom"><span class="row-preview">'+esc(lastSeenLabel(u))+'</span></span></span>'
+        +'<span class="pick-check">✓</span></button>';
+    }).join('');
+  }
+  function wirePickRows(selected,onChange){
+    [].slice.call(sheetBox.querySelectorAll('[data-pick]')).forEach(function(b){
+      b.onclick=function(){
+        var id=b.getAttribute('data-pick');
+        if(selected[id]) delete selected[id]; else selected[id]=true;
+        b.classList.toggle('picked',!!selected[id]);
+        pop(620);
+        if(onChange) onChange();
+      };
+    });
+  }
+  function openCreateGroup(){
+    if(!me) return;
+    if(groupsOk===false){
+      toast('👥 Group system ekhono ready hocche broh 😢 Ektu pore abar try koro.');
+      loadGroups();
+      return;
+    }
+    var selected={};
+    var list=friendList();
+    openSheet('<h3>👥 Notun group banao</h3><p>Group er naam dao, tarpor bondhuder select koro.</p>'
+      +'<input type="text" id="groupNameInput" maxlength="50" placeholder="Group er naam… jemon: Bondhu Mahal 🔥">'
+      +'<p style="margin:14px 2px 2px;font-weight:800;color:#cfd4ff">Bondhu select koro <span id="pickCount"></span></p>'
+      +'<div id="pickList">'+pickRowsHTML(list,selected)+'</div>'
+      +'<button type="button" class="primary" id="createGroupBtn">👥 Group banao</button>'
+      +'<button type="button" class="ghost" id="createGroupCancel">Cancel</button>');
+    var updateCount=function(){
+      var n=Object.keys(selected).length;
+      $('pickCount').textContent=n?'('+n+' jon select hoise ✓)':'';
+    };
+    wirePickRows(selected,updateCount);
+    $('createGroupCancel').onclick=closeSheet;
+    $('groupNameInput').focus();
+    $('createGroupBtn').onclick=function(){
+      var name=$('groupNameInput').value.trim();
+      var memberIds=Object.keys(selected);
+      if(!name){ toast('Group er naam dao broh ✍️'); $('groupNameInput').focus(); return; }
+      if(!memberIds.length){ toast('Komsekom ekjon bondhu select koro broh 👥'); return; }
+      if(!sb){ toast('Connection nai broh, ektu pore abar try koro'); return; }
+      var btn=$('createGroupBtn');
+      btn.disabled=true; btn.textContent='Group banano hocche… ⏳';
+      sb.from('groups').insert({name:name,photo_url:'',created_by:me.id,ts:Date.now()})
+        .select('id,name,photo_url,created_by,ts').single()
+        .then(function(res){
+          if(res.error) throw res.error;
+          var g=res.data;
+          var rows=[{group_id:g.id,user_id:me.id}].concat(memberIds.map(function(id){
+            return {group_id:g.id,user_id:id};
+          }));
+          return sb.from('group_members').insert(rows).then(function(r2){
+            if(r2.error) throw r2.error;
+            return g;
+          });
+        })
+        .then(function(g){
+          groupsOk=true;
+          groups.unshift(g);
+          groupMembers[g.id]=[me.id].concat(memberIds);
+          closeSheet();
+          renderList();
+          openGroup(g);
+          toast('🎉 "'+g.name+'" group banano hoye gese!');
+          pop(920);
+          loadGroups();
+        })
+        .catch(function(){
+          btn.disabled=false; btn.textContent='👥 Group banao';
+          toast('Group banano gelo na broh 😢 System ready hocche hoyto, ektu pore abar try koro.');
+          loadGroups();
+        });
+    };
+  }
+  $('newGroupBtn').addEventListener('click',function(){ pop(640); openCreateGroup(); });
+
+  /* ---- group info: members, add/remove, name/photo, leave ---- */
+  function openGroupInfo(){
+    if(!activeGroup) return;
+    var g=activeGroup;
+    var members=(groupMembers[g.id]||[]).slice();
+    members.sort(function(a,b){
+      if(a===g.created_by) return -1;
+      if(b===g.created_by) return 1;
+      if(a===me.id) return -1;
+      if(b===me.id) return 1;
+      var na=users[a]?users[a].name:'', nb=users[b]?users[b].name:'';
+      return na.localeCompare(nb);
+    });
+    var iAmCreator=g.created_by===me.id;
+    var creator=users[g.created_by];
+    var html='<div style="text-align:center"><div class="avatar group-head-av" style="background:'
+      +(g.photo_url?'transparent':gradFor('group-'+g.id))+'">'
+      +(g.photo_url?'<img src="'+esc(safeUrl(g.photo_url))+'" alt="">':esc(initialOf(g.name||'G')))+'</div>'
+      +'<h3 style="margin:0">'+esc(g.name||'Group')+'</h3>'
+      +'<p>👥 '+members.length+' jon member'
+      +(creator?' • Baniyeche: '+esc(displayName(creator)):'')+'</p></div>'
+      +'<button type="button" class="rowbtn" id="giRename">✏️ Group er naam change koro</button>'
+      +'<button type="button" class="rowbtn" id="giPhoto">📷 Group photo change koro</button>'
+      +'<button type="button" class="rowbtn" id="giAdd">➕ Member add koro</button>'
+      +'<button type="button" class="rowbtn" id="giPin">'+(prefs.pin['g:'+g.id]?'📌 Chat unpin koro':'📌 Chat pin koro (upore thakbe)')+'</button>'
+      +'<button type="button" class="rowbtn" id="giMute">'+(prefs.mute['g:'+g.id]?'🔔 Unmute koro':'🔕 Mute koro')+'</button>'
+      +'<button type="button" class="rowbtn" id="giWall">🖼️ Wallpaper change koro</button>'
+      +'<button type="button" class="rowbtn" id="giSearch">🔍 Message search</button>'
+      +'<p style="margin:16px 2px 4px;font-weight:800;color:#cfd4ff">Members ('+members.length+')</p>'
+      +members.map(function(uid){
+        var u=users[uid]||(uid===me.id?me:{id:uid,name:'Bondhu'});
+        return '<div class="member-row">'
+          +'<span class="avatar" data-profile="'+esc(uid)+'" title="Profile dekho" style="background:'+(u.avatar_url?'transparent':gradFor(uid))+'">'+avatarInner(u)+'</span>'
+          +'<span class="row-main"><span class="row-name" data-profile="'+esc(uid)+'">'+esc(displayName(u))+(uid===me.id?' (tumi)':'')+'</span>'
+          +'<span class="row-bottom"><span class="row-preview">'+esc(uid===me.id?'Tumi nijei 😎':lastSeenLabel(u))+'</span></span></span>'
+          +(uid===g.created_by?'<span class="member-tag">👑 Admin</span>':'')
+          +(iAmCreator&&uid!==me.id?'<button type="button" class="act-btn danger" data-remove-member="'+esc(uid)+'">Remove</button>':'')
+          +'</div>';
+      }).join('')
+      +'<button type="button" class="rowbtn" id="giLeave" style="color:#ff9db1">🚪 Group theke leave koro</button>'
+      +'<button type="button" class="ghost" id="giClose">Close</button>';
+    openSheet(html);
+    $('giClose').onclick=closeSheet;
+    $('giSearch').onclick=function(){ closeSheet(); if(!$('msgSearchBar').classList.contains('show')) $('msgSearchBtn').click(); };
+    $('giPin').onclick=function(){
+      if(prefs.pin['g:'+g.id]) delete prefs.pin['g:'+g.id]; else prefs.pin['g:'+g.id]=true;
+      savePrefs(); renderList(); closeSheet(); toast('📌 Pin update hoise');
+    };
+    $('giMute').onclick=function(){
+      if(prefs.mute['g:'+g.id]) delete prefs.mute['g:'+g.id]; else prefs.mute['g:'+g.id]=true;
+      savePrefs(); renderList(); closeSheet(); toast(prefs.mute['g:'+g.id]?'🔕 Group mute hoise':'🔔 Group unmute hoise');
+    };
+    $('giWall').onclick=function(){
+      openSheet('<h3>🖼️ Wallpaper</h3><p>'+esc(g.name||'Group')+' er chat er background choose koro.</p><div class="swatches">'
+        +WALLS.map(function(w,i){ return '<button type="button" data-wall="'+i+'" style="background:'+(w||'rgba(255,255,255,.15)')+'" aria-label="Wallpaper '+(i+1)+'">'+(i===0?'✕':'')+'</button>'; }).join('')
+        +'</div><button type="button" class="ghost" id="giWallClose">Close</button>');
+      $('giWallClose').onclick=closeSheet;
+      [].slice.call(sheetBox.querySelectorAll('[data-wall]')).forEach(function(b){
+        b.onclick=function(){ prefs.wall['g:'+g.id]=Number(b.getAttribute('data-wall')); savePrefs(); applyWallpaper(); closeSheet(); toast('🖼️ Wallpaper change hoise!'); };
+      });
+    };
+    $('giRename').onclick=function(){
+      openSheet('<h3>✏️ Group er naam</h3><p>Notun naam sob member dekhte parbe.</p>'
+        +'<input type="text" id="groupRenameInput" maxlength="50" value="'+esc(g.name||'')+'" placeholder="Group er naam…">'
+        +'<button type="button" class="primary" id="groupRenameSave">Save koro ✓</button>'
+        +'<button type="button" class="ghost" id="groupRenameCancel">Cancel</button>');
+      $('groupRenameInput').focus();
+      $('groupRenameCancel').onclick=openGroupInfo;
+      $('groupRenameSave').onclick=function(){
+        var name=$('groupRenameInput').value.trim();
+        if(!name){ toast('Naam khali rakha jabe na broh ✍️'); return; }
+        var btn=$('groupRenameSave'); btn.disabled=true; btn.textContent='Save hocche… ⏳';
+        sb.from('groups').update({name:name}).eq('id',g.id).then(function(res){
+          if(res.error) throw res.error;
+          g.name=name;
+          partnerName.textContent=name;
+          renderList(); closeSheet();
+          toast('✏️ Group er naam change hoye gese!');
+        }).catch(function(){
+          btn.disabled=false; btn.textContent='Save koro ✓';
+          toast('Naam change holo na broh 😢 Abar try koro.');
+        });
+      };
+    };
+    $('giPhoto').onclick=function(){ $('groupPhotoFile').click(); };
+    $('giAdd').onclick=function(){ openAddMembers(g); };
+    [].slice.call(sheetBox.querySelectorAll('[data-remove-member]')).forEach(function(b){
+      b.onclick=function(){
+        var uid=b.getAttribute('data-remove-member');
+        var u=users[uid]||{id:uid,name:'Bondhu'};
+        openSheet('<h3>🚫 Member remove?</h3><p><b style="color:#fff">'+esc(displayName(u))+'</b> ke "'+esc(g.name||'Group')+'" theke ber kore diba? Se ar group er message dekhte parbe na.</p>'
+          +'<button type="button" class="primary" id="removeYes" style="background:linear-gradient(135deg,#ff4d6d,#e01e4f)">Ha, remove koro</button>'
+          +'<button type="button" class="ghost" id="removeNo">Na, thak</button>');
+        $('removeNo').onclick=openGroupInfo;
+        $('removeYes').onclick=function(){
+          var btn=$('removeYes'); btn.disabled=true; btn.textContent='Remove hocche… ⏳';
+          sb.from('group_members').delete().eq('group_id',g.id).eq('user_id',uid).then(function(res){
+            if(res.error) throw res.error;
+            groupMembers[g.id]=(groupMembers[g.id]||[]).filter(function(id){ return id!==uid; });
+            renderList(); updatePartnerStatus();
+            toast('🚫 '+displayName(u)+' ke group theke remove kore diso.');
+            openGroupInfo();
+          }).catch(function(){
+            btn.disabled=false; btn.textContent='Ha, remove koro';
+            toast('Remove holo na broh 😢 Abar try koro.');
+          });
+        };
+      };
+    });
+    $('giLeave').onclick=function(){
+      openSheet('<h3>🚪 Group leave korba?</h3><p>"'+esc(g.name||'Group')+'" theke ber hoye jaba. Abar dhukte hole keu tomake add korte hobe.</p>'
+        +'<button type="button" class="primary" id="leaveYes" style="background:linear-gradient(135deg,#ff4d6d,#e01e4f)">Ha, leave koro</button>'
+        +'<button type="button" class="ghost" id="leaveNo">Na, thakbo</button>');
+      $('leaveNo').onclick=openGroupInfo;
+      $('leaveYes').onclick=function(){
+        var btn=$('leaveYes'); btn.disabled=true; btn.textContent='Leave hocche… ⏳';
+        sb.from('group_members').delete().eq('group_id',g.id).eq('user_id',me.id).then(function(res){
+          if(res.error) throw res.error;
+          groups=groups.filter(function(x){ return String(x.id)!==String(g.id); });
+          delete groupMembers[g.id]; delete groupLast[g.id]; delete groupUnread[g.id];
+          closeSheet();
+          closeGroupChat('🚪 "'+(g.name||'Group')+'" theke leave kore diso broh.');
+          loadGroups();
+        }).catch(function(){
+          btn.disabled=false; btn.textContent='Ha, leave koro';
+          toast('Leave holo na broh 😢 Abar try koro.');
+        });
+      };
+    };
+  }
+  function openAddMembers(g){
+    var current=groupMembers[g.id]||[];
+    var list=friendList().filter(function(u){ return current.indexOf(u.id)<0; });
+    var selected={};
+    openSheet('<h3>➕ Member add koro</h3><p>"'+esc(g.name||'Group')+'" e kon bondhuder add korba select koro.</p>'
+      +'<div id="pickList">'+pickRowsHTML(list,selected)+'</div>'
+      +'<button type="button" class="primary" id="addMembersBtn">➕ Add koro</button>'
+      +'<button type="button" class="ghost" id="addMembersCancel">Cancel</button>');
+    wirePickRows(selected,null);
+    $('addMembersCancel').onclick=openGroupInfo;
+    $('addMembersBtn').onclick=function(){
+      var ids=Object.keys(selected);
+      if(!ids.length){ toast('Age bondhu select koro broh 👥'); return; }
+      var btn=$('addMembersBtn'); btn.disabled=true; btn.textContent='Add hocche… ⏳';
+      var rows=ids.map(function(id){ return {group_id:g.id,user_id:id}; });
+      sb.from('group_members').insert(rows).then(function(res){
+        if(res.error) throw res.error;
+        var list2=groupMembers[g.id]=groupMembers[g.id]||[];
+        ids.forEach(function(id){ if(list2.indexOf(id)<0) list2.push(id); });
+        renderList(); updatePartnerStatus();
+        toast('🎉 '+ids.length+' jon member add hoye gese!');
+        pop(920);
+        openGroupInfo();
+      }).catch(function(){
+        btn.disabled=false; btn.textContent='➕ Add koro';
+        toast('Add holo na broh 😢 Abar try koro.');
+      });
+    };
+  }
+  $('groupPhotoFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0]; this.value='';
+    if(!f||!me||!sb||!activeGroup) return;
+    if(!/^image\//.test(f.type)){ toast('Photo select koro broh 🖼️'); return; }
+    if(f.size>15*1024*1024){ toast('Photo ta boro broh 😢 Max 15MB.'); return; }
+    var g=activeGroup;
+    toast('📷 Group photo upload hocche…');
+    var ext=(f.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+    var path=me.id+'/group-'+String(g.id).replace(/[^\w\-]+/g,'_')+'-'+Date.now()+'.'+ext;
+    sb.storage.from('chat-files').upload(path,f,{contentType:f.type,upsert:true}).then(function(res){
+      if(res.error) throw res.error;
+      var pub=sb.storage.from('chat-files').getPublicUrl(path);
+      var url=pub&&pub.data?pub.data.publicUrl:'';
+      if(!url) throw new Error('no url');
+      return sb.from('groups').update({photo_url:url}).eq('id',g.id).then(function(r){
+        if(r.error) throw r.error;
+        g.photo_url=url;
+        setGroupAvatarEl(partnerAvatar,g);
+        renderList(); closeSheet();
+        toast('📷 Group photo change hoye gese! 🎉');
+      });
+    }).catch(function(){ toast('Group photo upload holo na broh 😢 Abar try koro.'); });
+  });
+
 
   /* ================= stories (24h, friends) ================= */
   var storyChannel=null;
@@ -4179,7 +5483,7 @@
      Server tables (parent banabe): profiles.cover_url/bio/about,
      posts, post_likes, post_comments. Table/column ekhono na thakle
      sob kichu ei phone-ei save thake (local fallback) — page bhangbe na. */
-  var view='chats';               /* chats | home | profile */
+  var view='chats';               /* chats | home | profile | admin */
   var profileUid=null, socialStack=[];
   var posts=[], postLikes={}, postComments={};
   var postsOk=null, likesOk=null, commentsOk=null, profileColsOk=false;
@@ -4224,18 +5528,21 @@
   function updateNavBadge(){
     var badge=$('chatNavBadge'); if(!badge) return;
     var total=0; Object.keys(unread||{}).forEach(function(k){ total+=unread[k]||0; });
+    Object.keys(groupUnread||{}).forEach(function(k){ total+=groupUnread[k]||0; });
     badge.hidden=!total; badge.textContent=total>9?'9+':total;
   }
   function setView(next){
     view=next;
     document.body.classList.toggle('view-home',view==='home');
     document.body.classList.toggle('view-profile',view==='profile');
+    document.body.classList.toggle('view-admin',view==='admin');
     document.body.classList.toggle('view-chats',view==='chats');
     [].slice.call(document.querySelectorAll('.nav-btn')).forEach(function(b){
       var nav=b.getAttribute('data-nav');
       b.classList.toggle('active',nav===view||(view==='profile'&&nav==='profile'&&profileUid===(me&&me.id)));
     });
     if(view==='home'||view==='profile') renderSocial();
+    if(view==='admin'){ if(isAdmin()){ renderAdmin(); loadAdminData(); } else setView('chats'); }
     updateNavBadge();
   }
   function openProfilePage(uid){
@@ -4259,6 +5566,7 @@
   }
   socialBackBtn.addEventListener('click',socialBack);
   $('socialRefreshBtn').addEventListener('click',function(){
+    if(view==='admin'){ loadAdminData(true); toast('🔄 Admin data refresh hocche…'); return; }
     loadPosts(true); refreshSocial();
     if(view==='profile'&&profileUid) loadProfileFriends(profileUid,true);
     toast('🔄 Refresh hocche…');
@@ -4271,13 +5579,16 @@
         socialStack=[]; document.body.classList.remove('chat-open'); setView('chats'); renderList();
       }else if(nav==='home'){
         socialStack=[]; setView('home'); socialScroll.scrollTop=0; loadPosts();
+      }else if(nav==='admin'){
+        if(!isAdmin()) return;
+        socialStack=[]; setView('admin'); socialScroll.scrollTop=0;
       }else if(nav==='profile'){
         socialStack=[]; profileUid=me.id; setView('profile'); socialScroll.scrollTop=0;
         loadPosts(); loadProfileFriends(me.id);
       }
     });
   });
-  partnerAvatar.addEventListener('click',function(){ if(partner) openProfilePage(partner.id); });
+  partnerAvatar.addEventListener('click',function(){ if(activeGroup) openGroupInfo(); else if(partner) openProfilePage(partner.id); });
 
   /* ---- local fallback store (server table na thakle) ---- */
   function localSocial(){
@@ -4401,7 +5712,7 @@
 
   /* ---- rendering (scroll + lekha preserve kore) ---- */
   function renderSocial(){
-    if(!me||(view!=='home'&&view!=='profile')) return;
+    if(!me||(view!=='home'&&view!=='profile')) return; /* admin view: renderAdmin alada */
     var scroll=socialScroll.scrollTop;
     var drafts={};
     [].slice.call(socialContent.querySelectorAll('.post-text,.comment-input')).forEach(function(el){
@@ -4844,6 +6155,348 @@
   });
 
 
+  /* ================= ADMIN PANEL (sudhu owner Gmail) =================
+     Stats, members (search/edit/ban/delete), posts, stories,
+     groups, reports. Sob delete/ban er age confirm sheet ashe.
+     Server RLS admin policy parent bosabe; na thakle error toast. */
+  var adminTab='overview';   /* overview|members|posts|stories|groups|reports */
+  var adminData={stats:null,members:null,posts:null,stories:null,groups:null};
+  var adminLoading=false, adminLoadedAt=0, adminSearch='';
+  var ADMIN_TABS=[['overview','📊 Overview'],['members','👥 Members'],['posts','📝 Posts'],
+                  ['stories','⭕ Stories'],['groups','👨‍👩‍👧 Groups'],['reports','🚩 Reports']];
+
+  function adminErr(what,res){
+    var msg=(res&&res.error&&res.error.message)||'';
+    toast('❌ '+what+' holo na broh'+(msg?': '+msg.slice(0,90):' — server permission check koro.'));
+  }
+  function adminCount(table){
+    return sb.from(table).select('id',{count:'exact',head:true}).then(function(res){
+      return res.error?null:(res.count==null?0:res.count);
+    },function(){ return null; });
+  }
+  function adminList(query){
+    return query.then(function(res){ return res.error?null:(res.data||[]); },function(){ return null; });
+  }
+  function loadAdminData(force){
+    if(!sb||!me||!isAdmin()||adminLoading) return;
+    if(!force&&adminLoadedAt&&Date.now()-adminLoadedAt<15000) return;
+    adminLoading=true;
+    if(view==='admin') renderAdmin();
+    var membersQ=function(cols){ return sb.from('profiles').select(cols).order('name',{ascending:true}).limit(1000); };
+    Promise.all([
+      adminCount('profiles'),adminCount('posts'),adminCount('stories'),
+      adminCount('groups'),adminCount('dm2'),adminCount('group_messages'),
+      adminList(membersQ('id,name,last_seen,avatar_url,bio,banned')).then(function(rows){
+        return rows!==null?rows:adminList(membersQ('id,name,last_seen,avatar_url,bio'));
+      }).then(function(rows){
+        return rows!==null?rows:adminList(membersQ('id,name,last_seen,avatar_url'));
+      }),
+      adminList(sb.from('posts').select('id,user_id,text,file_url,ts').order('ts',{ascending:false}).limit(100)),
+      adminList(sb.from('stories').select('id,user_id,kind,text,file_url,ts').order('ts',{ascending:false}).limit(100)),
+      adminList(sb.from('groups').select('id,name,photo_url,created_by,ts').order('ts',{ascending:false}).limit(200))
+    ]).then(function(r){
+      adminLoading=false; adminLoadedAt=Date.now();
+      if(!me||!isAdmin()) return;
+      adminData.stats={members:r[0],posts:r[1],stories:r[2],groups:r[3],
+        messages:(r[4]==null&&r[5]==null)?null:(r[4]||0)+(r[5]||0),
+        dm:r[4],groupMsgs:r[5]};
+      adminData.members=r[6]; adminData.posts=r[7];
+      adminData.stories=r[8]; adminData.groups=r[9];
+      if(view==='admin') renderAdmin();
+    }).catch(function(){
+      adminLoading=false;
+      if(view==='admin') renderAdmin();
+    });
+  }
+  function adminNameOf(uid){
+    if(me&&uid===me.id) return me.name+' (tumi)';
+    var u=users[uid]||(adminData.members||[]).filter(function(m){return m.id===uid;})[0];
+    return u?u.name:'Bondhu';
+  }
+  function adminStatHTML(ico,num,label){
+    return '<div class="admin-stat"><div class="as-ico">'+ico+'</div>'
+      +'<div class="as-num">'+(num==null?'—':Number(num).toLocaleString())+'</div>'
+      +'<div class="as-label">'+esc(label)+'</div></div>';
+  }
+  function adminTabsHTML(){
+    return '<div class="admin-tabs" role="tablist" aria-label="Admin sections">'
+      +ADMIN_TABS.map(function(t){
+        return '<button type="button" role="tab" data-admin-tab="'+t[0]+'" class="'+(adminTab===t[0]?'active':'')+'">'+t[1]+'</button>';
+      }).join('')+'</div>';
+  }
+  function adminLoadingHTML(){
+    return '<div class="social-card admin-empty"><span class="spinner"></span>Admin data load hocche broh…</div>';
+  }
+  function adminFailHTML(what){
+    return '<div class="social-card admin-empty"><span class="big">😢</span><b>'+esc(what)+' load hoy ni</b><br>'
+      +'Server permission (RLS admin policy) ready na thakle emon hobe. 🔄 Refresh diye abar try koro.</div>';
+  }
+  function renderAdmin(){
+    if(!me||view!=='admin') return;
+    if(!isAdmin()){ setView('chats'); return; }
+    socialTitle.textContent='🛡️ Admin Panel';
+    socialBackBtn.hidden=true;
+    var html=adminTabsHTML();
+    if(adminLoading&&!adminData.stats){ socialContent.innerHTML=html+adminLoadingHTML(); return; }
+    if(adminTab==='overview'){
+      var st=adminData.stats||{};
+      var bannedCount=(adminData.members||[]).filter(function(m){return m.banned;}).length;
+      var onlineCount=Object.keys(onlineIds||{}).length;
+      html+='<div class="admin-stats">'
+        +adminStatHTML('👥',st.members,'Members')
+        +adminStatHTML('📝',st.posts,'Posts')
+        +adminStatHTML('⭕',st.stories,'Stories')
+        +adminStatHTML('👨‍👩‍👧',st.groups,'Groups')
+        +adminStatHTML('💬',st.messages,'Messages')
+        +adminStatHTML('🟢',onlineCount,'Online ekhon')
+        +'</div>'
+        +'<div class="social-card"><h4>🛡️ Owner control</h4>'
+        +'<p class="social-note" style="margin:0">Login: <b>'+esc(me.email||'')+'</b><br>'
+        +'DM message: <b>'+(st.dm==null?'—':Number(st.dm).toLocaleString())+'</b> • Group message: <b>'
+        +(st.groupMsgs==null?'—':Number(st.groupMsgs).toLocaleString())+'</b><br>'
+        +'🚫 Banned member: <b>'+bannedCount+'</b> jon</p>'
+        +'<div class="profile-actions" style="justify-content:flex-start">'
+        +'<button type="button" class="act-btn primary" data-admin-tab="members">👥 Members manage</button>'
+        +'<button type="button" class="act-btn" data-admin-refresh>🔄 Refresh</button>'
+        +'</div></div>';
+    }else if(adminTab==='members'){
+      html+='<input class="admin-search" id="adminMemberSearch" placeholder="🔍 Member khujo — naam / bio…" '
+        +'value="'+esc(adminSearch)+'" autocomplete="off" aria-label="Member search">';
+      if(adminData.members===null) html+=adminFailHTML('Members');
+      else{
+        var q=adminSearch.trim().toLowerCase();
+        var list=adminData.members.filter(function(m){
+          return !q||String(m.name||'').toLowerCase().indexOf(q)>-1
+            ||String(m.bio||'').toLowerCase().indexOf(q)>-1
+            ||String(m.id||'').toLowerCase().indexOf(q)>-1;
+        });
+        html+='<div class="social-card"><h4>👥 Members ('+list.length+(q?' / '+adminData.members.length:'')+')</h4>';
+        if(!list.length) html+='<div class="admin-empty"><span class="big">🔍</span>Ei naam e keu nai broh.</div>';
+        html+=list.map(function(m){
+          var isMe=m.id===me.id;
+          var sub=(m.banned?'🚫 Banned • ':'')+(onlineIds[m.id]?'🟢 Online':lastSeenLabel(users[m.id]||m));
+          if(m.bio) sub+=' • '+m.bio;
+          return '<div class="admin-row">'
+            +'<span class="avatar-wrap"><span class="avatar" style="background:'+(m.avatar_url?'transparent':gradFor(m.id))+'">'
+            +avatarInner({id:m.id,name:m.name,avatar_url:m.avatar_url})+'</span>'
+            +(onlineIds[m.id]?'<span class="online-dot"></span>':'')+'</span>'
+            +'<span class="row-main"><div class="ar-name">'+esc(m.name||'Bondhu')
+            +(isMe?' <span class="owner-tag">👑 Owner</span>':'')
+            +(m.banned?' <span class="ban-tag">🚫 Banned</span>':'')+'</div>'
+            +'<div class="ar-sub">'+esc(sub)+'</div></span>'
+            +'<span class="admin-actions">'
+            +'<button type="button" class="act-btn" data-admin-edit="'+esc(m.id)+'">✏️ Edit</button>'
+            +(isMe?'':'<button type="button" class="act-btn'+(m.banned?' primary':' danger')+'" data-admin-ban="'+esc(m.id)+'">'
+              +(m.banned?'✅ Unban':'🚫 Ban')+'</button>'
+              +'<button type="button" class="act-btn danger" data-admin-del-member="'+esc(m.id)+'">🗑️ Delete</button>')
+            +'</span></div>';
+        }).join('')+'</div>';
+      }
+    }else if(adminTab==='posts'){
+      if(adminData.posts===null) html+=adminFailHTML('Posts');
+      else{
+        html+='<div class="social-card"><h4>📝 Sob post ('+adminData.posts.length+')</h4>';
+        if(!adminData.posts.length) html+='<div class="admin-empty"><span class="big">📝</span>Ekhono kono post nai.</div>';
+        html+=adminData.posts.map(function(p){
+          var img=p.file_url?safeUrl(p.file_url):'';
+          return '<div class="admin-row">'
+            +(img?'<img class="admin-thumb" src="'+esc(img)+'" alt="Post photo" loading="lazy">':'<span class="avatar-wrap"><span class="avatar" style="background:'+gradFor(p.user_id)+'">'+esc(initialOf(adminNameOf(p.user_id)))+'</span></span>')
+            +'<span class="row-main"><div class="ar-name">'+esc(adminNameOf(p.user_id))+'</div>'
+            +'<div class="ar-sub">'+esc((p.text||(img?'📷 Photo post':'Post')))+' • '+esc(relTime(p.ts))+'</div></span>'
+            +'<span class="admin-actions"><button type="button" class="act-btn danger" data-admin-del-post="'+esc(p.id)+'">🗑️ Delete</button></span></div>';
+        }).join('')+'</div>';
+      }
+    }else if(adminTab==='stories'){
+      if(adminData.stories===null) html+=adminFailHTML('Stories');
+      else{
+        html+='<div class="social-card"><h4>⭕ Sob story ('+adminData.stories.length+')</h4>';
+        if(!adminData.stories.length) html+='<div class="admin-empty"><span class="big">⭕</span>Ekhono kono story nai.</div>';
+        html+=adminData.stories.map(function(st2){
+          var img=(st2.file_url&&st2.kind!=='video')?safeUrl(st2.file_url):'';
+          return '<div class="admin-row">'
+            +(img?'<img class="admin-thumb" src="'+esc(img)+'" alt="Story photo" loading="lazy">':'<span class="avatar-wrap"><span class="avatar" style="background:'+gradFor(st2.user_id)+'">'+esc(initialOf(adminNameOf(st2.user_id)))+'</span></span>')
+            +'<span class="row-main"><div class="ar-name">'+esc(adminNameOf(st2.user_id))+'</div>'
+            +'<div class="ar-sub">'+esc(st2.text||(st2.kind==='video'?'🎬 Video story':'📷 Photo story'))+' • '+esc(relTime(st2.ts))+'</div></span>'
+            +'<span class="admin-actions"><button type="button" class="act-btn danger" data-admin-del-story="'+esc(st2.id)+'">🗑️ Delete</button></span></div>';
+        }).join('')+'</div>';
+      }
+    }else if(adminTab==='groups'){
+      if(adminData.groups===null) html+=adminFailHTML('Groups');
+      else{
+        html+='<div class="social-card"><h4>👨‍👩‍👧 Sob group ('+adminData.groups.length+')</h4>';
+        if(!adminData.groups.length) html+='<div class="admin-empty"><span class="big">👨‍👩‍👧</span>Ekhono kono group nai.</div>';
+        html+=adminData.groups.map(function(g){
+          var img=g.photo_url?safeUrl(g.photo_url):'';
+          return '<div class="admin-row">'
+            +(img?'<img class="admin-thumb" src="'+esc(img)+'" alt="Group photo" loading="lazy">':'<span class="avatar-wrap"><span class="avatar" style="background:'+gradFor(g.id)+'">'+esc(initialOf(g.name))+'</span></span>')
+            +'<span class="row-main"><div class="ar-name">'+esc(g.name||'Group')+'</div>'
+            +'<div class="ar-sub">Baniyeche: '+esc(adminNameOf(g.created_by))+' • '+esc(relTime(g.ts))+'</div></span>'
+            +'<span class="admin-actions"><button type="button" class="act-btn danger" data-admin-del-group="'+esc(g.id)+'">🗑️ Delete</button></span></div>';
+        }).join('')+'</div>';
+      }
+    }else if(adminTab==='reports'){
+      html+='<div class="social-card admin-empty"><span class="big">🚩</span><b>Reports ekhono nai broh</b><br>'
+        +'Member ra report korar system ashle sob report ekhane dekhabe, ar ekhan thekei action nite parba.</div>';
+    }
+    socialContent.innerHTML=html;
+    var searchEl=$('adminMemberSearch');
+    if(searchEl){
+      searchEl.addEventListener('input',function(){
+        adminSearch=searchEl.value;
+        var pos=searchEl.selectionStart;
+        renderAdmin();
+        var again=$('adminMemberSearch');
+        if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
+      });
+    }
+  }
+  function adminConfirm(title,body,btnLabel,onYes){
+    openSheet('<h3>'+esc(title)+'</h3><p>'+esc(body)+'</p>'
+      +'<button type="button" class="danger-solid" id="adminConfirmYes">'+esc(btnLabel)+'</button>'
+      +'<button type="button" class="ghost" id="adminConfirmNo">Na broh, thak</button>');
+    $('adminConfirmNo').onclick=closeSheet;
+    $('adminConfirmYes').onclick=function(){
+      var b=$('adminConfirmYes'); b.disabled=true; b.textContent='Wait koro… ⏳';
+      onYes();
+    };
+  }
+  function adminAfter(what){
+    closeSheet();
+    toast(what);
+    adminLoadedAt=0;
+    loadAdminData(true);
+    loadProfiles().then(function(){ renderList(); }).catch(function(){});
+  }
+  function adminMemberById(id){
+    return (adminData.members||[]).filter(function(m){ return String(m.id)===String(id); })[0]||null;
+  }
+  function openAdminEditMember(id){
+    var m=adminMemberById(id); if(!m) return;
+    openSheet('<h3>✏️ Member edit</h3><p>'+esc(m.name||'Bondhu')+' er naam ar bio change koro. Save dile sobai notun tai dekhbe.</p>'
+      +'<label class="sheet-label" for="adminEditName">Naam</label>'
+      +'<input type="text" id="adminEditName" maxlength="30" value="'+esc(m.name||'')+'">'
+      +'<label class="sheet-label" for="adminEditBio">Bio</label>'
+      +'<textarea id="adminEditBio" rows="3" maxlength="160" placeholder="Bio lekho…">'+esc(m.bio||'')+'</textarea>'
+      +'<button type="button" class="primary" id="adminEditSave">💾 Save koro</button>'
+      +'<button type="button" class="ghost" id="adminEditCancel">Cancel</button>');
+    $('adminEditCancel').onclick=closeSheet;
+    $('adminEditSave').onclick=function(){
+      var name=$('adminEditName').value.trim().replace(/\s+/g,' ');
+      var bio=$('adminEditBio').value.trim();
+      if(name.length<2){ toast('Naam ta ektu boro dao broh (kompokkhe 2 letter).'); return; }
+      var btn=$('adminEditSave'); btn.disabled=true; btn.textContent='Save hocche… ⏳';
+      sb.from('profiles').update({name:name,bio:bio}).eq('id',m.id).then(function(res){
+        if(res.error){
+          /* bio column na thakle sudhu naam try */
+          if(/bio|column/i.test(res.error.message||'')){
+            return sb.from('profiles').update({name:name}).eq('id',m.id).then(function(r2){
+              if(r2.error) adminErr('Edit',r2); else adminAfter('✏️ '+name+' er naam update hoye gese!');
+            });
+          }
+          adminErr('Edit',res); btn.disabled=false; btn.textContent='💾 Save koro'; return;
+        }
+        if(users[m.id]){ users[m.id].name=name; users[m.id].bio=bio; }
+        if(m.id===me.id){ me.name=name; myNameLabel.textContent=name; }
+        adminAfter('✏️ '+name+' er profile update hoye gese!');
+      },function(e){ adminErr('Edit',{error:e}); btn.disabled=false; });
+    };
+  }
+  socialContent.addEventListener('click',function(e){
+    if(view!=='admin'||!isAdmin()) return;
+    var el=e.target.closest('[data-admin-tab]');
+    if(el){ adminTab=el.getAttribute('data-admin-tab'); pop(620); renderAdmin(); socialScroll.scrollTop=0; return; }
+    el=e.target.closest('[data-admin-refresh]');
+    if(el){ loadAdminData(true); toast('🔄 Refresh hocche…'); return; }
+    el=e.target.closest('[data-admin-edit]');
+    if(el){ openAdminEditMember(el.getAttribute('data-admin-edit')); return; }
+    el=e.target.closest('[data-admin-ban]');
+    if(el){
+      var m=adminMemberById(el.getAttribute('data-admin-ban')); if(!m||m.id===me.id) return;
+      var ban=!m.banned;
+      adminConfirm(ban?'🚫 Ban korba?':'✅ Unban korba?',
+        ban?('"'+(m.name||'Bondhu')+'" ar Sohol Chat e dhukte parbe na, jotokkhon na tumi unban koro.')
+           :('"'+(m.name||'Bondhu')+'" abar Sohol Chat use korte parbe.'),
+        ban?'Ha broh, ban koro 🚫':'Ha broh, unban koro ✅',
+        function(){
+          sb.from('profiles').update({banned:ban}).eq('id',m.id).then(function(res){
+            if(res.error){ adminErr(ban?'Ban':'Unban',res); closeSheet(); return; }
+            m.banned=ban; if(users[m.id]) users[m.id].banned=ban;
+            adminAfter(ban?('🚫 '+(m.name||'Bondhu')+' ban hoye gese.'):('✅ '+(m.name||'Bondhu')+' unban hoye gese!'));
+          },function(err){ adminErr(ban?'Ban':'Unban',{error:err}); closeSheet(); });
+        });
+      return;
+    }
+    el=e.target.closest('[data-admin-del-member]');
+    if(el){
+      var dm=adminMemberById(el.getAttribute('data-admin-del-member')); if(!dm||dm.id===me.id) return;
+      adminConfirm('🗑️ Member delete korba?',
+        '"'+(dm.name||'Bondhu')+'" er profile delete hoye jabe. Ei kaj ar ferano jabe na broh!',
+        'Ha broh, delete koro 🗑️',
+        function(){
+          sb.from('profiles').delete().eq('id',dm.id).then(function(res){
+            if(res.error){ adminErr('Member delete',res); closeSheet(); return; }
+            delete users[dm.id];
+            adminAfter('🗑️ '+(dm.name||'Bondhu')+' er profile delete hoye gese.');
+          },function(err){ adminErr('Member delete',{error:err}); closeSheet(); });
+        });
+      return;
+    }
+    el=e.target.closest('[data-admin-del-post]');
+    if(el){
+      var pid=el.getAttribute('data-admin-del-post');
+      adminConfirm('🗑️ Post delete korba?','Ei post ta sobar feed theke chole jabe. Ar ferano jabe na broh!',
+        'Ha broh, delete koro 🗑️',function(){
+          Promise.all([
+            sb.from('post_likes').delete().eq('post_id',pid).then(function(r){return r;},function(){return {}; }),
+            sb.from('post_comments').delete().eq('post_id',pid).then(function(r){return r;},function(){return {}; })
+          ]).then(function(){
+            return sb.from('posts').delete().eq('id',pid);
+          }).then(function(res){
+            if(res.error){ adminErr('Post delete',res); closeSheet(); return; }
+            posts=posts.filter(function(x){ return String(x.id)!==String(pid); });
+            adminAfter('🗑️ Post delete hoye gese.');
+          },function(err){ adminErr('Post delete',{error:err}); closeSheet(); });
+        });
+      return;
+    }
+    el=e.target.closest('[data-admin-del-story]');
+    if(el){
+      var sid=el.getAttribute('data-admin-del-story');
+      adminConfirm('🗑️ Story delete korba?','Ei story ta chole jabe. Ar ferano jabe na broh!',
+        'Ha broh, delete koro 🗑️',function(){
+          sb.from('stories').delete().eq('id',sid).then(function(res){
+            if(res.error){ adminErr('Story delete',res); closeSheet(); return; }
+            stories=stories.filter(function(x){ return String(x.id)!==String(sid); });
+            renderStories();
+            adminAfter('🗑️ Story delete hoye gese.');
+          },function(err){ adminErr('Story delete',{error:err}); closeSheet(); });
+        });
+      return;
+    }
+    el=e.target.closest('[data-admin-del-group]');
+    if(el){
+      var gid=el.getAttribute('data-admin-del-group');
+      var g=(adminData.groups||[]).filter(function(x){ return String(x.id)===String(gid); })[0];
+      adminConfirm('🗑️ Group delete korba?',
+        '"'+((g&&g.name)||'Group')+'" group, tar member ar sob group message delete hoye jabe. Ar ferano jabe na broh!',
+        'Ha broh, delete koro 🗑️',function(){
+          Promise.all([
+            sb.from('group_messages').delete().eq('group_id',gid).then(function(r){return r;},function(){return {}; }),
+            sb.from('group_members').delete().eq('group_id',gid).then(function(r){return r;},function(){return {}; })
+          ]).then(function(){
+            return sb.from('groups').delete().eq('id',gid);
+          }).then(function(res){
+            if(res.error){ adminErr('Group delete',res); closeSheet(); return; }
+            groups=groups.filter(function(x){ return String(x.id)!==String(gid); });
+            renderList();
+            adminAfter('🗑️ Group delete hoye gese.');
+          },function(err){ adminErr('Group delete',{error:err}); closeSheet(); });
+        });
+      return;
+    }
+  });
+
+
   /* ================= boot ================= */
   try{ localStorage.removeItem('sohol-chat-session'); }catch(e){}
 
@@ -4883,7 +6536,7 @@
         nameInput.focus();
         return;
       }
-      me={id:result.profile.id,name:result.profile.name,avatar_url:(user.user_metadata&&(user.user_metadata.avatar_url||user.user_metadata.picture))||''};
+      me={id:result.profile.id,name:result.profile.name,email:user.email||'',avatar_url:(user.user_metadata&&(user.user_metadata.avatar_url||user.user_metadata.picture))||''};
       entering=false;
       enterApp();
       if(google){
