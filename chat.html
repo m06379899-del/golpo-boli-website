@@ -597,6 +597,10 @@
   .key-status.ok{color:#2ee59d}.key-status.bad{color:#ff9db1}
   .sender-name .prov-model{color:var(--faint);font-weight:600}
   .bubble.ai-note-bubble{opacity:.92;font-size:13.5px}
+  .ai-limit-tag{float:right;font-size:11px;font-weight:800;letter-spacing:0;text-transform:none;color:#7fe7c4;
+    background:rgba(46,229,157,.12);border:1px solid rgba(46,229,157,.35);border-radius:999px;padding:3px 10px;margin-top:-3px}
+  .ai-limit-tag.out{color:#ff9db1;background:rgba(255,77,109,.13);border-color:rgba(255,77,109,.42)}
+  .ai-limit-tag.admin{color:#ffd97a;background:rgba(247,185,40,.13);border-color:rgba(247,185,40,.42)}
   .chat-row.allinone-row{border-color:rgba(139,61,255,.38);background:linear-gradient(120deg,rgba(0,194,255,.14),rgba(139,61,255,.15),rgba(255,77,141,.13))}
 
   /* ===== Facebook-style profile + home feed + bottom nav ===== */
@@ -1048,7 +1052,7 @@
     crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(me.email).trim().toLowerCase()))
       .then(function(buf){
         var hex=[].slice.call(new Uint8Array(buf)).map(function(x){ return ('0'+x.toString(16)).slice(-2); }).join('');
-        if(me===who){ me.isAdmin=ADMIN_HASHES.indexOf(hex)>-1; updateAdminVisibility(); }
+        if(me===who){ me.isAdmin=ADMIN_HASHES.indexOf(hex)>-1; updateAdminVisibility(); try{ renderList(); updatePartnerStatus(); }catch(e){} }
       }).catch(function(){});
   }
   var users = {}, lastMsg = {}, unread = {}, readTs = {}, onlineIds = {};
@@ -3130,6 +3134,65 @@
     return !!(k.gemini||k.groq||k.openrouter);
   }
 
+  /* ---- daily AI limit: ekjon dine sob AI mile mot 10 ta message ----
+     All-in-One-e ek message-e 3 AI reply dileo count hobe 1 tai.
+     Count ei phone-e localStorage-e, prottek user-er alada; Dhaka time
+     raat 12 ta bajlei notun din, count auto 0. Admin/owner unlimited. */
+  var AI_DAILY_LIMIT=10;
+  function dhakaDayKey(){
+    try{
+      var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      var m={}; parts.forEach(function(x){ m[x.type]=x.value; });
+      if(m.year&&m.month&&m.day) return m.year+'-'+m.month+'-'+m.day;
+    }catch(e){}
+    return new Date(Date.now()+6*60*60*1000).toISOString().slice(0,10); /* Dhaka = UTC+6 */
+  }
+  function aiDailyUsed(){
+    if(!me) return 0;
+    try{
+      var raw=JSON.parse(localStorage.getItem('sohol-chat-ai-daily-'+me.id)||'null');
+      if(raw&&raw.day===dhakaDayKey()) return Math.max(0,Number(raw.count)||0);
+    }catch(e){}
+    return 0;
+  }
+  function aiDailyRemaining(){
+    if(isAdmin()) return Infinity;
+    return Math.max(0,AI_DAILY_LIMIT-aiDailyUsed());
+  }
+  function aiLimitShort(){
+    if(isAdmin()) return '👑 Unlimited';
+    var r=aiDailyRemaining();
+    return r>0?('⏳ Ajke baki '+r+'/'+AI_DAILY_LIMIT):'🚫 Ajker limit sesh';
+  }
+  /* message pathano gele count 1 baray; limit sesh hole false. Admin unlimited. */
+  function aiDailyConsume(){
+    if(isAdmin()) return true;
+    if(!me) return false;
+    var used=aiDailyUsed();
+    if(used>=AI_DAILY_LIMIT) return false;
+    try{ localStorage.setItem('sohol-chat-ai-daily-'+me.id,JSON.stringify({day:dhakaDayKey(),count:used+1})); }catch(e){}
+    return true;
+  }
+  function showAILimitBlocked(ai,typedText){
+    var hist=aiHist[ai.id]||(aiHist[ai.id]=[]);
+    var last=hist[hist.length-1];
+    /* ek dine ekbar-i note bubble; bar bar try korle spam hobe na */
+    if(!(last&&last._aiNote&&last._aiLimitDay===dhakaDayKey())){
+      var note={sender:ai.id,ts:Date.now(),_aiNote:true,_aiLimitDay:dhakaDayKey(),
+        text:'🚫 Broh, ajker AI message limit sesh! Ekjon dine sob AI mile mot '+AI_DAILY_LIMIT+' ta message dite pare — tumi ajke '+AI_DAILY_LIMIT+' tai diye felso. '
+          +'Kalke (Dhaka time raat 12 tar por) abar notun '+AI_DAILY_LIMIT+' ta paba 🌙 Totokkhon bondhuder sathe chat koro 💬'};
+      hist.push(note);
+      saveAIHistory(ai);
+      if(activeAI&&activeAI.id===ai.id) renderMessage(note,false,false);
+    }
+    /* lekha message ta hariye jabe na — box-e firiye dao */
+    if(typedText&&typedText.trim().length>2&&!textInput.value){ textInput.value=typedText; autoGrow(); }
+    toast('🚫 Ajker AI limit sesh broh — kalke abar '+AI_DAILY_LIMIT+' ta paba 🌙');
+    updatePartnerStatus();
+    renderList();
+    pop(300);
+  }
+
   /* ---- history: local-e, prottek AI er alada ---- */
   function loadAIHistories(){
     if(!me||aiHistFor===me.id) return;
@@ -3148,7 +3211,7 @@
     var arr=(aiHist[ai.id]||[]).filter(function(m){ return !m._aiFailed; }).slice(-200);
     aiHist[ai.id]=arr;
     try{ localStorage.setItem('sohol-chat-ai-hist-'+me.id+'-'+ai.id,JSON.stringify(arr.map(function(m){
-      return {sender:m.sender,text:m.text,ts:m.ts,_deleted:!!m._deleted,_edited:!!m._edited,_provider:m._provider||'',_model:m._model||'',_aiNote:!!m._aiNote};
+      return {sender:m.sender,text:m.text,ts:m.ts,_deleted:!!m._deleted,_edited:!!m._edited,_provider:m._provider||'',_model:m._model||'',_aiNote:!!m._aiNote,_aiLimitDay:m._aiLimitDay||''};
     }))); }catch(e){}
     var last=arr[arr.length-1];
     if(last) lastMsg[ai.id]={text:aiPreviewText(last),ts:Number(last.ts)||0,sender:last.sender};
@@ -3404,7 +3467,7 @@
     var keys=loadAIKeys();
     var html='<h3>🔑 AI API Key Settings</h3>'
       +'<p>AI Bondhuder sathe chat korte nijer <b>free</b> API key lagbe. Ekta provider er key dilei sob AI cholbe, '
-      +'tobe 3 tai dile prottek AI tar nijer best model pabe, ar <b>All-in-One AI</b>-te ek message-e 3 tai reply dibe 🔥 Key sudhu <b>ei phone-e</b> thakbe — server-e kokhono jabe na 🔒</p>';
+      +'tobe 3 tai dile prottek AI tar nijer best model pabe, ar <b>All-in-One AI</b>-te ek message-e 3 tai reply dibe 🔥 Key sudhu <b>ei phone-e</b> thakbe — server-e kokhono jabe na 🔒<br>⏳ Ekjon dine sob AI mile mot <b>'+AI_DAILY_LIMIT+' ta</b> message dite parbe (All-in-One-o 1 tai count) — admin unlimited 👑</p>';
     ['gemini','groq','openrouter'].forEach(function(p){
       var info=AI_PROVIDERS[p];
       html+='<div class="key-card"><h4>'+esc(info.label)+'</h4>'
@@ -3465,7 +3528,12 @@
         ||ai.tagline.toLowerCase().indexOf(q)>-1;
     });
     if(!list.length) return '';
-    return '<div class="section-title">🤖 AI Bondhura — sobsomoy online</div>'+list.map(function(ai){
+    var limitTag=isAdmin()
+      ? '<span class="ai-limit-tag admin">👑 Unlimited</span>'
+      : (aiDailyRemaining()>0
+        ? '<span class="ai-limit-tag">⏳ Ajke baki '+aiDailyRemaining()+'/'+AI_DAILY_LIMIT+'</span>'
+        : '<span class="ai-limit-tag out">🚫 Ajker limit sesh</span>');
+    return '<div class="section-title">🤖 AI Bondhura — sobsomoy online'+limitTag+'</div>'+list.map(function(ai){
       var lm=lastMsg[ai.id], count=unread[ai.id]||0;
       var preview,cls='row-preview';
       if(aiPending[ai.id]){
@@ -3498,6 +3566,9 @@
     }else{
       keyLine=esc(ai.tagline)+'<br>'+esc(aiProviderLine(ai));
     }
+    keyLine+='<br>'+(isAdmin()
+      ? '👑 Tumi admin — AI message unlimited!'
+      : '⏳ Dine sob AI mile '+AI_DAILY_LIMIT+' ta message — ajke baki <b>'+aiDailyRemaining()+' ta</b>');
     return '<div class="chat-welcome">'
       +'<div class="avatar" style="background:'+ai.grad+';font-size:46px">'+esc(ai.emoji)+'</div>'
       +'<h4>'+esc(aiDisplayName(ai))+' <span class="ai-badge">'+(ai.isAllInOne?'ALL-IN-ONE':'AI')+'</span></h4>'
@@ -3550,6 +3621,9 @@
   function sendAIText(text){
     var ai=activeAI;
     if(!ai||!text.trim()) return;
+    /* daily limit: key na thakle reply-i asbe na, tai count hobe na;
+       key thakle prottek message-e 1 count (All-in-One holeo 1 tai) */
+    if(hasAnyAIKey()&&!aiDailyConsume()){ showAILimitBlocked(ai,text); return; }
     var finalText=text.trim();
     if(replyTo){ finalText='[[reply:'+String(replyTo).slice(0,140).replace(/\]\]/g,']')+']]\n'+finalText; replyTo=null; updateReplyBar(); }
     var msg={sender:me.id,text:finalText,ts:Date.now()};
@@ -3559,6 +3633,12 @@
     renderList();
     pop(660);
     requestAIReply(ai);
+    updatePartnerStatus();
+    if(hasAnyAIKey()&&!isAdmin()){
+      var leftAI=aiDailyRemaining();
+      if(leftAI===0) setTimeout(function(){ toast('⏳ Ajker sesh AI message ta pathaila broh — kalke abar '+AI_DAILY_LIMIT+' ta paba 🌙'); },450);
+      else if(leftAI<=3) setTimeout(function(){ toast('⏳ Ajke AI ke ar '+leftAI+' ta message dite parba'); },450);
+    }
   }
   /* ---- All-in-One: ek message, sob provider parallel reply ---- */
   function showAITypingBubbles(ai){
@@ -3992,6 +4072,10 @@
 
   /* ================= private chat ================= */
   function updatePartnerStatus(){
+    if(activeAI&&!isAdmin()){
+      var leftAI=aiDailyRemaining();
+      textInput.placeholder=leftAI>0?('Message likho… ajke baki '+leftAI+' ta ⏳'):'Ajker AI limit sesh — kalke abar 🌙';
+    }else textInput.placeholder='Aa';
     if(activeGroup){
       partnerDot.hidden=true;
       if(groupTyping&&String(groupTyping.groupId)===String(activeGroup.id)){
@@ -4016,7 +4100,7 @@
         partnerStatus.className='typing';
       }else{
         partnerStatus.textContent=hasAnyAIKey()
-          ? '🟢 Active now • '+(activeAI.isAllInOne
+          ? '🟢 Active now • '+aiLimitShort()+' • '+(activeAI.isAllInOne
               ? aiReadyProviders().length+'/3 AI ready — sobai reply dibe'
               : AI_PROVIDERS[activeAI.provider].label)
           : '🔑 API key add korlei chat hobe — tap koro ⋯';
@@ -4665,10 +4749,14 @@
   }
   function retryMessage(msg,bubble){
     if(msg._aiFailed&&activeAI){
+      if(!hasAnyAIKey()){ openAISettings(); return; }
+      /* retry-o notun AI request, tai daily limit theke 1 count hobe */
+      if(!aiDailyConsume()){ showAILimitBlocked(activeAI,''); return; }
       var idx=msgs.indexOf(msg);
       if(idx>-1) msgs.splice(idx,1);
       rebuildMessages();
-      if(!hasAnyAIKey()){ openAISettings(); return; }
+      updatePartnerStatus();
+      renderList();
       if(activeAI.isAllInOne&&msg._provider&&AI_PROVIDERS[msg._provider]) requestAllInOneReply(activeAI,[msg._provider]);
       else requestAIReply(activeAI);
       return;
