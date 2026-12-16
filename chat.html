@@ -100,9 +100,9 @@
   }
   .field input[type="text"]::placeholder{color:var(--faint);font-weight:500}
   .field input[type="text"]:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,123,255,.22)}
-  .pin-row{display:flex;gap:11px;justify-content:center}
+  .pin-row{display:flex;gap:8px;justify-content:center}
   .pin-box{
-    width:60px;height:66px;text-align:center;font-size:27px;font-weight:800;font-family:inherit;
+    width:49px;height:62px;text-align:center;font-size:24px;font-weight:800;font-family:inherit;
     border:1.5px solid var(--stroke);background:rgba(0,0,0,.28);color:var(--text);
     border-radius:18px;outline:none;transition:border-color .18s,box-shadow .18s,transform .18s;
   }
@@ -233,6 +233,40 @@
   .sk{background:linear-gradient(100deg,rgba(255,255,255,.06) 40%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.06) 60%);background-size:220% 100%;animation:shimmer 1.3s infinite}
   @keyframes shimmer{from{background-position:180% 0}to{background-position:-40% 0}}
 
+
+  /* ---- tabs: Chats / Requests / Discover ---- */
+  .tabs{display:flex;gap:6px;padding:14px 16px 2px;flex:none}
+  .tab-btn{
+    flex:1;border:1px solid var(--stroke-soft);background:rgba(0,0,0,.26);color:var(--muted);
+    border-radius:15px;padding:11px 4px;font-size:13.5px;font-weight:800;min-height:46px;position:relative;
+    transition:background .16s,color .16s,transform .13s;white-space:nowrap;
+  }
+  .tab-btn:active{transform:scale(.96)}
+  .tab-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 22px rgba(90,60,255,.45)}
+  .tab-badge{
+    position:absolute;top:-7px;right:-4px;background:var(--pink);color:#fff;font-size:11px;font-weight:800;
+    min-width:21px;height:21px;border-radius:999px;display:grid;place-items:center;padding:0 6px;
+    border:2px solid #0d0d26;box-shadow:0 4px 12px rgba(255,77,141,.55);
+  }
+  .section-title{font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--faint);margin:16px 12px 6px}
+  .person-row{
+    display:flex;align-items:center;gap:13px;padding:11px;border-radius:20px;border:1px solid transparent;
+  }
+  .person-row:hover{background:var(--panel)}
+  .person-row .avatar{width:56px;height:56px;font-size:22px}
+  .person-actions{display:flex;gap:7px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+  .act-btn{
+    border:1px solid var(--stroke-soft);background:var(--panel-2);color:var(--text);
+    border-radius:999px;padding:9px 15px;font-size:13px;font-weight:800;min-height:40px;
+    transition:transform .13s,opacity .13s;white-space:nowrap;
+  }
+  .act-btn:active{transform:scale(.94)}
+  .act-btn.primary{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(90,60,255,.45)}
+  .act-btn.danger{color:#ff9db1}
+  .act-btn:disabled{opacity:.5;cursor:default}
+  .pending-tag{font-size:12px;font-weight:800;color:#ffc95e;background:rgba(247,185,40,.14);border:1px solid rgba(247,185,40,.32);padding:6px 11px;border-radius:999px;white-space:nowrap}
+  @media (max-width:420px){.person-actions{flex-direction:column;align-items:stretch}.act-btn{padding:8px 12px}}
+
   /* ---- chat pane ---- */
   #chatEmpty{flex:1;display:grid;place-items:center;padding:28px;text-align:center;color:var(--muted)}
   #chatEmpty h3{color:var(--text);margin:6px 0 7px;font-size:23px;font-weight:800;letter-spacing:-.4px}
@@ -328,7 +362,7 @@
   #emojiPanel .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:560px;margin:0 auto}
   #emojiPanel button{border:0;background:transparent;font-size:26px;border-radius:12px;min-height:48px;padding:6px 0;line-height:1;transition:background .12s,transform .12s}
   #emojiPanel button:hover{background:var(--panel-2);transform:scale(1.15)}
-  @media (max-width:560px){#emojiPanel .grid{grid-template-columns:repeat(6,1fr)}.row{max-width:86%}.auth-card{padding:34px 24px 26px}.pin-box{width:56px}}
+  @media (max-width:560px){#emojiPanel .grid{grid-template-columns:repeat(6,1fr)}.row{max-width:86%}.auth-card{padding:34px 24px 26px}.pin-box{width:44px;height:56px}}
 
   .composer{padding:11px 13px;flex:none;border-top:1px solid var(--stroke-soft);background:rgba(10,10,28,.55);backdrop-filter:blur(20px)}
   .composer .inner{display:flex;gap:7px;align-items:flex-end;max-width:800px;margin:0 auto;width:100%}
@@ -369,9 +403,9 @@
       </div>
     </div>
     <h1>Sohol Chat</h1>
-    <p class="tagline">Bondhuder sathe private chat — sudhu tumi ar se,<br>ar keu tomader kotha dekhte parbe na. 🔒</p>
+    <p class="tagline">Friend request accept holei chat — sudhu tumi ar se,<br>server thekei lock kora, ar keu dekhte parbe na. 🔒</p>
     <div class="feature-chips" aria-hidden="true">
-      <span>🔒 Private 1-to-1</span><span>⚡ Live message</span><span>🟢 Online status</span><span>✓✓ Seen</span>
+      <span>🔒 Server-secure</span><span>👥 Friend request</span><span>⚡ Live message</span><span>✓✓ Seen</span>
     </div>
 
     <form id="authForm" novalidate>
@@ -380,12 +414,14 @@
         <input type="text" id="nameInput" placeholder="Jemon: Sohol" maxlength="30" autocomplete="username">
       </div>
       <div class="field">
-        <label id="pinLabel">4-digit PIN</label>
+        <label id="pinLabel">6-digit PIN (shokto password er moto)</label>
         <div class="pin-row" role="group" aria-labelledby="pinLabel">
           <input class="pin-box" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="PIN digit 1">
           <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 2">
           <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 3">
           <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 4">
+          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 5">
+          <input class="pin-box" type="password" inputmode="numeric" maxlength="1" aria-label="PIN digit 6">
         </div>
       </div>
       <div class="auth-error" id="authError" role="alert"></div>
@@ -401,7 +437,7 @@
     <aside id="listPane">
       <div class="list-head">
         <div class="list-head-row">
-          <h2>Chats</h2>
+          <h2 id="listTitle">Chats</h2>
           <button class="icon-btn" id="logoutBtn" type="button" aria-label="Logout" title="Logout">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           </button>
@@ -412,6 +448,12 @@
           <span id="connPill">Connecting…</span>
         </div>
       </div>
+
+      <nav class="tabs" aria-label="Chats, requests and people">
+        <button type="button" class="tab-btn active" data-tab="chats">💬 Chats</button>
+        <button type="button" class="tab-btn" data-tab="requests">📩 Requests<span class="tab-badge" id="reqBadge" hidden>0</span></button>
+        <button type="button" class="tab-btn" data-tab="discover">🔍 Discover</button>
+      </nav>
 
       <div class="search-wrap">
         <div class="search-box">
@@ -433,7 +475,7 @@
             </div>
           </div>
           <h3>Kar sathe chat korba?</h3>
-          <p>Left theke ekjon bondhu select koro. Prottek chat puropuri private — onno keu dekhte parbe na. 🔒</p>
+          <p>Discover theke friend request pathao, accept holei ekhane chat hobe. Prottek chat server thekei private 🔒</p>
         </div>
       </div>
 
@@ -500,10 +542,13 @@
   /* ================= state ================= */
   var me = null;
   var users = {}, lastMsg = {}, unread = {}, readTs = {}, onlineIds = {};
+  var tab = 'chats';                 /* chats | requests | discover */
+  var requests = [];                 /* friend_requests rows involving me */
+  var friends = {};                  /* id -> true (accepted) */
   var partner = null, room = null;
   var msgs = [];               /* current room messages, oldest -> newest */
   var seenIds = {};
-  var oldestId = null, hasMore = false, loadingOlder = false;
+  var oldestTs = null, hasMore = false, loadingOlder = false;
   var lastSender = null, lastDay = null, lastMsgTs = 0, lastRow = null, lastOwnTs = 0;
   var seenByPartnerTs = 0;
   var typingFrom = null, typingTimer = null, lastTypingSent = 0, typingRow = null;
@@ -604,30 +649,40 @@
     }catch(e){}
   }
 
-  /* ================= PIN hashing ================= */
-  function hashPin(pin){
-    var data=new TextEncoder().encode('sohol-chat-pin:'+pin);
-    if(window.crypto && crypto.subtle && crypto.subtle.digest){
-      return crypto.subtle.digest('SHA-256',data).then(function(buf){
-        return [].slice.call(new Uint8Array(buf)).map(function(b){
+  /* ================= account identity =================
+     Name + PIN -> Supabase Auth account (server-verified).
+     Email is derived from the name; the Auth password is derived
+     from the 6-digit PIN with PBKDF2 (310k iterations), so guessing
+     PINs against the server is expensive. The PIN itself is never
+     stored anywhere by this page. */
+  function emailFor(name){
+    var lower=name.trim().toLowerCase().replace(/\s+/g,'.');
+    if(/^[a-z0-9._-]+$/.test(lower)) return lower+'@sohol.chat';
+    /* Bangla / symbol names: stable hash so the email stays valid */
+    var h1=0xdeadbeef, h2=0x41c6ce57, str=name.trim().toLowerCase();
+    for(var i=0;i<str.length;i++){
+      var ch=str.charCodeAt(i);
+      h1=Math.imul(h1^ch,2654435761); h2=Math.imul(h2^ch,1597334677);
+    }
+    h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+    h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+    return 'u-'+(h2>>>0).toString(16)+(h1>>>0).toString(16)+'@sohol.chat';
+  }
+  function derivePassword(pin,email){
+    if(!(window.crypto&&crypto.subtle&&crypto.subtle.importKey)){
+      return Promise.resolve(pin+'-'+email+'-soholchat-secure');
+    }
+    var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits'])
+      .then(function(key){
+        return crypto.subtle.deriveBits(
+          {name:'PBKDF2',salt:enc.encode('sohol-chat:'+email),iterations:310000,hash:'SHA-256'},key,256);
+      })
+      .then(function(bits){
+        return [].slice.call(new Uint8Array(bits)).map(function(b){
           return ('0'+b.toString(16)).slice(-2);
         }).join('');
       });
-    }
-    /* very old browser fallback: still never store the raw PIN */
-    var h=5381,s='sohol-chat-pin:'+pin;
-    for(var i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))>>>0;
-    return Promise.resolve('fallback-'+h.toString(16)+'-'+s.length);
-  }
-
-  /* ================= session (this device only) ================= */
-  function saveSession(){ try{ localStorage.setItem('sohol-chat-session',JSON.stringify(me)); }catch(e){} }
-  function loadSession(){
-    try{
-      var s=JSON.parse(localStorage.getItem('sohol-chat-session')||'null');
-      if(s && s.id && s.name) return s;
-    }catch(e){}
-    return null;
   }
   function loadReadTs(){
     readTs={};
@@ -640,7 +695,7 @@
     box.addEventListener('input',function(){
       box.value=box.value.replace(/\D/g,'').slice(0,1);
       box.classList.toggle('filled',!!box.value);
-      if(box.value && i<3) pinBoxes[i+1].focus();
+      if(box.value && i<pinBoxes.length-1) pinBoxes[i+1].focus();
     });
     box.addEventListener('keydown',function(e){
       if(e.key==='Backspace' && !box.value && i>0){
@@ -649,11 +704,11 @@
     });
     box.addEventListener('paste',function(e){
       e.preventDefault();
-      var digits=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,4);
+      var digits=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,pinBoxes.length);
       digits.split('').forEach(function(d,j){
         if(pinBoxes[j]){ pinBoxes[j].value=d; pinBoxes[j].classList.add('filled'); }
       });
-      if(digits.length) pinBoxes[Math.min(digits.length,3)].focus();
+      if(digits.length) pinBoxes[Math.min(digits.length,pinBoxes.length-1)].focus();
     });
   });
   function pinValue(){ return pinBoxes.map(function(b){return b.value;}).join(''); }
@@ -664,54 +719,78 @@
     authCard.classList.remove('shake'); void authCard.offsetWidth; authCard.classList.add('shake');
   }
 
+  function ensureProfile(user,name){
+    return sb.from('profiles').select('id,name').eq('id',user.id).maybeSingle()
+      .then(function(res){
+        if(res.error) throw res.error;
+        if(res.data) return res.data;
+        return sb.from('profiles').insert({id:user.id,name:name}).select('id,name').single()
+          .then(function(r){
+            if(r.error) throw r.error;
+            return r.data;
+          });
+      });
+  }
+
   authForm.addEventListener('submit',function(e){
     e.preventDefault();
     var name=nameInput.value.trim().replace(/\s+/g,' ');
     var pin=pinValue();
     authError.classList.remove('show');
     if(name.length<2){ authFail('Naam ta ektu boro dao broh (kompokkhe 2 letter).'); nameInput.focus(); return; }
-    if(!/^\d{4}$/.test(pin)){ authFail('4-digit PIN dao broh — 4 ta number lagbe.'); pinBoxes[Math.min(pin.length,3)].focus(); return; }
+    if(!/^\d{6}$/.test(pin)){ authFail('6-digit PIN dao broh — 6 ta number lagbe, account safe thakbe.'); pinBoxes[Math.min(pin.length,pinBoxes.length-1)].focus(); return; }
     if(!sb){ authFail('Internet connection nai broh, check kore abar try koro.'); return; }
 
     authBtn.disabled=true; authBtn.textContent='Wait koro… ⏳';
-    var pattern=name.replace(/[%_\\]/g,'\\$&');
-    /* login lookup only: this one name, never the whole users table */
-    sb.from('users').select('id,name,pin').ilike('name',pattern).limit(5)
+    var email=emailFor(name), password=null, isNew=false;
+
+    derivePassword(pin,email)
+      .then(function(derived){
+        password=derived;
+        return sb.auth.signInWithPassword({email:email,password:password});
+      })
       .then(function(res){
-        if(res.error) throw res.error;
-        var existing=null;
-        (res.data||[]).forEach(function(u){
-          if(u.name.trim().toLowerCase()===name.toLowerCase()) existing=u;
-        });
-        return hashPin(pin).then(function(hashed){
-          if(existing){
-            var stored=String(existing.pin||'');
-            var legacy=stored.length<20; /* old plaintext PIN */
-            if(stored===hashed || (legacy && stored===pin)){
-              me={id:existing.id,name:existing.name};
-              if(legacy){
-                /* silently upgrade the stored PIN to a hash */
-                sb.from('users').update({pin:hashed}).eq('id',existing.id)
-                  .then(function(){},function(){});
-              }
-              finishLogin(false);
-            }else{
-              authFail('Ei naam e account ache, kintu PIN vul hoise broh. Sothik PIN dao, naile onno naam use koro.');
-              clearPin(); pinBoxes[0].focus();
+        if(res.data && res.data.user) return res.data.user;
+        var msg=(res.error&&res.error.message)||'';
+        if(!/invalid login credentials|invalid/i.test(msg)) throw res.error||new Error('login failed');
+        /* no account yet (or wrong PIN): try creating it */
+        return sb.auth.signUp({email:email,password:password}).then(function(up){
+          if(up.error){
+            if(/already registered|already exists/i.test(up.error.message||'')){
+              throw new Error('WRONG_PIN');
             }
-            return null;
+            throw up.error;
           }
-          var id='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-          return sb.from('users').insert({id:id,name:name,pin:hashed,created_at:Date.now()})
-            .then(function(r){
-              if(r.error) throw r.error;
-              me={id:id,name:name};
-              finishLogin(true);
-            });
+          if(up.data && up.data.user && up.data.user.identities && !up.data.user.identities.length){
+            throw new Error('WRONG_PIN');
+          }
+          isNew=true;
+          if(up.data && up.data.session && up.data.user) return up.data.user;
+          /* session not returned: sign in right away */
+          return sb.auth.signInWithPassword({email:email,password:password}).then(function(again){
+            if(again.data && again.data.user) return again.data.user;
+            throw new Error('NO_SESSION');
+          });
         });
       })
-      .catch(function(){
-        authFail('Kichu ekta problem hoise broh 😢 Internet check kore abar try koro.');
+      .then(function(user){ return ensureProfile(user,name); })
+      .then(function(profile){
+        me={id:profile.id,name:profile.name};
+        finishLogin(isNew);
+      })
+      .catch(function(err){
+        var msg=(err&&err.message)||'';
+        if(msg==='WRONG_PIN' || /invalid login credentials/i.test(msg)){
+          authFail('Ei naam e account ache, kintu PIN vul hoise broh. Sothik PIN dao, naile onno naam use koro.');
+          clearPin(); pinBoxes[0].focus();
+        }else if(err && (err.code==='23505' || /duplicate|unique/i.test(msg))){
+          authFail('Ei naam ta onno keu niye nise broh 😢 Onno ekta naam dao.');
+          if(sb) sb.auth.signOut();
+        }else if(msg==='NO_SESSION'){
+          authFail('Account banano hoise, kintu login hocche na broh. Abar try koro.');
+        }else{
+          authFail('Kichu ekta problem hoise broh 😢 Internet check kore abar try koro.');
+        }
       })
       .then(function(){
         authBtn.disabled=false; authBtn.textContent='Chat e dhuko ➤';
@@ -719,22 +798,24 @@
   });
 
   function finishLogin(isNew){
-    saveSession();
     enterApp();
     pop(880);
-    toast(isNew ? 'Welcome broh! 🎉 Account banano hoye gese.' : 'Welcome back, '+me.name+'! 👋');
+    toast(isNew ? 'Welcome broh! 🎉 Account banano hoye gese. Discover theke friend request pathao!' : 'Welcome back, '+me.name+'! 👋');
   }
 
   $('logoutBtn').addEventListener('click',function(){
-    try{ localStorage.removeItem('sohol-chat-session'); }catch(e){}
-    if(channel && sb){ try{ sb.removeChannel(channel); }catch(e){} }
-    channel=null; subscribed=false;
-    me=null; partner=null; room=null; users={}; lastMsg={}; unread={}; onlineIds={}; msgs=[];
-    document.body.classList.remove('chat-open');
-    appView.hidden=true; authView.hidden=false;
-    clearPin(); authError.classList.remove('show');
+    var done=function(){
+      if(channel && sb){ try{ sb.removeChannel(channel); }catch(e){} }
+      channel=null; subscribed=false;
+      me=null; partner=null; room=null; users={}; lastMsg={}; unread={}; onlineIds={}; msgs=[];
+      requests=[]; friends={}; tab='chats';
+      document.body.classList.remove('chat-open');
+      appView.hidden=true; authView.hidden=false;
+      clearPin(); authError.classList.remove('show');
+      nameInput.focus();
+    };
+    if(sb){ sb.auth.signOut().then(done,done); }else{ done(); }
     toast('Logout hoye gese. Abar esho broh 👋');
-    nameInput.focus();
   });
 
   /* ================= app entry ================= */
@@ -749,46 +830,97 @@
     myAvatar.textContent=initialOf(me.name);
     myAvatar.style.background=gradFor(me.id);
     loadReadTs();
+    requests=[]; friends={}; searchInput.value='';
+    setTab('chats');
     setConn('Connecting…','');
     chatList.innerHTML=skeletonHTML();
     loadData();
     subscribe();
   }
 
-  function loadData(){
-    if(!sb){ setConn('● Offline','error'); return; }
-    /* friend list: id + name only — PINs are never fetched here */
-    sb.from('users').select('id,name').limit(1000).then(function(res){
+  function rebuildFriends(){
+    friends={};
+    requests.forEach(function(r){
+      if(r.status!=='accepted') return;
+      friends[r.from_id===me.id ? r.to_id : r.from_id]=true;
+    });
+    var incoming=requests.filter(function(r){ return r.status==='pending' && r.to_id===me.id; }).length;
+    var badge=$('reqBadge');
+    if(badge){ badge.hidden=!incoming; badge.textContent=incoming>9?'9+':incoming; }
+  }
+  function requestWith(pid){
+    for(var i=0;i<requests.length;i++){
+      var r=requests[i];
+      if((r.from_id===me.id&&r.to_id===pid)||(r.from_id===pid&&r.to_id===me.id)) return r;
+    }
+    return null;
+  }
+  function loadRequests(){
+    if(!sb||!me) return Promise.resolve();
+    return sb.from('friend_requests').select('id,from_id,to_id,status,ts')
+      .or('from_id.eq.'+me.id+',to_id.eq.'+me.id)
+      .then(function(res){
+        if(res.error) throw res.error;
+        if(!me) return;
+        requests=res.data||[];
+        rebuildFriends();
+        renderList();
+      });
+  }
+  function loadProfiles(){
+    return sb.from('profiles').select('id,name').limit(1000).then(function(res){
       if(res.error) throw res.error;
-      if(!me) return null;
+      if(!me) return;
       users={};
       (res.data||[]).forEach(function(u){ users[u.id]={id:u.id,name:u.name}; });
-      if(me && !users[me.id]){
-        try{ localStorage.removeItem('sohol-chat-session'); }catch(e){}
-        toast('Account ta pawa jayni broh, abar login koro.');
-        $('logoutBtn').click();
-        return null;
-      }
-      /* only messages where I am sender or receiver */
-      return sb.from('dm_messages').select('id,room,sender,receiver,text,ts')
-        .or('sender.eq.'+me.id+',receiver.eq.'+me.id)
-        .order('id',{ascending:false}).limit(600);
-    }).then(function(res){
-      if(!res) return;
-      if(res.error) throw res.error;
-      lastMsg={}; unread={};
-      (res.data||[]).forEach(function(m){
-        var pid = m.sender===me.id ? m.receiver : m.sender;
-        if(!lastMsg[pid]) lastMsg[pid]={text:m.text,ts:Number(m.ts),sender:m.sender};
-        if(m.receiver===me.id && Number(m.ts)>(readTs[pid]||0)){
-          unread[pid]=(unread[pid]||0)+1;
-        }
-      });
-      renderList();
-    }).catch(function(){
-      setConn('● Offline','error');
-      chatList.innerHTML='<div class="list-empty"><span class="big">😢</span><b>Load hoy ni broh</b><br>Internet check kore page ta refresh koro.</div>';
     });
+  }
+  var socialTimer=null;
+  function refreshSocial(){
+    clearTimeout(socialTimer);
+    socialTimer=setTimeout(function(){
+      if(!me) return;
+      loadProfiles().then(loadRequests).catch(function(){});
+    },250);
+  }
+
+  function loadData(){
+    if(!sb){ setConn('● Offline','error'); return; }
+    /* RLS: profiles/friend_requests need login; dm2 only returns
+       rows where I am sender or receiver — enforced by the server. */
+    loadProfiles()
+      .then(function(){
+        if(!me) return null;
+        if(!users[me.id]){
+          toast('Account ta pawa jayni broh, abar login koro.');
+          $('logoutBtn').click();
+          return null;
+        }
+        return loadRequests();
+      })
+      .then(function(){
+        if(!me) return null;
+        return sb.from('dm2').select('id,room,sender,receiver,text,ts')
+          .or('sender.eq.'+me.id+',receiver.eq.'+me.id)
+          .order('ts',{ascending:false}).limit(600);
+      })
+      .then(function(res){
+        if(!res) return;
+        if(res.error) throw res.error;
+        lastMsg={}; unread={};
+        (res.data||[]).forEach(function(m){
+          var pid = m.sender===me.id ? m.receiver : m.sender;
+          if(!lastMsg[pid]) lastMsg[pid]={text:m.text,ts:Number(m.ts),sender:m.sender};
+          if(m.receiver===me.id && Number(m.ts)>(readTs[pid]||0)){
+            unread[pid]=(unread[pid]||0)+1;
+          }
+        });
+        renderList();
+      })
+      .catch(function(){
+        setConn('● Offline','error');
+        chatList.innerHTML='<div class="list-empty"><span class="big">😢</span><b>Load hoy ni broh</b><br>Internet check kore page ta refresh koro.</div>';
+      });
   }
 
   /* ================= realtime ================= */
@@ -798,18 +930,43 @@
     channel=sb.channel('sohol-chat-live',{config:{presence:{key:me.id}}});
     channel
       .on('postgres_changes',
-        {event:'INSERT',schema:'public',table:'dm_messages',filter:'receiver=eq.'+me.id},
+        {event:'INSERT',schema:'public',table:'dm2',filter:'receiver=eq.'+me.id},
         function(p){ onIncoming(p.new); })
       .on('postgres_changes',
-        {event:'INSERT',schema:'public',table:'users'},
+        {event:'INSERT',schema:'public',table:'profiles'},
         function(p){
           var u=p.new;
           if(u && u.id!==me.id && !users[u.id]){
             users[u.id]={id:u.id,name:u.name};
             renderList();
-            toast('🎉 '+u.name+' join korse!');
+            toast('🎉 '+u.name+' join korse! Discover e paba.');
           }
         })
+      .on('postgres_changes',
+        {event:'INSERT',schema:'public',table:'friend_requests',filter:'to_id=eq.'+me.id},
+        function(p){
+          var fromId=p.new&&p.new.from_id;
+          var who=(fromId&&users[fromId])?users[fromId].name:'Keu ekjon';
+          toast('📩 '+who+' friend request pathaise!');
+          pop(760);
+          refreshSocial();
+        })
+      .on('postgres_changes',
+        {event:'UPDATE',schema:'public',table:'friend_requests',filter:'from_id=eq.'+me.id},
+        function(p){
+          if(p.new && p.new.status==='accepted'){
+            var who=users[p.new.to_id]?users[p.new.to_id].name:'Bondhu';
+            toast('🎉 '+who+' request accept korse! Ekhon chat korte parba.');
+            pop(920);
+          }
+          refreshSocial();
+        })
+      .on('postgres_changes',
+        {event:'UPDATE',schema:'public',table:'friend_requests',filter:'to_id=eq.'+me.id},
+        function(){ refreshSocial(); })
+      .on('postgres_changes',
+        {event:'DELETE',schema:'public',table:'friend_requests'},
+        function(){ refreshSocial(); })
       .on('presence',{event:'sync'},function(){
         var state=channel.presenceState();
         onlineIds={};
@@ -854,6 +1011,7 @@
         }
       });
   }
+  setInterval(function(){ if(me && subscribed) loadRequests().catch(function(){}); },45000);
   function broadcast(event,payload){
     if(!channel) return;
     try{ channel.send({type:'broadcast',event:event,payload:payload}); }catch(e){}
@@ -887,28 +1045,44 @@
     if(ts>(readTs[pid]||0)){ readTs[pid]=ts; saveReadTs(); }
   }
 
-  /* ================= chat list ================= */
+  /* ================= tabs + lists ================= */
+  function setTab(next){
+    tab=next;
+    [].slice.call(document.querySelectorAll('.tab-btn')).forEach(function(b){
+      b.classList.toggle('active',b.getAttribute('data-tab')===tab);
+    });
+    $('listTitle').textContent = tab==='chats'?'Chats':(tab==='requests'?'Requests':'Discover');
+    searchInput.placeholder = tab==='discover'?'Manush khujo…':(tab==='requests'?'Request khujo…':'Bondhu khujo…');
+    renderList();
+  }
+  [].slice.call(document.querySelectorAll('.tab-btn')).forEach(function(b){
+    b.addEventListener('click',function(){ setTab(b.getAttribute('data-tab')); pop(600); });
+  });
+
+  function avatarHTML(u,size){
+    return '<span class="avatar-wrap"><span class="avatar" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*0.4)+'px;background:'+gradFor(u.id)+'">'+esc(initialOf(u.name))+'</span>'
+      +(onlineIds[u.id]?'<span class="online-dot"></span>':'')+'</span>';
+  }
+  function personRow(u,sub,actionsHTML){
+    return '<div class="person-row">'+avatarHTML(u,56)
+      +'<span class="row-main"><span class="row-top"><span class="row-name">'+esc(u.name)+'</span></span>'
+      +'<span class="row-bottom"><span class="row-preview">'+esc(sub)+'</span></span></span>'
+      +'<span class="person-actions">'+actionsHTML+'</span></div>';
+  }
+  function matches(u,q){ return !q || u.name.toLowerCase().indexOf(q)>-1; }
+
   function renderList(){
     if(!me) return;
     var scroll=chatList.scrollTop;
     var q=searchInput.value.trim().toLowerCase();
     var others=Object.keys(users).map(function(id){return users[id];})
       .filter(function(u){ return u.id!==me.id; });
-    var filtered=others.filter(function(u){
-      return !q || u.name.toLowerCase().indexOf(q)>-1;
-    });
-    filtered.sort(function(a,b){
-      var la=lastMsg[a.id], lb=lastMsg[b.id];
-      if(la&&lb) return lb.ts-la.ts;
-      if(la) return -1;
-      if(lb) return 1;
-      return a.name.localeCompare(b.name);
-    });
 
-    var onlineOthers=others.filter(function(u){ return onlineIds[u.id]; });
-    if(onlineOthers.length && !q){
+    /* online friends strip: chats tab only */
+    var onlineFriends=others.filter(function(u){ return friends[u.id] && onlineIds[u.id]; });
+    if(tab==='chats' && onlineFriends.length && !q){
       activeRow.hidden=false;
-      activeScroll.innerHTML=onlineOthers.map(function(u){
+      activeScroll.innerHTML=onlineFriends.map(function(u){
         return '<button type="button" class="active-person" data-open="'+esc(u.id)+'">'
           +'<span class="avatar-wrap"><span class="ring"><span class="avatar" style="width:54px;height:54px;font-size:21px;background:'+gradFor(u.id)+'">'+esc(initialOf(u.name))+'</span></span>'
           +'<span class="online-dot"></span></span>'
@@ -918,17 +1092,32 @@
       activeRow.hidden=true; activeScroll.innerHTML='';
     }
 
+    if(tab==='requests'){ renderRequests(others,q); chatList.scrollTop=scroll; return; }
+    if(tab==='discover'){ renderDiscover(others,q); chatList.scrollTop=scroll; return; }
+
+    /* ---- Chats: accepted friends only ---- */
+    var myFriends=others.filter(function(u){ return friends[u.id] && matches(u,q); });
+    myFriends.sort(function(a,b){
+      var la=lastMsg[a.id], lb=lastMsg[b.id];
+      if(la&&lb) return lb.ts-la.ts;
+      if(la) return -1;
+      if(lb) return 1;
+      return a.name.localeCompare(b.name);
+    });
     if(!others.length){
       chatList.innerHTML='<div class="list-empty"><span class="big">👋</span><b>Ekhono keu join kore nai broh</b><br>'
-        +'Link ta bondhuder dao — tara naam + PIN diye dhuklei ekhane dekhabe, ar tumi tader sathe private chat korte parba.</div>';
+        +'Link ta bondhuder dao — tara join korle Discover theke friend request pathate parba.</div>';
       return;
     }
-    if(!filtered.length){
-      chatList.innerHTML='<div class="list-empty"><span class="big">🔍</span><b>Keu pawa gelo na</b><br>Naam ta thik moto likhe abar khujo.</div>';
+    if(!myFriends.length){
+      chatList.innerHTML = q
+        ? '<div class="list-empty"><span class="big">🔍</span><b>Keu pawa gelo na</b><br>Naam ta thik moto likhe abar khujo.</div>'
+        : '<div class="list-empty"><span class="big">👥</span><b>Ekhono kono bondhu nai broh</b><br>'
+          +'Discover tab theke friend request pathao. Accept holei ekhane chat shuru hobe.<br><br>'
+          +'<button type="button" class="act-btn primary" data-goto="discover">🔍 Discover e jao</button></div>';
       return;
     }
-
-    chatList.innerHTML=filtered.map(function(u){
+    chatList.innerHTML=myFriends.map(function(u){
       var lm=lastMsg[u.id];
       var count=unread[u.id]||0;
       var preview, previewCls='row-preview';
@@ -936,8 +1125,7 @@
       else if(lm) preview=(lm.sender===me.id?'You: ':'')+lm.text;
       else preview=onlineIds[u.id]?'Active now — hi bolo 👋':'Chat shuru korte tap koro';
       return '<button type="button" class="chat-row'+(count?' unread':'')+(partner&&partner.id===u.id?' selected':'')+'" data-open="'+esc(u.id)+'">'
-        +'<span class="avatar-wrap"><span class="avatar" style="background:'+gradFor(u.id)+'">'+esc(initialOf(u.name))+'</span>'
-        +(onlineIds[u.id]?'<span class="online-dot"></span>':'')+'</span>'
+        +avatarHTML(u,56)
         +'<span class="row-main">'
         +'<span class="row-top"><span class="row-name">'+esc(u.name)+'</span>'
         +(lm?'<span class="row-time">'+esc(listTime(lm.ts))+'</span>':'')+'</span>'
@@ -947,8 +1135,116 @@
     }).join('');
     chatList.scrollTop=scroll;
   }
+
+  function renderRequests(others,q){
+    var byId={}; others.forEach(function(u){ byId[u.id]=u; });
+    var incoming=requests.filter(function(r){ return r.status==='pending'&&r.to_id===me.id&&byId[r.from_id]&&matches(byId[r.from_id],q); });
+    var outgoing=requests.filter(function(r){ return r.status==='pending'&&r.from_id===me.id&&byId[r.to_id]&&matches(byId[r.to_id],q); });
+    if(!incoming.length && !outgoing.length){
+      chatList.innerHTML='<div class="list-empty"><span class="big">📩</span><b>Kono request nai broh</b><br>'
+        +'Keu request pathale ekhane ashbe. Tumi chaile Discover theke pathate paro.<br><br>'
+        +'<button type="button" class="act-btn primary" data-goto="discover">🔍 Discover e jao</button></div>';
+      return;
+    }
+    var html='';
+    if(incoming.length){
+      html+='<div class="section-title">📩 Tomar kache ashse ('+incoming.length+')</div>';
+      html+=incoming.map(function(r){
+        return personRow(byId[r.from_id],'Bondhu hote chay 🤝',
+          '<button type="button" class="act-btn primary" data-action="accept" data-req="'+esc(r.id)+'">Accept ✓</button>'
+          +'<button type="button" class="act-btn danger" data-action="decline" data-req="'+esc(r.id)+'">Decline</button>');
+      }).join('');
+    }
+    if(outgoing.length){
+      html+='<div class="section-title">📤 Tumi pathaiso ('+outgoing.length+')</div>';
+      html+=outgoing.map(function(r){
+        return personRow(byId[r.to_id],'Accept er opekkhay…',
+          '<span class="pending-tag">Pending ⏳</span>'
+          +'<button type="button" class="act-btn danger" data-action="cancel" data-req="'+esc(r.id)+'">Cancel</button>');
+      }).join('');
+    }
+    chatList.innerHTML=html;
+  }
+
+  function renderDiscover(others,q){
+    var people=others.filter(function(u){ return !friends[u.id] && matches(u,q); });
+    people.sort(function(a,b){
+      var oa=onlineIds[a.id]?0:1, ob=onlineIds[b.id]?0:1;
+      if(oa!==ob) return oa-ob;
+      return a.name.localeCompare(b.name);
+    });
+    if(!others.length){
+      chatList.innerHTML='<div class="list-empty"><span class="big">👋</span><b>Ekhono keu join kore nai broh</b><br>'
+        +'Link ta bondhuder dao — tara join korlei ekhane dekhabe.</div>';
+      return;
+    }
+    if(!people.length){
+      chatList.innerHTML = q
+        ? '<div class="list-empty"><span class="big">🔍</span><b>Keu pawa gelo na</b><br>Naam ta thik moto likhe abar khujo.</div>'
+        : '<div class="list-empty"><span class="big">🎉</span><b>Sobai tomar bondhu!</b><br>Chats tab theke chat koro broh.</div>';
+      return;
+    }
+    chatList.innerHTML='<div class="section-title">Manush ('+people.length+')</div>'+people.map(function(u){
+      var r=requestWith(u.id);
+      var sub=onlineIds[u.id]?'🟢 Active now':'Sohol Chat e ache';
+      var actions;
+      if(r && r.status==='pending' && r.to_id===me.id){
+        sub='Tomake request pathaise 📩';
+        actions='<button type="button" class="act-btn primary" data-action="accept" data-req="'+esc(r.id)+'">Accept ✓</button>'
+          +'<button type="button" class="act-btn danger" data-action="decline" data-req="'+esc(r.id)+'">Decline</button>';
+      }else if(r && r.status==='pending'){
+        sub='Request pathano hoise';
+        actions='<span class="pending-tag">Pending ⏳</span>'
+          +'<button type="button" class="act-btn danger" data-action="cancel" data-req="'+esc(r.id)+'">Cancel</button>';
+      }else{
+        actions='<button type="button" class="act-btn primary" data-action="send" data-user="'+esc(u.id)+'">＋ Add Friend</button>';
+      }
+      return personRow(u,sub,actions);
+    }).join('');
+  }
+
+  /* ---- friend request actions ---- */
+  function requestAction(btn){
+    if(!sb||!me||btn.disabled) return;
+    var action=btn.getAttribute('data-action');
+    var reqId=btn.getAttribute('data-req');
+    var userId=btn.getAttribute('data-user');
+    btn.disabled=true;
+    var oldText=btn.textContent;
+    btn.textContent='Wait…';
+    var op;
+    if(action==='send'){
+      op=sb.from('friend_requests').insert({from_id:me.id,to_id:userId,status:'pending',ts:Date.now()});
+    }else if(action==='accept'){
+      op=sb.from('friend_requests').update({status:'accepted'}).eq('id',reqId);
+    }else{ /* decline / cancel */
+      op=sb.from('friend_requests').delete().eq('id',reqId);
+    }
+    op.then(function(res){
+      if(res.error) throw res.error;
+      if(action==='send'){ toast('📩 Friend request pathano hoise!'); pop(760); }
+      if(action==='accept'){ toast('🎉 Bondhu hoye gese! Chats tab e chat koro.'); pop(920); }
+      if(action==='decline') toast('Request decline kore diso.');
+      if(action==='cancel') toast('Request cancel hoye gese.');
+      return loadRequests();
+    }).catch(function(err){
+      btn.disabled=false; btn.textContent=oldText;
+      if(err && (err.code==='23505'||/duplicate|unique/i.test(err.message||''))){
+        toast('Request age thekei ache broh ⏳');
+        loadRequests().catch(function(){});
+      }else{
+        toast('Holo na broh 😢 Internet check kore abar try koro.');
+      }
+    });
+  }
+
   document.addEventListener('click',function(e){
-    var btn=e.target.closest?e.target.closest('[data-open]'):null;
+    if(!e.target.closest) return;
+    var actBtn=e.target.closest('[data-action]');
+    if(actBtn){ requestAction(actBtn); return; }
+    var gotoBtn=e.target.closest('[data-goto]');
+    if(gotoBtn){ setTab(gotoBtn.getAttribute('data-goto')); return; }
+    var btn=e.target.closest('[data-open]');
     if(btn && users[btn.getAttribute('data-open')]) openChat(users[btn.getAttribute('data-open')]);
   });
   searchInput.addEventListener('input',renderList);
@@ -992,6 +1288,11 @@
   }
 
   function openChat(user){
+    if(!friends[user.id]){
+      toast('Age friend request accept hote hobe broh 🤝 Discover theke request pathao.');
+      setTab('discover');
+      return;
+    }
     partner={id:user.id,name:user.name};
     room=roomFor(me.id,partner.id);
     seenByPartnerTs=0; lastOwnTs=0; reactions={};
@@ -1022,22 +1323,22 @@
   function loadHistory(){
     var token=++loadToken;
     var myRoom=room, myPartner=partner;
-    msgs=[]; oldestId=null; hasMore=false; loadingOlder=false;
+    msgs=[]; oldestTs=null; hasMore=false; loadingOlder=false;
     messagesEl.innerHTML='<div class="chat-welcome"><p><span class="spinner"></span>Message load hocche…</p></div>';
     seenLine.textContent='';
     resetRenderState();
     if(!sb) return;
     /* private room only: room = sorted pair of the two user ids */
-    sb.from('dm_messages').select('id,room,sender,receiver,text,ts')
+    sb.from('dm2').select('id,room,sender,receiver,text,ts')
       .eq('room',myRoom)
-      .order('id',{ascending:false}).limit(PAGE)
+      .order('ts',{ascending:false}).limit(PAGE)
       .then(function(res){
         if(token!==loadToken || !partner || partner.id!==myPartner.id) return;
         if(res.error) throw res.error;
         var rows=(res.data||[]).slice().reverse();
         msgs=rows;
         hasMore=(res.data||[]).length===PAGE;
-        oldestId=rows.length?rows[0].id:null;
+        oldestTs=rows.length?Number(rows[0].ts):null;
         rebuildMessages();
         if(!rows.length){
           messagesEl.innerHTML='<div class="chat-welcome">'
@@ -1067,13 +1368,13 @@
     if(scrollBox.scrollTop<90) loadOlder();
   });
   function loadOlder(){
-    if(!sb || !partner || !hasMore || loadingOlder || oldestId==null) return;
+    if(!sb || !partner || !hasMore || loadingOlder || oldestTs==null) return;
     loadingOlder=true;
     olderLoader.classList.add('show');
     var token=loadToken, myRoom=room;
-    sb.from('dm_messages').select('id,room,sender,receiver,text,ts')
-      .eq('room',myRoom).lt('id',oldestId)
-      .order('id',{ascending:false}).limit(PAGE)
+    sb.from('dm2').select('id,room,sender,receiver,text,ts')
+      .eq('room',myRoom).lt('ts',oldestTs)
+      .order('ts',{ascending:false}).limit(PAGE)
       .then(function(res){
         if(token!==loadToken) return;
         if(res.error) throw res.error;
@@ -1082,7 +1383,7 @@
         if(rows.length){
           var prevHeight=scrollBox.scrollHeight, prevTop=scrollBox.scrollTop;
           msgs=rows.concat(msgs);
-          oldestId=rows[0].id;
+          oldestTs=Number(rows[0].ts);
           rebuildMessages();
           scrollBox.scrollTop=prevTop+(scrollBox.scrollHeight-prevHeight);
         }
@@ -1231,7 +1532,7 @@
   }
   function deliver(msg){
     var payload={room:msg.room,sender:msg.sender,receiver:msg.receiver,text:msg.text,ts:msg.ts};
-    sb.from('dm_messages').insert(payload).select('id').single()
+    sb.from('dm2').insert(payload).select('id').single()
       .then(function(res){
         if(res.error) throw res.error;
         msg._pending=false; msg._failed=false;
@@ -1328,10 +1629,22 @@
   });
 
   /* ================= boot ================= */
-  var session=loadSession();
-  if(session){
-    me=session;
-    enterApp();
+  try{ localStorage.removeItem('sohol-chat-session'); }catch(e){}
+  if(sb){
+    sb.auth.getSession().then(function(res){
+      var session=res.data&&res.data.session;
+      if(!session||!session.user){ nameInput.focus(); return null; }
+      return sb.from('profiles').select('id,name').eq('id',session.user.id).maybeSingle()
+        .then(function(r){
+          if(r.data){
+            me={id:r.data.id,name:r.data.name};
+            enterApp();
+          }else{
+            sb.auth.signOut();
+            nameInput.focus();
+          }
+        });
+    }).catch(function(){ nameInput.focus(); });
   }else{
     nameInput.focus();
   }
