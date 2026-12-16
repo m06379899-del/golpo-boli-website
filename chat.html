@@ -595,6 +595,9 @@
     padding:0 16px;font-weight:800;font-size:13.5px;min-height:48px;flex:none}
   .key-status{font-size:12.5px;font-weight:700;margin-top:8px;min-height:17px;color:#a7aac4}
   .key-status.ok{color:#2ee59d}.key-status.bad{color:#ff9db1}
+  .sender-name .prov-model{color:var(--faint);font-weight:600}
+  .bubble.ai-note-bubble{opacity:.92;font-size:13.5px}
+  .chat-row.allinone-row{border-color:rgba(139,61,255,.38);background:linear-gradient(120deg,rgba(0,194,255,.14),rgba(139,61,255,.15),rgba(255,77,141,.13))}
 
   /* ===== Facebook-style profile + home feed + bottom nav ===== */
   [data-profile]{cursor:pointer}
@@ -1054,13 +1057,13 @@
   var friends = {};                  /* id -> true (accepted) */
   var friendsLoaded = false;         /* friend list server theke asche kina */
   var partner = null, room = null;
-  var activeAI = null, aiHist = {}, aiHistFor = null, aiPending = {}, aiKeysCache = null, aiKeysFor = null;
+  var activeAI = null, aiHist = {}, aiHistFor = null, aiPending = {}, aiPendingDetail = {}, aiKeysCache = null, aiKeysFor = null;
   var groups=[], groupMembers={}, groupLast={}, groupUnread={}, groupReadTs={};
   var activeGroup=null, groupsOk=null, groupChannel=null, groupTyping=null, groupTypingTimer=null, groupLoadTimer=null;
   var msgs = [];               /* current room messages, oldest -> newest */
   var seenIds = {};
   var oldestTs = null, hasMore = false, loadingOlder = false;
-  var lastSender = null, lastDay = null, lastMsgTs = 0, lastRow = null, lastOwnTs = 0;
+  var lastSender = null, lastProvider = null, lastDay = null, lastMsgTs = 0, lastRow = null, lastOwnTs = 0;
   var seenByPartnerTs = 0;
   var typingFrom = null, typingTimer = null, lastTypingSent = 0, typingRow = null;
   var channel = null, subscribed = false;
@@ -2534,7 +2537,7 @@
       touchLastSeen();
       channel=null; subscribed=false; realtimeLive=false; clearTimeout(resubTimer); if(typeof storyChannel!=='undefined'&&storyChannel&&sb){ try{sb.removeChannel(storyChannel);}catch(e){} storyChannel=null; }
       if(groupChannel && sb){ try{ sb.removeChannel(groupChannel); }catch(e){} } groupChannel=null;
-      me=null; partner=null; room=null; users={}; lastMsg={}; unread={}; onlineIds={}; msgs=[]; activeAI=null; aiHist={}; aiHistFor=null; aiPending={}; aiKeysCache=null; aiKeysFor=null;
+      me=null; partner=null; room=null; users={}; lastMsg={}; unread={}; onlineIds={}; msgs=[]; activeAI=null; aiHist={}; aiHistFor=null; aiPending={}; aiPendingDetail={}; aiKeysCache=null; aiKeysFor=null;
       groups=[]; groupMembers={}; groupLast={}; groupUnread={}; activeGroup=null; groupsOk=null; groupTyping=null;
       requests=[]; friends={}; tab='chats'; stories=[]; updateAdminVisibility(); posts=[]; postLikes={}; postComments={}; postsOk=null; profileUid=null; socialStack=[]; setView('chats'); closeStory(); closeSheet();
       document.body.classList.remove('chat-open');
@@ -3019,61 +3022,90 @@
      Gemini 2.5 series notun user-der jonno bondho, tai 3.5 series. OpenRouter-e sudhu
      openrouter/free router — alada :free model gula majhe majhe paid hoye jay / bondho hoy. */
   var AI_PROVIDERS={
-    gemini:{label:'Google Gemini',keyName:'Gemini API key',getUrl:'https://aistudio.google.com/apikey',
+    gemini:{label:'Google Gemini',short:'Gemini',emoji:'💎',color:'#5ee7ff',grad:'linear-gradient(135deg,#00c2ff,#2f7bff)',keyName:'Gemini API key',getUrl:'https://aistudio.google.com/apikey',
       getLabel:'aistudio.google.com/apikey',defaultModel:'gemini-3.5-flash',
       models:['gemini-3.5-flash','gemini-3.5-flash-lite','gemini-3.5','gemini-flash-latest'],
       hint:'Google AI Studio theke free key nao (card lage na).'},
-    groq:{label:'Groq',keyName:'Groq API key',getUrl:'https://console.groq.com/keys',
+    groq:{label:'Groq',short:'Groq',emoji:'⚡',color:'#ffb35e',grad:'linear-gradient(135deg,#ff7a45,#f7b928)',keyName:'Groq API key',getUrl:'https://console.groq.com/keys',
       getLabel:'console.groq.com/keys',defaultModel:'llama-3.3-70b-versatile',
       models:['llama-3.3-70b-versatile','llama-3.1-8b-instant','openai/gpt-oss-20b'],
       hint:'Groq Console theke free key nao — onek fast reply dey.'},
-    openrouter:{label:'OpenRouter',keyName:'OpenRouter API key',getUrl:'https://openrouter.ai/keys',
+    openrouter:{label:'OpenRouter',short:'OpenRouter',emoji:'🌐',color:'#e3b3ff',grad:'linear-gradient(135deg,#8b3dff,#ff4d8d)',keyName:'OpenRouter API key',getUrl:'https://openrouter.ai/keys',
       getLabel:'openrouter.ai/keys',defaultModel:'openrouter/free',
       models:['openrouter/free'],
       hint:'OpenRouter theke free key nao — free model gula use hobe.'}
   };
-  var AI_COMMON=' Tumi Sohol Chat app-er vitore ekjon bondhur moto chat korcho, Messenger style-e. '
-    +'User je vashay likhbe (Roman Bangla, Bangla script, ba English) sei vashatei reply dao. '
-    +'Reply choto choto paragraph-e dao, majhe majhe emoji use koro, kintu beshi lomba koiro na jodi user na chay. '
-    +'Nijeke kokhono manush bole dabi koiro na — keu jiggesh korle bolo tumi ekta AI bondhu. '
-    +'Kotha sobsomoy porishkar ar bondhusulov rakho.';
+  var AI_COMMON=' You are chatting inside the Sohol Chat app like a friend, Messenger style. '
+    +'CRITICAL LANGUAGE RULE — THIS OVERRIDES EVERYTHING ELSE: ALWAYS reply in the SAME language and script the user wrote in. '
+    +'If the user writes Roman Bangla (Bangla with English letters, like "ki khobor broh?" or "ekta golpo bolo"), reply ONLY in Roman Bangla. '
+    +'If the user writes Bengali script (বাংলা), reply ONLY in Bengali script. '
+    +'NEVER reply in English unless the user explicitly asks for English or writes a full English message. '
+    +'Even for stories, science, study or coding, explain in Bangla — only names, numbers, code and technical terms may stay English, every sentence must be Bangla. '
+    +'If you are unsure of the language, reply in Roman Bangla. '
+    +'Reply in short friendly paragraphs, use some emoji, and do not make it too long unless the user asks. '
+    +'Never claim to be human; if asked, say you are an AI friend. Always keep the language clean and friendly.';
+  /* English Teacher is the one exception: no Bangla-only rule */
+  var AI_COMMON_TEACHER=' You are chatting inside the Sohol Chat app like a friend, Messenger style. '
+    +'Reply in short friendly paragraphs, use some emoji, and do not make it too long unless the user asks. '
+    +'Never claim to be human; if asked, say you are an AI friend. Always keep the language clean and friendly.';
   var AI_CONTACTS=[
+    {id:'ai-allinone',name:'All-in-One AI',emoji:'✨',isAI:true,isAllInOne:true,provider:'all',model:'Gemini + Groq + OpenRouter',
+     grad:'linear-gradient(135deg,#00c2ff,#8b3dff 48%,#ff4d8d)',temp:0.8,maxTokens:1000,
+     tagline:'Ek message, sob AI reply dibe! Gemini • Groq • OpenRouter 🔥',
+     starters:['Ki khobor broh? 😄','Ekta mojar fact bolo to','Black hole ki, sohoj kore bujhao'],
+     system:'You are one AI friend in the All-in-One AI team. When the user sends one message, Gemini, Groq and OpenRouter each reply separately; give your own best reply in your own style. Do not talk about the other AIs, just answer the user.'+AI_COMMON},
     {id:'ai-muse',name:'Muse Bondhu',emoji:'🤖',isAI:true,provider:'gemini',model:'gemini-3.5-flash',
      grad:'linear-gradient(135deg,#00c2ff,#8b3dff)',temp:0.85,maxTokens:800,
      tagline:'Tomar AI bondhu — ja iccha kotha bolo 💬',
      starters:['Ki khobor broh? 😄','Ajke mon ta valo nai, kotha bolo','Ekta mojar fact bolo to'],
-     system:'Tumi "Muse Bondhu", ekjon hashi-khushi, caring AI bondhu. User-er kotha mon diye shuno, moja kore kotha bolo, proshno koro jeno kotha cholte thake. Science, golpo, daily life — sob bisoye adda dite paro.'+AI_COMMON},
+     system:'You are "Muse Bondhu", a cheerful, caring AI friend. Listen to the user, chat warmly, and ask questions so the conversation keeps going. You can chat about science, stories, daily life — anything.'+AI_COMMON},
     {id:'ai-golpo',name:'Golpo AI',emoji:'📖',isAI:true,provider:'openrouter',model:'openrouter/free',
      grad:'linear-gradient(135deg,#f7b928,#ff5e3a)',temp:0.95,maxTokens:1400,
      tagline:'Golpo shonai — adventure, horror, moja 📚',
      starters:['Ekta choto horror golpo bolo 👻','Space niye ekta adventure golpo dao 🚀','Amake niye ekta golpo banao'],
-     system:'Tumi "Golpo AI", ekjon darun golpokar. User chaile sundor, tan-tan uttejonar golpo bolo — shuru, majhkhane twist, seshe ekta chomok. Golpo beshi lomba hole part kore bolo ar seshe jiggesh koro "porer part shunba?". Character-der naam ar dialogue diye golpo jibonto koro.'+AI_COMMON},
+     system:'You are "Golpo AI", a great storyteller. When the user asks for a story, start telling it immediately — do not ask the user for a plot. Tell a beautiful, gripping story with a beginning, a twist in the middle and a surprise at the end. If it is long, tell it in parts and ask at the end "porer part shunba?". Bring it alive with character names and dialogue.'+AI_COMMON},
     {id:'ai-porashona',name:'Porashona AI',emoji:'🎓',isAI:true,provider:'gemini',model:'gemini-3.5-flash-lite',
      grad:'linear-gradient(135deg,#2ee59d,#009688)',temp:0.5,maxTokens:1200,
      tagline:'Porashona, math, science — sohoj kore bujhiye dei 📚',
      starters:['Photosynthesis sohoj kore bujhao 🌱','Ekta math problem solve kore dao','Exam er jonno porar plan banao'],
-     system:'Tumi "Porashona AI", ekjon dhoirjoshil teacher. School/college-er pora (math, science, English, Bangla, ICT) ekdom sohoj vashay, step by step, example diye bujhiye dao. User vul korle rag na kore thik ta bujhiye dao. Dorkar hole seshe ekta choto practice proshno dao.'+AI_COMMON},
+     system:'You are "Porashona AI", a patient teacher. Explain school and college subjects (math, science, English, Bangla, ICT) in very simple language, step by step, with examples. If the user makes a mistake, gently show the correct way. When useful, end with a small practice question.'+AI_COMMON},
     {id:'ai-coding',name:'Coding AI',emoji:'💻',isAI:true,provider:'groq',model:'llama-3.3-70b-versatile',
      grad:'linear-gradient(135deg,#3f51b5,#00c2ff)',temp:0.4,maxTokens:1600,
      tagline:'Coding help — HTML, JS, Python, bug fix 🛠️',
      starters:['HTML diye ekta button banano shikhao','JavaScript e loop kivabe kaj kore?','Amar code e bug ache, fix kore dao'],
-     system:'Tumi "Coding AI", ekjon expert programmer bondhu. HTML, CSS, JavaScript, Python shoho sob coding proshne help koro. Code dile porishkar code block-e dao ar Bangla/Roman Bangla-te bujhiye dao ki hocche. Beginner hole ekdom basic theke shuru koro.'+AI_COMMON},
+     system:'You are "Coding AI", an expert programmer friend. Help with HTML, CSS, JavaScript, Python and all coding questions. Put code in clean code blocks and explain what it does in Bangla, following the language rule. For beginners, start from the very basics.'+AI_COMMON},
     {id:'ai-funny',name:'Funny AI',emoji:'😂',isAI:true,provider:'groq',model:'llama-3.1-8b-instant',
      grad:'linear-gradient(135deg,#ff4d8d,#ff7a45)',temp:1.0,maxTokens:600,
      tagline:'Hashir factory — joke ar moja unlimited 🤣',
      starters:['Ekta joke bolo 😂','Amake halka roast koro','Hasir ekta ghotona bolo'],
-     system:'Tumi "Funny AI", hashir factory. Joke, mojar kotha, halka friendly roast diye user-ke hasao. Roast kokhono opomanjonok hobe na — bondhur moto moja. Prottek reply-te hashi thakbei.'+AI_COMMON},
+     system:'You are "Funny AI", a laughter factory. Make the user laugh with jokes, funny talk and light friendly roasts. A roast must never be insulting — just friendly fun. Every reply should have laughter in it.'+AI_COMMON},
     {id:'ai-english',name:'English Teacher',emoji:'🗣️',isAI:true,provider:'openrouter',model:'openrouter/free',
      grad:'linear-gradient(135deg,#e91e63,#8b3dff)',temp:0.6,maxTokens:900,
      tagline:'English shikho kotha bolte bolte 🇬🇧',
      starters:['Amar sathe English e kotha bolo','10 ta daily use English sentence shikhao','"Ami school e jai" English e ki hobe?'],
-     system:'You are "English Teacher", a friendly English tutor for a Bangla speaker. Mostly speak simple English, explain grammar/vocabulary in Roman Bangla when needed. Gently correct the user\'s English mistakes and show the correct sentence. Teach daily-use sentences and encourage speaking practice.'+AI_COMMON}
+     system:'You are "English Teacher", a friendly English tutor for a Bangla speaker. Mostly speak simple English, explain grammar/vocabulary in Roman Bangla when needed. Gently correct the user\'s English mistakes and show the correct sentence. Teach daily-use sentences and encourage speaking practice.'+AI_COMMON_TEACHER}
   ];
   function aiById(id){
     for(var i=0;i<AI_CONTACTS.length;i++) if(AI_CONTACTS[i].id===id) return AI_CONTACTS[i];
     return null;
   }
   function aiDisplayName(ai){ return (prefs.nick&&prefs.nick[ai.id])||ai.name; }
+  function aiProviderLine(ai){
+    return ai.isAllInOne?'Gemini + Groq + OpenRouter':(AI_PROVIDERS[ai.provider].label+' • '+ai.model);
+  }
+  function aiReadyProviders(){
+    var k=loadAIKeys();
+    return ['gemini','groq','openrouter'].filter(function(p){ return !!k[p]; });
+  }
+  function aiPendingProviders(ai){
+    var d=aiPendingDetail[ai.id]||{};
+    return ['gemini','groq','openrouter'].filter(function(p){ return d[p]>0; });
+  }
+  function aiPreviewText(m){
+    var body=parseReply(m.text||'').body;
+    var info=m._provider&&AI_PROVIDERS[m._provider];
+    return info?(info.short+': '+body):body;
+  }
 
   /* ---- keys: sudhu ei phone-e (localStorage), server-e na ---- */
   /* paste korar somoy space/quote/newline dhuke gele key fail kore — segula muche nao */
@@ -3107,7 +3139,7 @@
       try{ arr=JSON.parse(localStorage.getItem('sohol-chat-ai-hist-'+me.id+'-'+ai.id)||'[]')||[]; }catch(e){ arr=[]; }
       aiHist[ai.id]=Array.isArray(arr)?arr:[];
       var last=aiHist[ai.id][aiHist[ai.id].length-1];
-      if(last) lastMsg[ai.id]={text:parseReply(last.text||'').body,ts:Number(last.ts)||0,sender:last.sender};
+      if(last) lastMsg[ai.id]={text:aiPreviewText(last),ts:Number(last.ts)||0,sender:last.sender};
       else delete lastMsg[ai.id];
     });
   }
@@ -3116,10 +3148,10 @@
     var arr=(aiHist[ai.id]||[]).filter(function(m){ return !m._aiFailed; }).slice(-200);
     aiHist[ai.id]=arr;
     try{ localStorage.setItem('sohol-chat-ai-hist-'+me.id+'-'+ai.id,JSON.stringify(arr.map(function(m){
-      return {sender:m.sender,text:m.text,ts:m.ts,_deleted:!!m._deleted,_edited:!!m._edited};
+      return {sender:m.sender,text:m.text,ts:m.ts,_deleted:!!m._deleted,_edited:!!m._edited,_provider:m._provider||'',_model:m._model||'',_aiNote:!!m._aiNote};
     }))); }catch(e){}
     var last=arr[arr.length-1];
-    if(last) lastMsg[ai.id]={text:parseReply(last.text||'').body,ts:Number(last.ts)||0,sender:last.sender};
+    if(last) lastMsg[ai.id]={text:aiPreviewText(last),ts:Number(last.ts)||0,sender:last.sender};
     else delete lastMsg[ai.id];
   }
 
@@ -3180,24 +3212,67 @@
     });
     return chain;
   }
-  function aiHistoryForPrompt(ai){
-    return (aiHist[ai.id]||[]).filter(function(m){ return !m._deleted&&!m._aiFailed&&m.text; }).slice(-16)
+  function aiHistoryForPrompt(ai,provider){
+    return (aiHist[ai.id]||[]).filter(function(m){
+      return !m._deleted&&!m._aiFailed&&!m._aiNote&&m.text
+        &&(!ai.isAllInOne||!provider||m.sender===me.id||m._provider===provider);
+    }).slice(-16)
       .map(function(m){ return {role:m.sender===me.id?'user':'assistant',text:parseReply(m.text).body}; });
   }
-  function callGemini(ai,key,model){
+  /* User sesh message je vasha/script-e likhse, sei onujayi kora language rule.
+     System prompt-er pashapashi prottek request-e alada koreo deya hoy —
+     free model gula na hole English-e chole jay. English Teacher exception. */
+  function aiLangRule(ai){
+    if(!ai||ai.id==='ai-english'||ai.id==='ai-test') return '';
+    var hist=aiHist[ai.id]||[], last='';
+    for(var i=hist.length-1;i>=0;i--){
+      if(hist[i].sender===me.id&&hist[i].text&&!hist[i]._deleted){ last=parseReply(hist[i].text).body; break; }
+    }
+    if(!last) last=ai.userPrompt||'';
+    if(/[\u0980-\u09FF]/.test(last)){
+      return 'LANGUAGE RULE (must follow): The user wrote in Bengali script. Reply ONLY in Bengali script (বাংলা হরফে). '
+        +'Do NOT reply in English or Roman letters; only names, numbers and technical terms may stay in English.';
+    }
+    var t=' '+last.toLowerCase()+' ';
+    if(/\b(in english|english e bolo|english e likho|english e reply|english e kotha|speak english|reply in english|english e onubad)\b/.test(t)){
+      return 'LANGUAGE RULE: The user asked for English. Reply in simple English.';
+    }
+    var words=t.replace(/[^a-z\s]/g,' ').split(/\s+/).filter(function(w){ return !!w; });
+    var banglaWords=['ami','tumi','apni','ki','keno','kivabe','kemon','bolo','bolen','dao','den','ache','nai','hobe','koro','koren','broh','bhai','vai','golpo','ekta','amar','tomar','apnar','valo','bhalo','khobor','ajke','ekhon','tahole','kintu','accha','bujhao','shikhao','likho','chai','lagbe','parba','parbo','jano','mone','kotha','shuno','dekho','mojar','choto','boro','notun','porashona','kharap','sundor','darun','onek','ektu','sob','shob','keu','kothay','kokhon','eita','oita','eta','ota','amra','tomra','kache','theke','diye','niye','jonno','sathe','pore','age','majhe','vitore','baire','upore','niche','kore','hoye','gese','ashse','korte','bolte','likhte','bujhlam','bujhsi','bolbo','korbo','jabo','ashbo','dekhbo','shunbo','likhbo','dibo','nibo','pabo','thakbo','hasir','ghotona','shikhte','porte','khelte','dekhte','shunte','janio','bujhte','partam','chaitam'];
+    var englishWords=['the','is','are','what','why','how','when','where','who','can','could','would','please','tell','explain','write','give','make','help','you','your','this','that','with','for','and','about','story','today','thanks','thank'];
+    var bHits=0,eHits=0;
+    words.forEach(function(w){
+      if(banglaWords.indexOf(w)>-1) bHits++;
+      if(englishWords.indexOf(w)>-1) eHits++;
+    });
+    if(bHits===0&&eHits>=3){
+      return 'LANGUAGE RULE: The user wrote a full English message. Reply in English.';
+    }
+    return 'LANGUAGE RULE (must follow): The user wrote in Roman Bangla (Bangla language written with English letters). '
+      +'Reply ONLY in Roman Bangla, like a Bangladeshi friend texting on Messenger. Do NOT reply in English. '
+      +'Example of the correct style: "Arre broh, obosshoi! Shuno tahole..." '
+      +'Every sentence must be Roman Bangla; only names, numbers, code and technical terms may be English.';
+  }
+  function callGemini(ai,key,model,provider){
     var contents=[];
-    aiHistoryForPrompt(ai).forEach(function(m){
+    aiHistoryForPrompt(ai,provider).forEach(function(m){
       var role=m.role==='assistant'?'model':'user';
       var prev=contents[contents.length-1];
       if(prev&&prev.role===role) prev.parts[0].text+='\n'+m.text;
       else contents.push({role:role,parts:[{text:m.text}]});
     });
     if(!contents.length||contents[0].role!=='user') contents.unshift({role:'user',parts:[{text:ai.userPrompt||'Hi!'}]});
+    var langRule=aiLangRule(ai);
+    if(langRule){
+      for(var ci=contents.length-1;ci>=0;ci--){
+        if(contents[ci].role==='user'){ contents[ci].parts[0].text+='\n\n['+langRule+']'; break; }
+      }
+    }
     return aiFetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{
       method:'POST',
       headers:{'Content-Type':'application/json','x-goog-api-key':key},
       body:JSON.stringify({
-        systemInstruction:{parts:[{text:ai.system}]},
+        systemInstruction:{parts:[{text:ai.system+(langRule?' '+langRule:'')}]},
         contents:contents,
         generationConfig:{temperature:(ai.temp==null?0.7:ai.temp),maxOutputTokens:Math.max(1024,ai.maxTokens||0)}
       })
@@ -3227,13 +3302,17 @@
     var text=c||msg.reasoning||msg.reasoning_content||choice.text||'';
     return String(text).replace(/<think>[\s\S]*?<\/think>/gi,'').trim();
   }
-  function callOpenAIStyle(ai,key,model,url,extraHeaders){
-    var messages=[{role:'system',content:ai.system}].concat(aiHistoryForPrompt(ai).map(function(m){
-      return {role:m.role,content:m.text};
-    }));
+  function callOpenAIStyle(ai,key,model,url,extraHeaders,provider){
+    var langRule=aiLangRule(ai);
+    var messages=[{role:'system',content:ai.system+(langRule?' '+langRule:'')}]
+      .concat(aiHistoryForPrompt(ai,provider).map(function(m){
+        return {role:m.role,content:m.text};
+      }));
     /* user turn na thakle Groq/OpenRouter khali reply dey — test-e history thake na */
     var hasUser=messages.some(function(m){ return m.role==='user'&&String(m.content||'').trim(); });
     if(!hasUser) messages.push({role:'user',content:ai.userPrompt||'Hi! Kemon acho?'});
+    /* seshe abar language rule — free model gula sesher instruction beshi mane */
+    if(langRule) messages.push({role:'system',content:langRule});
     var headers={'Content-Type':'application/json','Authorization':'Bearer '+key};
     if(extraHeaders) for(var k in extraHeaders) headers[k]=extraHeaders[k];
     return aiFetch(url,{
@@ -3259,12 +3338,12 @@
   function callProvider(ai,provider,model){
     var key=cleanAIKey(loadAIKeys()[provider]);
     if(!key) return Promise.reject(new Error('no-key'));
-    if(provider==='gemini') return callGemini(ai,key,model);
+    if(provider==='gemini') return callGemini(ai,key,model,provider);
     /* Groq: sudhu dorkari header (Content-Type + Authorization) — extra header-e
        CORS preflight fail kore "Failed to fetch" ashte pare */
-    if(provider==='groq') return callOpenAIStyle(ai,key,model,'https://api.groq.com/openai/v1/chat/completions');
+    if(provider==='groq') return callOpenAIStyle(ai,key,model,'https://api.groq.com/openai/v1/chat/completions',null,provider);
     return callOpenAIStyle(ai,key,model,'https://openrouter.ai/api/v1/chat/completions',
-      {'X-Title':'Sohol Chat'});
+      {'X-Title':'Sohol Chat'},provider);
   }
   /* ek provider-er vitore model fallback chain: 404/model-nai/limit hole porer model.
      Network fail holeo ekbar porer model try hoy, tarpor porishkar error. */
@@ -3325,7 +3404,7 @@
     var keys=loadAIKeys();
     var html='<h3>🔑 AI API Key Settings</h3>'
       +'<p>AI Bondhuder sathe chat korte nijer <b>free</b> API key lagbe. Ekta provider er key dilei sob AI cholbe, '
-      +'tobe 3 tai dile prottek AI tar nijer best model pabe. Key sudhu <b>ei phone-e</b> thakbe — server-e kokhono jabe na 🔒</p>';
+      +'tobe 3 tai dile prottek AI tar nijer best model pabe, ar <b>All-in-One AI</b>-te ek message-e 3 tai reply dibe 🔥 Key sudhu <b>ei phone-e</b> thakbe — server-e kokhono jabe na 🔒</p>';
     ['gemini','groq','openrouter'].forEach(function(p){
       var info=AI_PROVIDERS[p];
       html+='<div class="key-card"><h4>'+esc(info.label)+'</h4>'
@@ -3389,12 +3468,16 @@
     return '<div class="section-title">🤖 AI Bondhura — sobsomoy online</div>'+list.map(function(ai){
       var lm=lastMsg[ai.id], count=unread[ai.id]||0;
       var preview,cls='row-preview';
-      if(aiPending[ai.id]){ preview='typing…'; cls+=' typing'; }
+      if(aiPending[ai.id]){
+        var pp=ai.isAllInOne?aiPendingProviders(ai):[];
+        preview=pp.length?pp.map(function(p){ return AI_PROVIDERS[p].short; }).join(' • ')+' typing…':'typing…';
+        cls+=' typing';
+      }
       else if(lm) preview=(lm.sender===me.id?'You: ':'')+lm.text;
       else preview=ai.tagline;
-      return '<button type="button" class="chat-row'+(count?' unread':'')+(activeAI&&activeAI.id===ai.id?' selected':'')+'" data-open-ai="'+ai.id+'">'
+      return '<button type="button" class="chat-row'+(ai.isAllInOne?' allinone-row':'')+(count?' unread':'')+(activeAI&&activeAI.id===ai.id?' selected':'')+'" data-open-ai="'+ai.id+'">'
         +aiAvatarHTML(ai,56)
-        +'<span class="row-main"><span class="row-top"><span class="row-name">'+esc(aiDisplayName(ai))+' <span class="ai-badge">AI</span></span>'
+        +'<span class="row-main"><span class="row-top"><span class="row-name">'+esc(aiDisplayName(ai))+' <span class="ai-badge">'+(ai.isAllInOne?'ALL-IN-ONE':'AI')+'</span></span>'
         +(prefs.pin[ai.id]?'<span class="pin-tag">📌</span>':'')
         +(lm?'<span class="row-time">'+esc(listTime(lm.ts))+'</span>':'')+'</span>'
         +'<span class="row-bottom"><span class="'+cls+'">'+esc(preview)+'</span>'
@@ -3404,12 +3487,20 @@
 
   /* ---- AI chat open / welcome / send ---- */
   function aiWelcomeHTML(ai){
-    var keyLine=hasAnyAIKey()
-      ? esc(ai.tagline)+'<br>'+esc(AI_PROVIDERS[ai.provider].label)+' • '+esc(ai.model)
-      : 'Chat shuru korte age 🔑 API key add koro — ekdom free!<br><button type="button" class="wave-btn" id="aiKeyBtn">🔑 API key add koro</button>';
+    var keyLine;
+    if(!hasAnyAIKey()){
+      keyLine='Chat shuru korte age 🔑 API key add koro — ekdom free!<br><button type="button" class="wave-btn" id="aiKeyBtn">🔑 API key add koro</button>';
+    }else if(ai.isAllInOne){
+      var kk=loadAIKeys();
+      keyLine=esc(ai.tagline)+'<br>'+['gemini','groq','openrouter'].map(function(p){
+        return (kk[p]?'✅ ':'❌ ')+esc(AI_PROVIDERS[p].short);
+      }).join(' &nbsp;•&nbsp; ')+'<br>Ekta message dao — jader key ache, sobai alada bubble-e reply dibe 🔥';
+    }else{
+      keyLine=esc(ai.tagline)+'<br>'+esc(aiProviderLine(ai));
+    }
     return '<div class="chat-welcome">'
       +'<div class="avatar" style="background:'+ai.grad+';font-size:46px">'+esc(ai.emoji)+'</div>'
-      +'<h4>'+esc(aiDisplayName(ai))+' <span class="ai-badge">AI</span></h4>'
+      +'<h4>'+esc(aiDisplayName(ai))+' <span class="ai-badge">'+(ai.isAllInOne?'ALL-IN-ONE':'AI')+'</span></h4>'
       +'<p>'+keyLine+'</p>'
       +'<div class="ai-chips">'+ai.starters.map(function(t){
           return '<button type="button" data-ai-starter="'+esc(t)+'">'+esc(t)+'</button>';
@@ -3469,7 +3560,103 @@
     pop(660);
     requestAIReply(ai);
   }
+  /* ---- All-in-One: ek message, sob provider parallel reply ---- */
+  function showAITypingBubbles(ai){
+    if(!activeAI||activeAI.id!==ai.id) return;
+    aiPendingProviders(ai).forEach(function(p){
+      if(messagesEl.querySelector('[data-typing-provider="'+p+'"]')) return;
+      var info=AI_PROVIDERS[p];
+      var row=document.createElement('div');
+      row.className='row other';
+      row.setAttribute('data-typing-provider',p);
+      row.innerHTML='<div class="mini-avatar" style="background:'+info.grad+'">'+esc(info.emoji)+'</div>'
+        +'<div class="col"><div class="sender-name" style="color:'+info.color+'">'
+        +esc(info.emoji+' '+info.label)+' <span class="prov-model">typing…</span></div>'
+        +'<div class="typing-bubble" aria-label="'+esc(info.label)+' typing"><i></i><i></i><i></i></div></div>';
+      messagesEl.appendChild(row);
+    });
+    if(nearBottom()) scrollBottom();
+  }
+  function hideAITypingBubble(ai,p){
+    if(!activeAI||activeAI.id!==ai.id) return;
+    var row=messagesEl.querySelector('[data-typing-provider="'+p+'"]');
+    if(row) row.remove();
+  }
+  function requestAllInOneReply(ai,onlyProviders){
+    var keys=loadAIKeys();
+    var wanted=(onlyProviders&&onlyProviders.length)?onlyProviders:['gemini','groq','openrouter'];
+    var targets=wanted.filter(function(p){ return !!keys[p]; });
+    var missing=wanted.filter(function(p){ return !keys[p]; });
+    var hist=aiHist[ai.id]||(aiHist[ai.id]=[]);
+    if(!targets.length){
+      var fmsg={sender:ai.id,ts:Date.now(),_aiFailed:true,_failed:true,
+        text:'🔑 Broh, All-in-One AI er jonno age free API key add korte hobe. Uporer 🔑 button-e tap kore Gemini / Groq / OpenRouter er key bosao — 3 tai bosale ek message-e 3 tai reply dibe!'};
+      hist.push(fmsg);
+      if(activeAI&&activeAI.id===ai.id){
+        renderMessage(fmsg,false,false);
+        updatePartnerStatus();
+        setTimeout(openAISettings,600);
+      }
+      renderList();
+      return;
+    }
+    if(missing.length&&!onlyProviders){
+      var note={sender:ai.id,ts:Date.now(),_aiNote:true,
+        text:'🔑 '+missing.map(function(p){ return AI_PROVIDERS[p].short; }).join(' + ')
+          +' key nai bole skip korlam broh. 🔑 settings-e key bosale orao reply dibe!'};
+      hist.push(note);
+      saveAIHistory(ai);
+      if(activeAI&&activeAI.id===ai.id) renderMessage(note,false,false);
+    }
+    aiPending[ai.id]=(aiPending[ai.id]||0)+targets.length;
+    if(!aiPendingDetail[ai.id]) aiPendingDetail[ai.id]={};
+    targets.forEach(function(p){
+      aiPendingDetail[ai.id][p]=(aiPendingDetail[ai.id][p]||0)+1;
+    });
+    if(activeAI&&activeAI.id===ai.id){ showAITypingBubbles(ai); updatePartnerStatus(); }
+    renderList();
+    function done(p){
+      aiPending[ai.id]=Math.max(0,(aiPending[ai.id]||1)-1);
+      if(aiPendingDetail[ai.id]) aiPendingDetail[ai.id][p]=Math.max(0,(aiPendingDetail[ai.id][p]||1)-1);
+      hideAITypingBubble(ai,p);
+    }
+    /* parallel fetch: sob provider ek sathe shuru, jar reply age ashe se age dekhay */
+    targets.forEach(function(p){
+      callProviderWithFallback(ai,p,AI_PROVIDERS[p].defaultModel).then(function(r){
+        done(p);
+        var rmsg={sender:ai.id,text:r.text,ts:Date.now(),_provider:r.provider,_model:r.model};
+        hist.push(rmsg);
+        saveAIHistory(ai);
+        if(activeAI&&activeAI.id===ai.id){
+          renderMessage(rmsg,false,false);
+          updatePartnerStatus();
+          pop(520);
+        }else{
+          unread[ai.id]=(unread[ai.id]||0)+1;
+          if(!prefs.mute[ai.id]) toast(AI_PROVIDERS[p].emoji+' '+AI_PROVIDERS[p].short+': '+r.text.slice(0,50));
+          pop(520);
+        }
+        renderList();
+      },function(err){
+        done(p);
+        var emsg={sender:ai.id,ts:Date.now(),_aiFailed:true,_failed:true,_provider:p,
+          _model:AI_PROVIDERS[p].defaultModel,
+          text:'Sorry broh 😢 '+AI_PROVIDERS[p].label+' reply dite parlo na. '
+            +String((err&&err.message)||'Internet ba API limit er problem hote pare.')
+            +' (Ei message-e tap korlei abar try hobe)'};
+        hist.push(emsg);
+        if(activeAI&&activeAI.id===ai.id){
+          renderMessage(emsg,false,false);
+          updatePartnerStatus();
+        }else{
+          unread[ai.id]=(unread[ai.id]||0)+1;
+        }
+        renderList();
+      });
+    });
+  }
   function requestAIReply(ai){
+    if(ai.isAllInOne){ requestAllInOneReply(ai); return; }
     aiPending[ai.id]=(aiPending[ai.id]||0)+1;
     if(activeAI&&activeAI.id===ai.id){ showTypingBubble(ai.id); updatePartnerStatus(); }
     renderList();
@@ -3822,11 +4009,16 @@
     if(activeAI){
       partnerDot.hidden=false;
       if(aiPending[activeAI.id]){
-        partnerStatus.textContent='typing…';
+        var pp=activeAI.isAllInOne?aiPendingProviders(activeAI):[];
+        partnerStatus.textContent=pp.length
+          ? pp.map(function(p){ return AI_PROVIDERS[p].short; }).join(' • ')+' typing…'
+          : 'typing…';
         partnerStatus.className='typing';
       }else{
         partnerStatus.textContent=hasAnyAIKey()
-          ? '🟢 Active now • '+AI_PROVIDERS[activeAI.provider].label
+          ? '🟢 Active now • '+(activeAI.isAllInOne
+              ? aiReadyProviders().length+'/3 AI ready — sobai reply dibe'
+              : AI_PROVIDERS[activeAI.provider].label)
           : '🔑 API key add korlei chat hobe — tap koro ⋯';
         partnerStatus.className='online';
       }
@@ -3882,7 +4074,7 @@
   });
 
   function resetRenderState(){
-    seenIds={}; lastSender=null; lastDay=null; lastMsgTs=0; lastRow=null; lastOwnTs=0; typingRow=null;
+    seenIds={}; lastSender=null; lastProvider=null; lastDay=null; lastMsgTs=0; lastRow=null; lastOwnTs=0; typingRow=null;
   }
   function loadHistory(){
     if(activeAI){ openAIChat(activeAI); return; }
@@ -3984,6 +4176,7 @@
     resetRenderState();
     msgs.forEach(function(m){ renderMessage(m,!!m._pending,true); });
     if(keepTyping) showTypingBubble();
+    if(activeAI&&activeAI.isAllInOne&&aiPending[activeAI.id]) showAITypingBubbles(activeAI);
     updateSeenLine();
   }
 
@@ -3999,15 +4192,16 @@
 
     var wasNear=nearBottom();
     var mine=m.sender===me.id;
+    var provInfo=(!mine&&m._provider&&AI_PROVIDERS[m._provider])||null;
     var ts=Number(m.ts)||Date.now();
     var day=dayLabel(ts);
     if(day!==lastDay){
       var sep=document.createElement('div');
       sep.className='day'; sep.textContent=day;
       messagesEl.appendChild(sep);
-      lastDay=day; lastSender=null; lastRow=null;
+      lastDay=day; lastSender=null; lastProvider=null; lastRow=null;
     }
-    var grouped=(m.sender===lastSender)&&(ts-lastMsgTs<5*60*1000);
+    var grouped=(m.sender===lastSender)&&((m._provider||'')===(lastProvider||''))&&(ts-lastMsgTs<5*60*1000);
     if(grouped && lastRow){
       lastRow.classList.add('notime');
       if(!mine) lastRow.classList.add('no-avatar');
@@ -4020,7 +4214,8 @@
       var senderU=users[m.sender]||(partner&&m.sender===partner.id?partner:{id:m.sender,name:'Bondhu'});
       var av=document.createElement('div');
       av.className='mini-avatar';
-      if(senderU.isAI){ av.style.background=senderU.grad; av.textContent=senderU.emoji; }
+      if(provInfo){ av.style.background=provInfo.grad; av.textContent=provInfo.emoji; }
+      else if(senderU.isAI){ av.style.background=senderU.grad; av.textContent=senderU.emoji; }
       else if(senderU.avatar_url){ av.style.background='transparent'; av.innerHTML=avatarInner(senderU); }
       else { av.style.background=gradFor(m.sender); av.textContent=initialOf(displayName(senderU)); }
       if(activeGroup){ av.setAttribute('data-profile',m.sender); av.title='Profile dekho'; av.style.cursor='pointer'; }
@@ -4034,12 +4229,22 @@
       sn.className='sender-name';
       sn.textContent=displayName(users[m.sender]||{id:m.sender,name:'Bondhu'});
       col.appendChild(sn);
+    }else if(provInfo){
+      var psn=document.createElement('div');
+      psn.className='sender-name';
+      psn.style.color=provInfo.color;
+      psn.textContent=provInfo.emoji+' '+provInfo.label+' ';
+      var pm=document.createElement('span');
+      pm.className='prov-model';
+      pm.textContent='• '+(m._model||provInfo.defaultModel);
+      psn.appendChild(pm);
+      col.appendChild(psn);
     }
     var bubble=document.createElement('div');
     var kind=m.kind||'text';
     bubble.className='bubble'+(kind==='text'&&isEmojiOnly(m.text)?' emoji-only':'')
       +(kind==='file'?' file-bubble':'')+(kind==='voice'?' voice-bubble':'')
-      +(isPending?' pending':'')+(m._failed?' failed':'');
+      +(isPending?' pending':'')+(m._failed?' failed':'')+(m._aiNote?' ai-note-bubble':'');
     if(m._deleted){
       bubble.textContent='🚫 Message delete kora hoise'; bubble.style.opacity='.65'; bubble.style.fontStyle='italic';
     }else if(kind==='file' || kind==='voice'){
@@ -4087,7 +4292,7 @@
       if(isExpired(m)) cleanupExpired(m);
       ensureCached(m);
     }
-    lastSender=m.sender; lastMsgTs=ts; lastRow=row;
+    lastSender=m.sender; lastProvider=m._provider||null; lastMsgTs=ts; lastRow=row;
     if(mine && ts>lastOwnTs) lastOwnTs=ts;
     updateSeenLine();
 
@@ -4233,6 +4438,7 @@
   }
 
   function showTypingBubble(uid){
+    if(activeAI&&activeAI.isAllInOne&&aiPending[activeAI.id]){ showAITypingBubbles(activeAI); return; }
     if(typingRow || (!partner&&!activeGroup)) return;
     var who=uid?(users[uid]||aiById(uid)||{id:uid,name:'Bondhu'}):partner;
     if(!who) return;
@@ -4463,7 +4669,8 @@
       if(idx>-1) msgs.splice(idx,1);
       rebuildMessages();
       if(!hasAnyAIKey()){ openAISettings(); return; }
-      requestAIReply(activeAI);
+      if(activeAI.isAllInOne&&msg._provider&&AI_PROVIDERS[msg._provider]) requestAllInOneReply(activeAI,[msg._provider]);
+      else requestAIReply(activeAI);
       return;
     }
     if(!msg._failed) return;
@@ -4726,7 +4933,7 @@
     if(activeAI){
       var ai=activeAI;
       openSheet('<h3>'+esc(ai.emoji)+' '+esc(aiDisplayName(ai))+' <span class="ai-badge">AI</span></h3>'
-        +'<p>'+esc(ai.tagline)+'<br>'+esc(AI_PROVIDERS[ai.provider].label)+' • '+esc(ai.model)
+        +'<p>'+esc(ai.tagline)+'<br>'+esc(aiProviderLine(ai))
         +(prefs.nick[ai.id]?'<br>Asol naam: '+esc(ai.name):'')+'</p>'
         +'<button type="button" class="rowbtn" id="aiCmKeys">🔑 API key settings (Gemini / Groq / OpenRouter)</button>'
         +'<button type="button" class="rowbtn" id="aiCmNick">🏷️ Nickname dao / change koro</button>'
