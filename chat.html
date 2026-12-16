@@ -2448,9 +2448,7 @@
     if(!sb){ authFail('Internet connection nai broh, check kore abar try koro.'); return; }
     googleBtn.disabled=true;
     googleBtnLabel.textContent='Google e niye jacche… ⏳';
-    var redirectTo=window.location.origin.indexOf('github.io')!==-1
-      ? 'https://m06379899-del.github.io/golpo-boli-website/chat.html'
-      : window.location.origin+window.location.pathname;
+    var redirectTo='https://m06379899-del.github.io/golpo-boli-website/chat.html';
     sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirectTo}}).then(function(res){
       if(res && res.error) googleFail(res.error);
       /* success: browser is already on its way to Google */
@@ -3017,15 +3015,21 @@
      User nijer free API key 🔑 settings-e bosay — key sudhu ei phone-er
      localStorage-e thake, server-e kokhono jay na. Browser theke direct
      provider API-te fetch hoy. Chat history-o local-e thake. */
+  /* models = fallback chain: prothomta fail (404/model nai/limit) hole porer gula auto try hobe.
+     Gemini 2.5 series notun user-der jonno bondho, tai 3.5 series. OpenRouter-e sudhu
+     openrouter/free router — alada :free model gula majhe majhe paid hoye jay / bondho hoy. */
   var AI_PROVIDERS={
     gemini:{label:'Google Gemini',keyName:'Gemini API key',getUrl:'https://aistudio.google.com/apikey',
-      getLabel:'aistudio.google.com/apikey',defaultModel:'gemini-2.5-flash',
+      getLabel:'aistudio.google.com/apikey',defaultModel:'gemini-3.5-flash',
+      models:['gemini-3.5-flash','gemini-3.5-flash-lite','gemini-3.5','gemini-flash-latest'],
       hint:'Google AI Studio theke free key nao (card lage na).'},
     groq:{label:'Groq',keyName:'Groq API key',getUrl:'https://console.groq.com/keys',
       getLabel:'console.groq.com/keys',defaultModel:'llama-3.3-70b-versatile',
+      models:['llama-3.3-70b-versatile','llama-3.1-8b-instant','openai/gpt-oss-20b'],
       hint:'Groq Console theke free key nao — onek fast reply dey.'},
     openrouter:{label:'OpenRouter',keyName:'OpenRouter API key',getUrl:'https://openrouter.ai/keys',
-      getLabel:'openrouter.ai/keys',defaultModel:'meta-llama/llama-3.3-70b-instruct:free',
+      getLabel:'openrouter.ai/keys',defaultModel:'openrouter/free',
+      models:['openrouter/free'],
       hint:'OpenRouter theke free key nao — free model gula use hobe.'}
   };
   var AI_COMMON=' Tumi Sohol Chat app-er vitore ekjon bondhur moto chat korcho, Messenger style-e. '
@@ -3034,17 +3038,17 @@
     +'Nijeke kokhono manush bole dabi koiro na — keu jiggesh korle bolo tumi ekta AI bondhu. '
     +'Kotha sobsomoy porishkar ar bondhusulov rakho.';
   var AI_CONTACTS=[
-    {id:'ai-muse',name:'Muse Bondhu',emoji:'🤖',isAI:true,provider:'gemini',model:'gemini-2.5-flash',
+    {id:'ai-muse',name:'Muse Bondhu',emoji:'🤖',isAI:true,provider:'gemini',model:'gemini-3.5-flash',
      grad:'linear-gradient(135deg,#00c2ff,#8b3dff)',temp:0.85,maxTokens:800,
      tagline:'Tomar AI bondhu — ja iccha kotha bolo 💬',
      starters:['Ki khobor broh? 😄','Ajke mon ta valo nai, kotha bolo','Ekta mojar fact bolo to'],
      system:'Tumi "Muse Bondhu", ekjon hashi-khushi, caring AI bondhu. User-er kotha mon diye shuno, moja kore kotha bolo, proshno koro jeno kotha cholte thake. Science, golpo, daily life — sob bisoye adda dite paro.'+AI_COMMON},
-    {id:'ai-golpo',name:'Golpo AI',emoji:'📖',isAI:true,provider:'openrouter',model:'meta-llama/llama-3.3-70b-instruct:free',
+    {id:'ai-golpo',name:'Golpo AI',emoji:'📖',isAI:true,provider:'openrouter',model:'openrouter/free',
      grad:'linear-gradient(135deg,#f7b928,#ff5e3a)',temp:0.95,maxTokens:1400,
      tagline:'Golpo shonai — adventure, horror, moja 📚',
      starters:['Ekta choto horror golpo bolo 👻','Space niye ekta adventure golpo dao 🚀','Amake niye ekta golpo banao'],
      system:'Tumi "Golpo AI", ekjon darun golpokar. User chaile sundor, tan-tan uttejonar golpo bolo — shuru, majhkhane twist, seshe ekta chomok. Golpo beshi lomba hole part kore bolo ar seshe jiggesh koro "porer part shunba?". Character-der naam ar dialogue diye golpo jibonto koro.'+AI_COMMON},
-    {id:'ai-porashona',name:'Porashona AI',emoji:'🎓',isAI:true,provider:'gemini',model:'gemini-2.5-flash-lite',
+    {id:'ai-porashona',name:'Porashona AI',emoji:'🎓',isAI:true,provider:'gemini',model:'gemini-3.5-flash-lite',
      grad:'linear-gradient(135deg,#2ee59d,#009688)',temp:0.5,maxTokens:1200,
      tagline:'Porashona, math, science — sohoj kore bujhiye dei 📚',
      starters:['Photosynthesis sohoj kore bujhao 🌱','Ekta math problem solve kore dao','Exam er jonno porar plan banao'],
@@ -3072,11 +3076,17 @@
   function aiDisplayName(ai){ return (prefs.nick&&prefs.nick[ai.id])||ai.name; }
 
   /* ---- keys: sudhu ei phone-e (localStorage), server-e na ---- */
+  /* paste korar somoy space/quote/newline dhuke gele key fail kore — segula muche nao */
+  function cleanAIKey(v){ return String(v||'').replace(/[\s"']/g,''); }
   function loadAIKeys(){
     if(!me) return {};
     if(aiKeysFor===me.id&&aiKeysCache) return aiKeysCache;
     aiKeysFor=me.id; aiKeysCache={};
     try{ aiKeysCache=JSON.parse(localStorage.getItem('sohol-chat-ai-keys-'+me.id)||'{}')||{}; }catch(e){ aiKeysCache={}; }
+    ['gemini','groq','openrouter'].forEach(function(p){
+      if(aiKeysCache[p]) aiKeysCache[p]=cleanAIKey(aiKeysCache[p]);
+      if(!aiKeysCache[p]) delete aiKeysCache[p];
+    });
     return aiKeysCache;
   }
   function saveAIKeys(keys){
@@ -3116,8 +3126,9 @@
   /* ---- provider calls (browser theke direct, user-er nijer key diye) ---- */
   function aiFetch(url,opts,timeoutMs){
     var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
-    var timer=null;
-    if(ctrl){ opts.signal=ctrl.signal; timer=setTimeout(function(){ try{ctrl.abort();}catch(e){} },timeoutMs||60000); }
+    var timer=null, timedOut=false;
+    opts.mode='cors'; opts.credentials='omit'; opts.cache='no-store';
+    if(ctrl){ opts.signal=ctrl.signal; timer=setTimeout(function(){ timedOut=true; try{ctrl.abort();}catch(e){} },timeoutMs||60000); }
     return fetch(url,opts).then(function(res){
       if(timer) clearTimeout(timer);
       return res.text().then(function(txt){
@@ -3129,7 +3140,43 @@
         }
         return data;
       });
-    },function(e){ if(timer) clearTimeout(timer); throw e; });
+    },function(e){
+      if(timer) clearTimeout(timer);
+      /* "Failed to fetch" = network/CORS/ad-blocker — model/key er dosh na, alada kore chinho */
+      var err=new Error(timedOut?'timeout':String((e&&e.message)||e||'Failed to fetch'));
+      err.isNetwork=true; err.timedOut=timedOut;
+      throw err;
+    });
+  }
+  /* provider onujayi porishkar Bangla error — user jeno bujhe ki korte hobe */
+  function friendlyAIError(err,provider){
+    var label=AI_PROVIDERS[provider]?AI_PROVIDERS[provider].label:provider;
+    var raw=String((err&&err.message)||err||'');
+    var out;
+    if(err&&err.timedOut) out=label+' reply dite deri kortese (timeout) — internet check kore abar try koro.';
+    else if(err&&err.isNetwork) out=label+'-e connect holo na — internet, ad-blocker ba VPN block korte pare. Ogula off kore abar try koro, na hole onno provider-er key use koro.';
+    else if(err&&(err.status===401||err.status===403)) out=label+' key ta kaj kortese na — key vul ba permission nai. Notun kore key copy kore bosao.';
+    else if(err&&err.status===429) out=label+'-er free limit sesh hoye gese — ektu pore abar try koro, ba onno provider-er key use koro.';
+    else if(err&&(err.status===404||/model|not found|unavailable|no longer/i.test(raw))) out=label+'-er model pawa jay nai — sob fallback model try kora hoise. Ektu pore abar try koro.';
+    else out=label+': '+raw.slice(0,140);
+    var e=new Error(out); e.status=err&&err.status; e.isNetwork=!!(err&&err.isNetwork); e.raw=raw;
+    return e;
+  }
+  /* model vul/nai/limit hole porer model try kora jay; key vul hole try kore labh nai */
+  function isModelRetryable(err){
+    if(!err) return false;
+    if(err.isNetwork&&!err.timedOut) return true; /* porer model diyeo try — transient hote pare (timeout-e na, deri hobe) */
+    if(err.status===404||err.status===429||err.status===500||err.status===502||err.status===503) return true;
+    if(err.status===400&&/model/i.test(err.message||'')) return true;
+    return /model.*(not|unavailable|no longer)|unavailable for free|not found/i.test(err.message||'');
+  }
+  function aiModelChain(provider,preferred){
+    if(provider==='openrouter') return ['openrouter/free']; /* sudhu free router-i */
+    var chain=[], seen={};
+    [preferred].concat(AI_PROVIDERS[provider].models||[]).forEach(function(m){
+      if(m&&!seen[m]){ seen[m]=1; chain.push(m); }
+    });
+    return chain;
   }
   function aiHistoryForPrompt(ai){
     return (aiHist[ai.id]||[]).filter(function(m){ return !m._deleted&&!m._aiFailed&&m.text; }).slice(-16)
@@ -3177,14 +3224,34 @@
     });
   }
   function callProvider(ai,provider,model){
-    var key=loadAIKeys()[provider];
+    var key=cleanAIKey(loadAIKeys()[provider]);
     if(!key) return Promise.reject(new Error('no-key'));
     if(provider==='gemini') return callGemini(ai,key,model);
+    /* Groq: sudhu dorkari header (Content-Type + Authorization) — extra header-e
+       CORS preflight fail kore "Failed to fetch" ashte pare */
     if(provider==='groq') return callOpenAIStyle(ai,key,model,'https://api.groq.com/openai/v1/chat/completions');
     return callOpenAIStyle(ai,key,model,'https://openrouter.ai/api/v1/chat/completions',
       {'X-Title':'Sohol Chat'});
   }
-  /* age nijer provider+model, key na thakle / fail korle onno key-wala provider */
+  /* ek provider-er vitore model fallback chain: 404/model-nai/limit hole porer model.
+     Network fail holeo ekbar porer model try hoy, tarpor porishkar error. */
+  function callProviderWithFallback(ai,provider,preferredModel){
+    var chain=aiModelChain(provider,preferredModel);
+    var i=0,lastErr=null;
+    function next(){
+      if(i>=chain.length) return Promise.reject(friendlyAIError(lastErr,provider));
+      var model=chain[i++];
+      return callProvider(ai,provider,model).then(function(text){
+        return {text:text,provider:provider,model:model};
+      },function(err){
+        lastErr=err;
+        if(i<chain.length&&isModelRetryable(err)) return next();
+        return Promise.reject(friendlyAIError(err,provider));
+      });
+    }
+    return next();
+  }
+  /* age nijer provider (fallback chain shoho), fail korle onno key-wala provider */
   function fetchAIReply(ai){
     var keys=loadAIKeys();
     var attempts=[];
@@ -3199,17 +3266,18 @@
     function next(){
       if(i>=attempts.length) return Promise.reject(lastErr||new Error('fail'));
       var a=attempts[i++];
-      return callProvider(ai,a.provider,a.model).catch(function(err){ lastErr=err; return next(); });
+      return callProviderWithFallback(ai,a.provider,a.model).then(function(r){ return r.text; },
+        function(err){ lastErr=err; return next(); });
     }
     return next();
   }
   function testProviderKey(provider,key){
-    var probe={id:'ai-test',name:'Test',system:'Reply with exactly: OK',temp:0,maxTokens:10};
-    var saved=loadAIKeys()[provider];
+    var probe={id:'ai-test',name:'Test',system:'Reply with exactly: OK',temp:0,maxTokens:16};
     var tmp={}; for(var k in loadAIKeys()) tmp[k]=loadAIKeys()[k];
-    tmp[provider]=key; aiKeysCache=tmp;
-    return callProvider(probe,provider,AI_PROVIDERS[provider].defaultModel).then(function(){
-      aiKeysCache=null; loadAIKeys(); return true;
+    tmp[provider]=cleanAIKey(key); aiKeysCache=tmp;
+    /* test-o same fallback chain use kore — jeta diye chat cholbe setai test hobe */
+    return callProviderWithFallback(probe,provider,AI_PROVIDERS[provider].defaultModel).then(function(r){
+      aiKeysCache=null; loadAIKeys(); return r;
     },function(err){
       aiKeysCache=null; loadAIKeys(); throw err;
     });
@@ -3237,7 +3305,7 @@
     $('aiKeysSave').onclick=function(){
       var next={};
       ['gemini','groq','openrouter'].forEach(function(p){
-        var v=$('key-'+p).value.trim();
+        var v=cleanAIKey($('key-'+p).value);
         if(v) next[p]=v;
       });
       saveAIKeys(next);
@@ -3250,19 +3318,19 @@
     [].slice.call(sheetBox.querySelectorAll('[data-test-key]')).forEach(function(btn){
       btn.onclick=function(){
         var p=btn.getAttribute('data-test-key');
-        var v=$('key-'+p).value.trim();
+        var v=cleanAIKey($('key-'+p).value);
         var st=$('key-status-'+p);
         if(!v){ st.textContent='Age key paste koro broh 🔑'; st.className='key-status bad'; return; }
         btn.disabled=true; btn.textContent='Wait…';
         st.textContent='Test hocche…'; st.className='key-status';
-        testProviderKey(p,v).then(function(){
+        testProviderKey(p,v).then(function(r){
           btn.disabled=false; btn.textContent='Test ✓';
           var merged=loadAIKeys(); merged[p]=v; saveAIKeys(merged);
-          st.textContent='✅ Key kaj kortese ar save hoye gese! Ekhon AI Bondhuder sathe chat koro 🎉'; st.className='key-status ok';
+          st.textContent='✅ Key kaj kortese ('+((r&&r.model)||'')+') ar save hoye gese! Ekhon AI Bondhuder sathe chat koro 🎉'; st.className='key-status ok';
           pop(920);
         },function(err){
           btn.disabled=false; btn.textContent='Test ✓';
-          st.textContent='❌ Holo na: '+String((err&&err.message)||err).slice(0,120); st.className='key-status bad';
+          st.textContent='❌ Holo na: '+String((err&&err.message)||err).slice(0,220); st.className='key-status bad';
         });
       };
     });
@@ -3390,7 +3458,8 @@
       var noKey=err&&err.noKey;
       var failText=noKey
         ? '🔑 Broh, amar sathe chat korte age ekta free API key add korte hobe. Uporer 🔑 button-e tap kore Gemini / Groq / OpenRouter er jekono ekta free key bosao, tarpor abar message dao!'
-        : 'Sorry broh 😢 Reply dite parlam na — internet ba API limit er problem hote pare. Ektu pore abar try koro. (Ei message-e tap korlei abar try hobe)';
+        : 'Sorry broh 😢 Reply dite parlam na. '+String((err&&err.message)||'Internet ba API limit er problem hote pare.')
+          +' (Ei message-e tap korlei abar try hobe)';
       var fmsg={sender:ai.id,text:failText,ts:Date.now(),_aiFailed:true,_failed:true};
       (aiHist[ai.id]||(aiHist[ai.id]=[])).push(fmsg);
       if(activeAI&&activeAI.id===ai.id){
