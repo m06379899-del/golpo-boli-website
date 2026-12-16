@@ -2341,7 +2341,10 @@
     if(!sb){ authFail('Internet connection nai broh, check kore abar try koro.'); return; }
     googleBtn.disabled=true;
     googleBtnLabel.textContent='Google e niye jacche… ⏳';
-    sb.auth.signInWithOAuth({provider:'google'}).then(function(res){
+    var redirectTo=window.location.origin.indexOf('github.io')!==-1
+      ? 'https://m06379899-del.github.io/golpo-boli-website/chat.html'
+      : window.location.origin+window.location.pathname;
+    sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:redirectTo}}).then(function(res){
       if(res && res.error) googleFail(res.error);
       /* success: browser is already on its way to Google */
     }).catch(googleFail);
