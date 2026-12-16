@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sohol Chat</title>
+<style>
+  :root{
+    --bg:#f0f2f5; --surface:#fff; --text:#050505; --muted:#65676b; --faint:#8a8d91;
+    --blue:#0084ff; --blue-dark:#0073e6; --other:#e4e6eb; --other-text:#050505;
+    --border:rgba(0,0,0,.08); --input-bg:#f0f2f5; --shadow:0 1px 4px rgba(0,0,0,.08);
+    --live-bg:#d1e7dd; --live-text:#0f5132; --wait-bg:#fff3cd; --wait-text:#664d03;
+    --err-bg:#f8d7da; --err-text:#842029;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#18191a; --surface:#242526; --text:#e4e6eb; --muted:#b0b3b8; --faint:#8a8d91;
+      --other:#3a3b3c; --other-text:#e4e6eb; --border:rgba(255,255,255,.1);
+      --input-bg:#3a3b3c; --shadow:0 1px 4px rgba(0,0,0,.4);
+      --live-bg:#0f5132; --live-text:#d1e7dd; --wait-bg:#664d03; --wait-text:#fff3cd;
+      --err-bg:#842029; --err-text:#f8d7da;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+    background:var(--bg);color:var(--text);height:100dvh;display:flex;flex-direction:column;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+  header{
+    background:var(--surface);padding:10px 14px;display:flex;align-items:center;gap:12px;
+    box-shadow:var(--shadow);z-index:3;flex:none;
+  }
+  .avatar{
+    width:42px;height:42px;border-radius:50%;flex:none;
+    background:linear-gradient(135deg,#0084ff,#a033ff);color:#fff;
+    display:grid;place-items:center;font-weight:700;font-size:20px;
+  }
+  .head-text{min-width:0}
+  header h1{font-size:17px;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header p{margin:2px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+  #status{font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;background:var(--wait-bg);color:var(--wait-text);white-space:nowrap}
+  #status.live{background:var(--live-bg);color:var(--live-text)}
+  #status.error{background:var(--err-bg);color:var(--err-text)}
+  #editName{
+    border:0;background:var(--input-bg);color:var(--text);border-radius:999px;
+    min-height:36px;padding:6px 12px;font-size:13px;font-weight:600;max-width:130px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  #wrap{flex:1;position:relative;display:flex;flex-direction:column;min-height:0}
+  #messages{
+    flex:1;overflow-y:auto;padding:16px 12px 10px;display:flex;flex-direction:column;gap:2px;
+    max-width:760px;width:100%;margin:0 auto;scroll-behavior:smooth;
+  }
+  .day{
+    align-self:center;font-size:11px;font-weight:600;color:var(--muted);
+    background:var(--surface);border:1px solid var(--border);border-radius:999px;
+    padding:4px 12px;margin:14px 0 10px;
+  }
+  .row{display:flex;gap:8px;max-width:82%;margin-top:10px}
+  .row.me{align-self:flex-end;flex-direction:row-reverse}
+  .row.other{align-self:flex-start}
+  .row.grouped{margin-top:2px}
+  .mini-avatar{
+    width:28px;height:28px;border-radius:50%;flex:none;align-self:flex-end;
+    display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;
+  }
+  .row.grouped .mini-avatar{visibility:hidden}
+  .col{display:flex;flex-direction:column;min-width:0}
+  .row.me .col{align-items:flex-end}
+  .row.other .col{align-items:flex-start}
+  .name{font-size:11px;color:var(--muted);margin:0 10px 2px}
+  .row.grouped .name{display:none}
+  .bubble{
+    padding:9px 13px;border-radius:20px;line-height:1.4;font-size:15px;
+    word-break:break-word;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .me .bubble{background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+  .other .bubble{background:var(--other);color:var(--other-text);border-bottom-left-radius:6px}
+  .row.grouped.me .bubble{border-top-right-radius:6px}
+  .row.grouped.other .bubble{border-top-left-radius:6px}
+  .bubble.pending{opacity:.6}
+  .time{font-size:10px;color:var(--faint);margin:2px 10px 0}
+  .empty{text-align:center;color:var(--muted);margin:auto;font-size:15px;line-height:1.7;padding:24px}
+  .empty .big{font-size:44px;display:block;margin-bottom:8px}
+
+  #typing{
+    max-width:760px;width:100%;margin:0 auto;padding:0 16px;height:22px;flex:none;
+    font-size:12px;color:var(--muted);font-style:italic;visibility:hidden;
+  }
+  #typing.show{visibility:visible}
+  #newPill{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:14px;z-index:4;
+    border:0;background:var(--blue);color:#fff;border-radius:999px;padding:9px 16px;
+    font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;min-height:38px;
+  }
+  #newPill.show{display:block}
+
+  #emojiPanel{
+    max-width:760px;width:100%;margin:0 auto;background:var(--surface);
+    border-top:1px solid var(--border);padding:10px 12px;display:none;flex:none;
+  }
+  #emojiPanel.open{display:block}
+  #emojiPanel .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}
+  #emojiPanel button{
+    border:0;background:transparent;font-size:24px;border-radius:10px;
+    min-height:44px;padding:6px 0;line-height:1;
+  }
+  #emojiPanel button:hover{background:var(--input-bg)}
+
+  form{
+    background:var(--surface);padding:10px 12px;display:flex;gap:8px;align-items:center;
+    max-width:760px;width:100%;margin:0 auto;flex:none;border-top:1px solid var(--border);
+  }
+  #text{
+    flex:1;min-width:0;border:0;background:var(--input-bg);color:var(--text);
+    border-radius:999px;padding:12px 16px;font-size:16px;outline:none;min-height:46px;
+  }
+  .round{
+    border:0;border-radius:50%;width:46px;height:46px;font-size:20px;flex:none;
+    display:grid;place-items:center;line-height:1;
+  }
+  #emojiBtn{background:var(--input-bg)}
+  #send{background:var(--blue);color:#fff}
+  #send:hover{background:var(--blue-dark)}
+  #send:disabled{opacity:.45;cursor:default}
+
+  #toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:#1c1e21;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:20;
+    max-width:min(92vw,480px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3);
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  #nameOverlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:30;
+    display:none;place-items:center;padding:20px;
+  }
+  #nameOverlay.open{display:grid}
+  .card{
+    background:var(--surface);color:var(--text);border-radius:20px;padding:28px 24px;
+    width:100%;max-width:380px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.35);
+  }
+  .card .avatar{width:64px;height:64px;font-size:30px;margin:0 auto 14px}
+  .card h2{margin:0 0 6px;font-size:22px}
+  .card p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55}
+  #nameInput{
+    width:100%;border:2px solid var(--border);background:var(--input-bg);color:var(--text);
+    border-radius:14px;padding:13px 16px;font-size:16px;outline:none;text-align:center;min-height:50px;
+  }
+  #nameInput:focus{border-color:var(--blue)}
+  #nameSave{
+    width:100%;border:0;background:var(--blue);color:#fff;border-radius:14px;
+    padding:13px;font-size:16px;font-weight:700;margin-top:12px;min-height:50px;
+  }
+  #nameSave:hover{background:var(--blue-dark)}
+
+  @media (max-width:520px){
+    .row{max-width:88%}
+    #editName{display:none}
+    #emojiPanel .grid{grid-template-columns:repeat(6,1fr)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    #messages{scroll-behavior:auto}
+    #toast{transition:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="avatar" aria-hidden="true">S</div>
+  <div class="head-text">
+    <h1>Sohol Chat</h1>
+    <p id="presence">সবাই একসাথে চ্যাট</p>
+  </div>
+  <div class="head-right">
+    <button id="editName" type="button" title="নাম বদলাও"></button>
+    <span id="status">Connecting…</span>
+  </div>
+</header>
+
+<div id="wrap">
+  <main id="messages" aria-live="polite">
+    <div class="empty" id="empty"><span class="big">💬</span>মেসেজ লোড হচ্ছে…</div>
+  </main>
+  <button id="newPill" type="button">↓ নতুন মেসেজ</button>
+</div>
+<div id="typing" aria-live="polite"></div>
+
+<div id="emojiPanel" aria-label="Emoji picker"><div class="grid" id="emojiGrid"></div></div>
+
+<form id="form">
+  <button type="button" id="emojiBtn" class="round" aria-label="Emoji" aria-expanded="false">😀</button>
+  <input id="text" placeholder="Aa  মেসেজ লিখো…" autocomplete="off" maxlength="1000" aria-label="Message">
+  <button id="send" class="round" aria-label="Send" disabled>➤</button>
+</form>
+
+<div id="toast" role="status"></div>
+
+<div id="nameOverlay" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+  <div class="card">
+    <div class="avatar" aria-hidden="true">S</div>
+    <h2 id="nameTitle">Sohol Chat-এ স্বাগতম!</h2>
+    <p>চ্যাট শুরু করতে তোমার নামটা লিখো broh.<br>এই নামেই সবাই তোমার মেসেজ দেখবে।</p>
+    <form id="nameForm" style="padding:0;border:0;display:block;background:transparent">
+      <input id="nameInput" placeholder="তোমার নাম" maxlength="30" autocomplete="name" aria-label="Your name">
+      <button id="nameSave" type="submit">চ্যাট শুরু করো ➤</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var SUPABASE_URL = "https://khqwytyutdxfxsvmxnns.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_Py8hd_8BEIr8XCXX4YUkeg__IYw4dyR";
+
+  var box = document.getElementById('messages');
+  var form = document.getElementById('form');
+  var input = document.getElementById('text');
+  var sendBtn = document.getElementById('send');
+  var statusEl = document.getElementById('status');
+  var presenceEl = document.getElementById('presence');
+  var typingEl = document.getElementById('typing');
+  var newPill = document.getElementById('newPill');
+  var toastEl = document.getElementById('toast');
+  var editNameBtn = document.getElementById('editName');
+  var overlay = document.getElementById('nameOverlay');
+  var nameForm = document.getElementById('nameForm');
+  var nameInput = document.getElementById('nameInput');
+
+  /* ---------- identity (name + uid kept on this device) ---------- */
+  var myName = '';
+  var myId = '';
+  try {
+    myName = localStorage.getItem('sohol-chat-name') || '';
+    myId = localStorage.getItem('sohol-chat-id') || '';
+    if (!myId) {
+      myId = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      localStorage.setItem('sohol-chat-id', myId);
+    }
+  } catch (e) {
+    myId = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+  function saveName(n){
+    myName = n;
+    try { localStorage.setItem('sohol-chat-name', n); } catch(e){}
+    editNameBtn.textContent = '✏️ ' + n;
+  }
+  if (myName) editNameBtn.textContent = '✏️ ' + myName;
+
+  function askName(){
+    nameInput.value = myName || '';
+    overlay.classList.add('open');
+    setTimeout(function(){ nameInput.focus(); }, 60);
+  }
+  nameForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = nameInput.value.trim().slice(0, 30);
+    if (!n) { nameInput.focus(); return; }
+    saveName(n);
+    overlay.classList.remove('open');
+    trackPresence();
+    input.focus();
+  });
+  editNameBtn.addEventListener('click', askName);
+  if (!myName) askName();
+
+  /* ---------- helpers ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+  function setStatus(text, cls){
+    statusEl.textContent = text;
+    statusEl.className = cls || '';
+  }
+  var AVATAR_COLORS = ['#0084ff','#a033ff','#f02849','#f5533d','#f7b928','#42b883','#009688','#e91e63','#3f51b5','#795548'];
+  function colorFor(key){
+    var h = 0, s = String(key || '?');
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return AVATAR_COLORS[h % AVATAR_COLORS.length];
+  }
+  function dayLabel(ts){
+    var d = new Date(ts), now = new Date();
+    var startOf = function(x){ return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var diff = Math.round((startOf(now) - startOf(d)) / 86400000);
+    if (diff === 0) return 'আজ';
+    if (diff === 1) return 'গতকাল';
+    return d.toLocaleDateString([], { day:'numeric', month:'long', year: d.getFullYear() === now.getFullYear() ? undefined : 'numeric' });
+  }
+  function nearBottom(){
+    return box.scrollHeight - box.scrollTop - box.clientHeight < 140;
+  }
+  function scrollBottom(){
+    box.scrollTop = box.scrollHeight;
+    newPill.classList.remove('show');
+  }
+  box.addEventListener('scroll', function(){
+    if (nearBottom()) newPill.classList.remove('show');
+  });
+  newPill.addEventListener('click', scrollBottom);
+
+  /* ---------- rendering ---------- */
+  var seenIds = {};
+  var lastUid = null, lastDay = null, lastTs = 0;
+  var pending = {}; // key: ts|text -> bubble element
+
+  function render(msg, isPending){
+    if (!msg || msg.id == null && !isPending) return;
+    if (msg.id != null) {
+      if (seenIds[msg.id]) return;
+      seenIds[msg.id] = true;
+    }
+    var empty = document.getElementById('empty');
+    if (empty) empty.remove();
+
+    var wasNear = nearBottom();
+    var me = msg.uid === myId;
+    var ts = Number(msg.ts) || Date.now();
+    var day = dayLabel(ts);
+    if (day !== lastDay) {
+      var sep = document.createElement('div');
+      sep.className = 'day';
+      sep.textContent = day;
+      box.appendChild(sep);
+      lastDay = day;
+      lastUid = null;
+    }
+    var grouped = (msg.uid === lastUid) && (ts - lastTs < 5 * 60 * 1000);
+
+    var row = document.createElement('div');
+    row.className = 'row ' + (me ? 'me' : 'other') + (grouped ? ' grouped' : '');
+
+    if (!me) {
+      var av = document.createElement('div');
+      av.className = 'mini-avatar';
+      av.style.background = colorFor(msg.uid || msg.name);
+      av.textContent = (String(msg.name || '?').trim().charAt(0) || '?').toUpperCase();
+      av.setAttribute('aria-hidden', 'true');
+      row.appendChild(av);
+    }
+
+    var col = document.createElement('div');
+    col.className = 'col';
+    var name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = me ? 'তুমি' : (msg.name || 'Guest');
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble' + (isPending ? ' pending' : '');
+    bubble.textContent = msg.text;
+    var time = document.createElement('div');
+    time.className = 'time';
+    time.textContent = new Date(ts).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+    col.appendChild(name);
+    col.appendChild(bubble);
+    col.appendChild(time);
+    row.appendChild(col);
+    box.appendChild(row);
+
+    lastUid = msg.uid;
+    lastTs = ts;
+
+    if (me || wasNear) scrollBottom();
+    else newPill.classList.add('show');
+    return bubble;
+  }
+
+  function showEmpty(text){
+    if (box.querySelector('.row')) return;
+    var empty = document.getElementById('empty');
+    if (!empty) {
+      empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.id = 'empty';
+      box.appendChild(empty);
+    }
+    empty.innerHTML = '<span class="big">👋</span>';
+    empty.appendChild(document.createTextNode(text));
+  }
+
+  /* ---------- supabase ---------- */
+  var sb = null, channel = null;
+  if (window.supabase && window.supabase.createClient) {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+
+  var typingUsers = {};
+  var typingTimer = null;
+  function refreshTyping(){
+    var names = Object.keys(typingUsers).filter(function(k){ return typingUsers[k]; });
+    if (names.length) {
+      typingEl.textContent = names.slice(0, 2).join(', ') + (names.length > 2 ? ' আরও অনেকে' : '') + ' লিখছে…';
+      typingEl.classList.add('show');
+    } else {
+      typingEl.textContent = '';
+      typingEl.classList.remove('show');
+    }
+  }
+  function trackPresence(){
+    if (channel && myName) {
+      try { channel.track({ name: myName, uid: myId }); } catch(e){}
+    }
+  }
+
+  function onIncoming(msg){
+    // Reconcile my optimistic bubble instead of drawing a duplicate.
+    if (msg.uid === myId) {
+      var key = msg.ts + '|' + msg.text;
+      if (pending[key]) {
+        pending[key].classList.remove('pending');
+        delete pending[key];
+        if (msg.id != null) seenIds[msg.id] = true;
+        return;
+      }
+    }
+    render(msg, false);
+  }
+
+  function connect(){
+    if (!sb) {
+      setStatus('● Offline', 'error');
+      showEmpty('কানেকশন হচ্ছে না broh — ইন্টারনেট চেক করে পেজটা আবার খোলো।');
+      return;
+    }
+    sb.from('messages').select('*').order('id', { ascending:false }).limit(100)
+      .then(function(res){
+        if (res.error) throw res.error;
+        var rows = (res.data || []).slice().reverse();
+        rows.forEach(function(m){ render(m, false); });
+        if (!rows.length) showEmpty('প্রথম মেসেজটা পাঠাও broh!');
+        scrollBottom();
+      })
+      .catch(function(){
+        setStatus('● Offline', 'error');
+        showEmpty('মেসেজ লোড হয়নি broh — ইন্টারনেট চেক করে আবার চেষ্টা করো।');
+      });
+
+    channel = sb.channel('sohol-chat-room', { config: { presence: { key: myId } } });
+    channel
+      .on('postgres_changes', { event:'INSERT', schema:'public', table:'messages' }, function(p){
+        onIncoming(p.new);
+      })
+      .on('presence', { event:'sync' }, function(){
+        var state = channel.presenceState();
+        var count = Object.keys(state).length;
+        presenceEl.textContent = count > 0
+          ? '🟢 ' + count + ' জন অনলাইনে'
+          : 'সবাই একসাথে চ্যাট';
+      })
+      .on('broadcast', { event:'typing' }, function(p){
+        var d = p.payload || {};
+        if (!d.uid || d.uid === myId) return;
+        typingUsers[d.name || 'কেউ'] = true;
+        refreshTyping();
+        clearTimeout(typingTimer);
+        typingTimer = setTimeout(function(){
+          typingUsers = {};
+          refreshTyping();
+        }, 2600);
+      })
+      .subscribe(function(status){
+        if (status === 'SUBSCRIBED') {
+          setStatus('● Live', 'live');
+          trackPresence();
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          setStatus('● Reconnecting…', 'error');
+        } else if (status === 'CLOSED') {
+          setStatus('● Offline', 'error');
+        }
+      });
+  }
+  connect();
+
+  /* ---------- sending ---------- */
+  input.addEventListener('input', function(){
+    sendBtn.disabled = !input.value.trim();
+    if (channel && myName && input.value.trim()) {
+      var now = Date.now();
+      if (!input._lastTyping || now - input._lastTyping > 1800) {
+        input._lastTyping = now;
+        try {
+          channel.send({ type:'broadcast', event:'typing', payload:{ name: myName, uid: myId } });
+        } catch(e){}
+      }
+    }
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    if (!myName) { askName(); return; }
+    if (!sb) { toast('কানেকশন নেই broh, একটু পরে আবার চেষ্টা করো'); return; }
+
+    input.value = '';
+    sendBtn.disabled = true;
+    document.getElementById('emojiPanel').classList.remove('open');
+    document.getElementById('emojiBtn').setAttribute('aria-expanded', 'false');
+
+    var msg = { name: myName, uid: myId, text: text, ts: Date.now() };
+    var bubble = render(msg, true);
+    if (bubble) pending[msg.ts + '|' + msg.text] = bubble;
+
+    sb.from('messages').insert(msg).then(function(res){
+      if (res.error) throw res.error;
+      // Realtime echo normally clears the pending state; safety net:
+      setTimeout(function(){
+        var key = msg.ts + '|' + msg.text;
+        if (pending[key]) { pending[key].classList.remove('pending'); delete pending[key]; }
+      }, 4000);
+    }).catch(function(){
+      var key = msg.ts + '|' + msg.text;
+      if (pending[key]) {
+        var row = pending[key].closest('.row');
+        if (row) row.remove();
+        delete pending[key];
+      }
+      if (!input.value) { input.value = text; sendBtn.disabled = false; }
+      toast('মেসেজ যায়নি broh 😢 আবার পাঠাও');
+    });
+    input.focus();
+  });
+
+  /* ---------- emoji picker ---------- */
+  var EMOJIS = ['😀','😂','🤣','😍','🥰','😎','🤔','😴','😭','😡','🥳','😇',
+                '👍','👎','🙏','👏','🔥','❤️','💯','🎉','👋','🫡','🤝','💪',
+                '🌙','⭐','☀️','🌧️','🍔','☕','⚽','🎮','📱','💻','🚀','🐱'];
+  var panel = document.getElementById('emojiPanel');
+  var grid = document.getElementById('emojiGrid');
+  var emojiBtn = document.getElementById('emojiBtn');
+  EMOJIS.forEach(function(em){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = em;
+    b.setAttribute('aria-label', 'Emoji ' + em);
+    b.addEventListener('click', function(){
+      input.value += em;
+      sendBtn.disabled = !input.value.trim();
+      input.focus();
+    });
+    grid.appendChild(b);
+  });
+  emojiBtn.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    emojiBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) scrollBottom();
+  });
+
+  if (myName) input.focus();
+})();
+</script>
+</body>
+</html>
